@@ -1,0 +1,96 @@
+# Skill Inventory (Distilled Public Release)
+Total skills: 84
+- `claude`: 2
+- `codex`: 2
+- `doubao`: 19
+- `kimi`: 9
+- `own`: 35
+- `qianwen`: 9
+- `qoder-cn`: 3
+- `quark`: 5
+
+## Skills
+- `skills/claude/arkcli`
+- `skills/claude/onetake`
+- `skills/codex/openai-docs`
+- `skills/codex/review-agent`
+- `skills/doubao/browser-automation`
+- `skills/doubao/computer-use`
+- `skills/doubao/creative-image`
+- `skills/doubao/creative-video`
+- `skills/doubao/doubao-cron-scheduler`
+- `skills/doubao/doubao-identity`
+- `skills/doubao/doubao-interpretation`
+- `skills/doubao/doubao-map-moa`
+- `skills/doubao/doubao-pc-optimizer`
+- `skills/doubao/doubao-record`
+- `skills/doubao/gift-card-redemption`
+- `skills/doubao/html`
+- `skills/doubao/lark-suite`
+- `skills/doubao/media-toolkit`
+- `skills/doubao/miniapp-caocao-ride-hailing-moa`
+- `skills/doubao/office-sheets`
+- `skills/doubao/office-slides`
+- `skills/doubao/record-operations-to-skill`
+- `skills/doubao/skill-creator`
+- `skills/kimi/automation`
+- `skills/kimi/binding`
+- `skills/kimi/blueprint`
+- `skills/kimi/canvas`
+- `skills/kimi/kimi-model-annotations`
+- `skills/kimi/kimi-slides`
+- `skills/kimi/plugin-creator`
+- `skills/kimi/widget`
+- `skills/kimi/widgetdesign`
+- `skills/own/ai-storyboard-generator`
+- `skills/own/android-visual-automation`
+- `skills/own/animejs-editor`
+- `skills/own/awesome-gaussian-skills`
+- `skills/own/bailian-media-api`
+- `skills/own/c4d-mcp-workflow`
+- `skills/own/c4d-redshift-architecture-render`
+- `skills/own/chat-overlay-remotion`
+- `skills/own/comfyui-workflow-doctor`
+- `skills/own/creative-agent-methods`
+- `skills/own/creative-production-playbook`
+- `skills/own/dual-machine-video-replication`
+- `skills/own/edited-video-voiceover`
+- `skills/own/figma`
+- `skills/own/film-shot-analysis`
+- `skills/own/heritage-restoration-film`
+- `skills/own/interactive-storybook-system`
+- `skills/own/jianying-assistant`
+- `skills/own/local-3d-generation`
+- `skills/own/local-ai-video-upscaling`
+- `skills/own/mugeda-h5-editor`
+- `skills/own/okai-xiaohongshu-video-replica`
+- `skills/own/pmx-to-3dsmax-pipeline`
+- `skills/own/poster-motion-compositing`
+- `skills/own/pyside6-windows-client-pitfalls`
+- `skills/own/remote-workstation-access`
+- `skills/own/scrcpy-server-control`
+- `skills/own/skill-tool-governance`
+- `skills/own/static-exhibition-visuals`
+- `skills/own/static-site-ops`
+- `skills/own/ui-review`
+- `skills/own/usb-phone-mirror-app`
+- `skills/own/vector-motion-kit`
+- `skills/own/video-summary-analyzer`
+- `skills/own/windows-toolchain`
+- `skills/qianwen/apps-builder`
+- `skills/qianwen/cloud-drive`
+- `skills/qianwen/deep-research`
+- `skills/qianwen/file-ops`
+- `skills/qianwen/finance-data`
+- `skills/qianwen/pic-report`
+- `skills/qianwen/qianwen-workbench-collection`
+- `skills/qianwen/unit-composition-workbench`
+- `skills/qianwen/visual-understanding`
+- `skills/qoder-cn/asset-preview-verify`
+- `skills/qoder-cn/blur-text-enhance`
+- `skills/qoder-cn/kid-asr-local`
+- `skills/quark/comment-reply`
+- `skills/quark/email-reply`
+- `skills/quark/form-batch`
+- `skills/quark/message-reply`
+- `skills/quark/office-docs`

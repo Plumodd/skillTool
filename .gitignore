@@ -1,0 +1,25 @@
+# Credentials and secrets
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+auth.json
+credentials.json
+token*
+cookie*
+*secret*
+# Caches and binaries
+__pycache__/
+*.pyc
+*.pyo
+*.log
+*.tmp
+*.zip
+*.mp4
+*.mov
+*.ttf
+*.otf
+*.jsonl
+node_modules/
+.git/

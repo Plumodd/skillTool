@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1280, height=720" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+@font-face{font-family:"Urbanist";src:url("../assets/fonts/urbanist.ttf") format("truetype");font-weight:100 900;font-style:normal}
+@font-face{font-family:"Nunito";src:url("../assets/fonts/nunito.ttf") format("truetype");font-weight:100 900;font-style:normal}
+@font-face{font-family:"Poppins";src:url("../assets/fonts/poppins-v24-latin-regular.ttf") format("truetype");font-weight:400;font-style:normal}
+@font-face{font-family:"Poppins";src:url("../assets/fonts/poppins-v24-latin-700.ttf") format("truetype");font-weight:700;font-style:normal}
+@font-face{font-family:"Playfair";src:url("../assets/fonts/playfair-display-v40-latin-700.ttf") format("truetype");font-weight:700;font-style:normal}
+:root{--ink:#1a1627;--lav:#c9b6fb;--accent:#8a6bf0;--sans:"Urbanist",sans-serif;--round:"Nunito",sans-serif;--serif:"Playfair",serif}
+*{box-sizing:border-box}
+html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:transparent}
+#root{position:relative;width:1280px;height:720px;overflow:hidden;background:#f7f5fb;color:var(--ink);font-family:var(--sans)}
+.clip{position:absolute;inset:0;overflow:hidden}
+.center{position:absolute;left:0;width:1280px;text-align:center}
+.acc{font-family:var(--serif);font-style:italic;font-weight:700;color:var(--accent)}
+.screen{position:absolute;background:#fff;border-radius:26px;box-shadow:0 26px 60px rgba(60,40,130,.22);overflow:hidden}
+.card{position:absolute;background:#fff;border-radius:16px;box-shadow:0 12px 30px rgba(60,40,130,.13)}
+.pill{position:absolute;background:#fff;border-radius:999px;box-shadow:0 5px 16px rgba(60,40,130,.13);font-size:12px;padding:7px 14px;color:#39334d}
+.rowline{height:12px;border-radius:6px;background:#ece9f5;margin-bottom:9px}
+
+
+.v2blue{position:absolute;background:#2f3ff5;border-radius:18px;color:#fff}
+.v2note{position:absolute;width:150px;height:150px;border-radius:8px;box-shadow:0 14px 30px rgba(30,20,90,.16);padding:16px;font-size:14px;font-weight:600}
+.v2wave{position:absolute;bottom:0;width:8px;background:#6a7bff;border-radius:4px}
+.v2ui{position:absolute;background:#fff;border:1px solid #e9e7f0;border-radius:12px;box-shadow:0 20px 46px rgba(30,20,90,.14);overflow:hidden}
+.v2dark{position:absolute;inset:0;background:radial-gradient(circle at 60% 40%,#14205a,#070b22 70%)}
+.v2node{position:absolute;border-radius:50%;background:#3350ff;box-shadow:0 0 18px rgba(80,110,255,.8)}
+.v2ttl{position:absolute;font-size:74px;line-height:1.18;font-weight:700;letter-spacing:-.045em}
+
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-width="1280" data-height="720" data-fps="30">
+<div class="clip" id="a1" data-start="0" data-duration="3.75" data-track-index="1"><div id="a1t" class="v2ttl" style="left:220px;top:280px">随记<span style="font-size:24px;font-weight:400;color:#6d6880">随时记录每一个想法</span></div><div id="a1l1" style="position:absolute;left:80px;top:190px;width:480px;height:5px;background:#8d88a5"></div><div id="a1l2" style="position:absolute;left:720px;top:470px;width:480px;height:5px;background:#8d88a5"></div></div>
+<div class="clip" id="a2" data-start="3.75" data-duration="2.0" data-track-index="2"><div class="v2blue" style="inset:0;border-radius:0;background:#2f3ff5"></div><div id="a2t" class="center" style="top:90px;color:#fff;font-size:62px;font-weight:700">思路，自然成形</div><div class="v2card" id="ac0" style="position:absolute;left:120px;top:210px;width:190px;height:120px;background:#fff;border-radius:12px;box-shadow:0 16px 30px rgba(0,0,0,.18);padding:14px"><div class="rowline d"></div><div class="rowline"></div><div class="rowline"></div></div><div class="v2card" id="ac1" style="position:absolute;left:385px;top:210px;width:190px;height:120px;background:#fff;border-radius:12px;box-shadow:0 16px 30px rgba(0,0,0,.18);padding:14px"><div class="rowline d"></div><div class="rowline"></div><div class="rowline"></div></div><div class="v2card" id="ac2" style="position:absolute;left:650px;top:210px;width:190px;height:120px;background:#fff;border-radius:12px;box-shadow:0 16px 30px rgba(0,0,0,.18);padding:14px"><div class="rowline d"></div><div class="rowline"></div><div class="rowline"></div></div><div class="v2card" id="ac3" style="position:absolute;left:915px;top:210px;width:190px;height:120px;background:#fff;border-radius:12px;box-shadow:0 16px 30px rgba(0,0,0,.18);padding:14px"><div class="rowline d"></div><div class="rowline"></div><div class="rowline"></div></div><div class="v2card" id="ac4" style="position:absolute;left:120px;top:365px;width:190px;height:120px;background:#fff;border-radius:12px;box-shadow:0 16px 30px rgba(0,0,0,.18);padding:14px"><div class="rowline d"></div><div class="rowline"></div><div class="rowline"></div></div><div class="v2card" id="ac5" style="position:absolute;left:385px;top:365px;width:190px;height:120px;background:#fff;border-radius:12px;box-shadow:0 16px 30px rgba(0,0,0,.18);padding:14px"><div class="rowline d"></div><div class="rowline"></div><div class="rowline"></div></div><div class="v2card" id="ac6" style="position:absolute;left:650px;top:365px;width:190px;height:120px;background:#fff;border-radius:12px;box-shadow:0 16px 30px rgba(0,0,0,.18);padding:14px"><div class="rowline d"></div><div class="rowline"></div><div class="rowline"></div></div><div class="v2card" id="ac7" style="position:absolute;left:915px;top:365px;width:190px;height:120px;background:#fff;border-radius:12px;box-shadow:0 16px 30px rgba(0,0,0,.18);padding:14px"><div class="rowline d"></div><div class="rowline"></div><div class="rowline"></div></div></div>
+<div class="clip" id="a3" data-start="5.75" data-duration="4.25" data-track-index="3"><div id="a3t" class="center" style="top:72px;font-size:58px;font-weight:700">灵感闪现，一起速记</div><div class="v2note" id="n0" style="left:150px;top:90px;background:#fff1a8;transform:rotate(-8deg)">灵感<br />速记 1</div><div class="v2note" id="n1" style="left:430px;top:130px;background:#ffd7e4;transform:rotate(5deg)">灵感<br />速记 2</div><div class="v2note" id="n2" style="left:720px;top:80px;background:#d9f5c8;transform:rotate(-4deg)">灵感<br />速记 3</div><div class="v2note" id="n3" style="left:990px;top:150px;background:#dcd2ff;transform:rotate(9deg)">灵感<br />速记 4</div><div class="v2note" id="n4" style="left:250px;top:350px;background:#ffe1b8;transform:rotate(6deg)">灵感<br />速记 5</div><div class="v2note" id="n5" style="left:560px;top:370px;background:#c8f2f5;transform:rotate(-7deg)">灵感<br />速记 6</div><div class="v2note" id="n6" style="left:880px;top:360px;background:#fff1a8;transform:rotate(4deg)">灵感<br />速记 7</div></div>
+<div class="clip" id="a4" data-start="10.0" data-duration="4.0" data-track-index="4"><div style="position:absolute;inset:0;background:#0d1130"></div><div id="a4t" class="center" style="top:90px;color:#fff;font-size:58px;font-weight:700">开口说，自动成文</div><div class="v2ui" id="a4u" style="left:180px;top:210px;width:920px;height:330px;background:#121a48;border-color:#26306e"><div class="v2wave" id="vw0" style="left:180px;height:20px"></div><div class="v2wave" id="vw1" style="left:202px;height:58px"></div><div class="v2wave" id="vw2" style="left:224px;height:79px"></div><div class="v2wave" id="vw3" style="left:246px;height:71px"></div><div class="v2wave" id="vw4" style="left:268px;height:40px"></div><div class="v2wave" id="vw5" style="left:290px;height:41px"></div><div class="v2wave" id="vw6" style="left:312px;height:72px"></div><div class="v2wave" id="vw7" style="left:334px;height:78px"></div><div class="v2wave" id="vw8" style="left:356px;height:57px"></div><div class="v2wave" id="vw9" style="left:378px;height:21px"></div><div class="v2wave" id="vw10" style="left:400px;height:59px"></div><div class="v2wave" id="vw11" style="left:422px;height:79px"></div><div class="v2wave" id="vw12" style="left:444px;height:71px"></div><div class="v2wave" id="vw13" style="left:466px;height:39px"></div><div class="v2wave" id="vw14" style="left:488px;height:41px"></div><div class="v2wave" id="vw15" style="left:510px;height:72px"></div><div class="v2wave" id="vw16" style="left:532px;height:78px"></div><div class="v2wave" id="vw17" style="left:554px;height:57px"></div><div class="v2wave" id="vw18" style="left:576px;height:22px"></div><div class="v2wave" id="vw19" style="left:598px;height:60px"></div><div class="v2wave" id="vw20" style="left:620px;height:79px"></div><div class="v2wave" id="vw21" style="left:642px;height:70px"></div><div class="v2wave" id="vw22" style="left:664px;height:38px"></div><div class="v2wave" id="vw23" style="left:686px;height:42px"></div><div class="v2wave" id="vw24" style="left:708px;height:73px"></div><div class="v2wave" id="vw25" style="left:730px;height:78px"></div><div class="v2wave" id="vw26" style="left:752px;height:56px"></div><div class="v2wave" id="vw27" style="left:774px;height:23px"></div><div class="v2wave" id="vw28" style="left:796px;height:60px"></div><div class="v2wave" id="vw29" style="left:818px;height:79px"></div><div class="v2wave" id="vw30" style="left:840px;height:70px"></div><div class="v2wave" id="vw31" style="left:862px;height:37px"></div><div class="v2wave" id="vw32" style="left:884px;height:43px"></div><div class="v2wave" id="vw33" style="left:906px;height:73px"></div><div class="v2wave" id="vw34" style="left:928px;height:78px"></div><div class="v2wave" id="vw35" style="left:950px;height:55px"></div><div class="v2wave" id="vw36" style="left:972px;height:24px"></div><div class="v2wave" id="vw37" style="left:994px;height:61px"></div><div class="v2wave" id="vw38" style="left:1016px;height:79px"></div><div class="v2wave" id="vw39" style="left:1038px;height:69px"></div></div></div>
+<div class="clip" id="a5" data-start="14.0" data-duration="7.88" data-track-index="5"><div id="a5t" class="center" style="top:70px;font-size:56px;font-weight:700">一键归档，并井有条</div><div class="v2ui" id="a5u" style="left:150px;top:170px;width:980px;height:470px"><div style="padding:18px;font-size:14px;color:#777">我的笔记</div><div style="height:34px;margin:8px 18px;background:#f4f2fa;border-radius:7px"></div><div style="height:34px;margin:8px 18px;background:#f4f2fa;border-radius:7px"></div><div style="height:34px;margin:8px 18px;background:#f4f2fa;border-radius:7px"></div><div style="height:34px;margin:8px 18px;background:#f4f2fa;border-radius:7px"></div><div style="height:34px;margin:8px 18px;background:#f4f2fa;border-radius:7px"></div><div style="height:34px;margin:8px 18px;background:#f4f2fa;border-radius:7px"></div><div style="height:34px;margin:8px 18px;background:#f4f2fa;border-radius:7px"></div><div style="height:34px;margin:8px 18px;background:#f4f2fa;border-radius:7px"></div><div style="height:34px;margin:8px 18px;background:#f4f2fa;border-radius:7px"></div></div></div>
+<div class="clip" id="a6" data-start="21.88" data-duration="10.0" data-track-index="6"><div class="v2dark"></div><div id="a6t" class="center" style="top:60px;color:#fff;font-size:54px;font-weight:700">笔记之间，自有脉络</div><svg id="a6svg" style="position:absolute;inset:0" width="1280" height="720"><line id="ln0" x1="640" y1="350" x2="970" y2="350" stroke="#5f7bff" stroke-width="2" opacity=".45"/><line id="ln1" x1="640" y1="350" x2="926" y2="445" stroke="#5f7bff" stroke-width="2" opacity=".45"/><line id="ln2" x1="640" y1="350" x2="805" y2="515" stroke="#5f7bff" stroke-width="2" opacity=".45"/><line id="ln3" x1="640" y1="350" x2="640" y2="540" stroke="#5f7bff" stroke-width="2" opacity=".45"/><line id="ln4" x1="640" y1="350" x2="475" y2="515" stroke="#5f7bff" stroke-width="2" opacity=".45"/><line id="ln5" x1="640" y1="350" x2="354" y2="445" stroke="#5f7bff" stroke-width="2" opacity=".45"/><line id="ln6" x1="640" y1="350" x2="310" y2="350" stroke="#5f7bff" stroke-width="2" opacity=".45"/><line id="ln7" x1="640" y1="350" x2="354" y2="255" stroke="#5f7bff" stroke-width="2" opacity=".45"/><line id="ln8" x1="640" y1="350" x2="475" y2="185" stroke="#5f7bff" stroke-width="2" opacity=".45"/><line id="ln9" x1="640" y1="350" x2="640" y2="160" stroke="#5f7bff" stroke-width="2" opacity=".45"/><line id="ln10" x1="640" y1="350" x2="805" y2="185" stroke="#5f7bff" stroke-width="2" opacity=".45"/><line id="ln11" x1="640" y1="350" x2="926" y2="255" stroke="#5f7bff" stroke-width="2" opacity=".45"/></svg><div class="v2node" id="nd0" style="left:970px;top:350px;width:26px;height:26px"></div><div class="v2node" id="nd1" style="left:926px;top:445px;width:26px;height:26px"></div><div class="v2node" id="nd2" style="left:805px;top:515px;width:26px;height:26px"></div><div class="v2node" id="nd3" style="left:640px;top:540px;width:26px;height:26px"></div><div class="v2node" id="nd4" style="left:475px;top:515px;width:26px;height:26px"></div><div class="v2node" id="nd5" style="left:354px;top:445px;width:26px;height:26px"></div><div class="v2node" id="nd6" style="left:310px;top:350px;width:26px;height:26px"></div><div class="v2node" id="nd7" style="left:354px;top:255px;width:26px;height:26px"></div><div class="v2node" id="nd8" style="left:475px;top:185px;width:26px;height:26px"></div><div class="v2node" id="nd9" style="left:640px;top:160px;width:26px;height:26px"></div><div class="v2node" id="nd10" style="left:805px;top:185px;width:26px;height:26px"></div><div class="v2node" id="nd11" style="left:926px;top:255px;width:26px;height:26px"></div></div>
+<div class="clip" id="a7" data-start="31.88" data-duration="8.0" data-track-index="7"><div class="v2dark"></div><div id="a7t" class="center" style="top:240px;color:#fff;font-size:88px;font-weight:700">担心隐私？</div><div id="a7s" class="center" style="top:370px;color:#9fb3ff;font-size:46px">纯本地 · 零广告</div></div>
+<div class="clip" id="a8" data-start="39.88" data-duration="6.0" data-track-index="8"><div id="a8t" class="center" style="top:70px;font-size:54px;font-weight:700">让每个想法，都有归处</div><div class="v2node" id="a8c" style="left:590px;top:310px;width:100px;height:100px;background:#5a6cff"></div><div class="v2node" id="an0" style="left:1020px;top:370px;width:54px;height:54px;background:#8b6bf5"></div><div class="v2node" id="an1" style="left:947px;top:499px;width:54px;height:54px;background:#4a9cf5"></div><div class="v2node" id="an2" style="left:757px;top:579px;width:54px;height:54px;background:#f58b6b"></div><div class="v2node" id="an3" style="left:523px;top:579px;width:54px;height:54px;background:#57c99a"></div><div class="v2node" id="an4" style="left:333px;top:499px;width:54px;height:54px;background:#8b6bf5"></div><div class="v2node" id="an5" style="left:260px;top:370px;width:54px;height:54px;background:#4a9cf5"></div><div class="v2node" id="an6" style="left:333px;top:241px;width:54px;height:54px;background:#f58b6b"></div><div class="v2node" id="an7" style="left:523px;top:161px;width:54px;height:54px;background:#57c99a"></div><div class="v2node" id="an8" style="left:757px;top:161px;width:54px;height:54px;background:#8b6bf5"></div><div class="v2node" id="an9" style="left:947px;top:241px;width:54px;height:54px;background:#4a9cf5"></div></div>
+<div class="clip" id="a9" data-start="45.88" data-duration="4.12" data-track-index="9"><div id="a9t" class="center" style="top:80px;font-size:54px;font-weight:700">多模型自由切换</div><div class="card" id="am0" style="left:110px;top:240px;width:230px;height:220px;padding:22px"><div style="font-size:32px">🧠</div><div class="rowline" style="margin-top:26px"></div><div class="rowline d"></div></div><div class="card" id="am1" style="left:385px;top:240px;width:230px;height:220px;padding:22px"><div style="font-size:32px">✍️</div><div class="rowline" style="margin-top:26px"></div><div class="rowline d"></div></div><div class="card" id="am2" style="left:660px;top:240px;width:230px;height:220px;padding:22px"><div style="font-size:32px">💬</div><div class="rowline" style="margin-top:26px"></div><div class="rowline d"></div></div><div class="card" id="am3" style="left:935px;top:240px;width:230px;height:220px;padding:22px"><div style="font-size:32px">🎨</div><div class="rowline" style="margin-top:26px"></div><div class="rowline d"></div></div></div>
+<div class="clip" id="a10" data-start="50.0" data-duration="10.0" data-track-index="10"><div id="a10w" class="v2ttl" style="left:430px;top:280px">随记</div><div id="a10s" class="center" style="top:390px;font-size:26px;color:#777">随时记录每一个想法</div></div>
+
+</div>
+<script>
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#a1t",{opacity:0,x:-70},{opacity:1,x:0,duration:.5,ease:"power3.out"},.2);
+tl.fromTo("#a1l1",{scaleX:0},{scaleX:1,duration:.6,ease:"power2.inOut"},.35);
+tl.fromTo("#a1l2",{scaleX:0},{scaleX:1,duration:.6,ease:"power2.inOut"},.45);
+tl.to("#a1",{opacity:0,duration:.2},3.55);
+tl.fromTo("#a2t",{opacity:0,y:30},{opacity:1,y:0,duration:.4,ease:"power3.out"},3.9);
+tl.fromTo("#ac0",{scale:0,rotation:-18},{scale:1,rotation:0,duration:.42,ease:"back.out(1.5)"},4.00);
+tl.fromTo("#ac1",{scale:0,rotation:-13},{scale:1,rotation:0,duration:.42,ease:"back.out(1.5)"},4.05);
+tl.fromTo("#ac2",{scale:0,rotation:-8},{scale:1,rotation:0,duration:.42,ease:"back.out(1.5)"},4.11);
+tl.fromTo("#ac3",{scale:0,rotation:-3},{scale:1,rotation:0,duration:.42,ease:"back.out(1.5)"},4.17);
+tl.fromTo("#ac4",{scale:0,rotation:2},{scale:1,rotation:0,duration:.42,ease:"back.out(1.5)"},4.22);
+tl.fromTo("#ac5",{scale:0,rotation:7},{scale:1,rotation:0,duration:.42,ease:"back.out(1.5)"},4.28);
+tl.fromTo("#ac6",{scale:0,rotation:12},{scale:1,rotation:0,duration:.42,ease:"back.out(1.5)"},4.33);
+tl.fromTo("#ac7",{scale:0,rotation:17},{scale:1,rotation:0,duration:.42,ease:"back.out(1.5)"},4.38);
+tl.to("#a2",{opacity:0,duration:.2},5.55);
+tl.fromTo("#a3t",{opacity:0,y:26},{opacity:1,y:0,duration:.4,ease:"power3.out"},5.9);
+tl.fromTo("#n0",{scale:0,y:120,rotation:-14},{scale:1,y:0,rotation:0,duration:.5,ease:"back.out(1.4)"},6.00);
+tl.fromTo("#n1",{scale:0,y:120,rotation:-10},{scale:1,y:0,rotation:0,duration:.5,ease:"back.out(1.4)"},6.11);
+tl.fromTo("#n2",{scale:0,y:120,rotation:-6},{scale:1,y:0,rotation:0,duration:.5,ease:"back.out(1.4)"},6.22);
+tl.fromTo("#n3",{scale:0,y:120,rotation:-2},{scale:1,y:0,rotation:0,duration:.5,ease:"back.out(1.4)"},6.33);
+tl.fromTo("#n4",{scale:0,y:120,rotation:2},{scale:1,y:0,rotation:0,duration:.5,ease:"back.out(1.4)"},6.44);
+tl.fromTo("#n5",{scale:0,y:120,rotation:6},{scale:1,y:0,rotation:0,duration:.5,ease:"back.out(1.4)"},6.55);
+tl.fromTo("#n6",{scale:0,y:120,rotation:10},{scale:1,y:0,rotation:0,duration:.5,ease:"back.out(1.4)"},6.66);
+tl.to("#a3",{opacity:0,duration:.2},9.85);
+tl.fromTo("#a4t",{opacity:0,y:26},{opacity:1,y:0,duration:.4,ease:"power3.out"},10.2);
+tl.fromTo("#a4u",{opacity:0,scale:.94},{opacity:1,scale:1,duration:.5,ease:"power3.out"},10.3);
+tl.fromTo("#vw0",{scaleY:0},{scaleY:1,duration:.5,ease:"power2.out"},10.500);
+tl.fromTo("#vw1",{scaleY:0},{scaleY:1,duration:.5,ease:"power2.out"},10.518);
+tl.fromTo("#vw2",{scaleY:0},{scaleY:1,duration:.5,ease:"power2.out"},10.536);
+tl.fromTo("#vw3",{scaleY:0},{scaleY:1,duration:.5,ease:"power2.out"},10.554);
+tl.fromTo("#vw4",{scaleY:0},{scaleY:1,duration:.5,ease:"power2.out"},10.572);
+tl.fromTo("#vw5",{scaleY:0},{scaleY:1,duration:.5,ease:"power2.out"},10.590);
+tl.fromTo("#vw6",{scaleY:0},{scaleY:1,duration:.5,ease:"power2.out"},10.608);
+tl.fromTo("#vw7",{scaleY:0},{scaleY:1,duration:.5,ease:"power2.out"},10.626);
+tl.fromTo("#vw8",{scaleY:0},{scaleY:1,duration:.5,ease:"power2.out"},10.644);
+tl.fromTo("#vw9",{scaleY:0},{scaleY:1,duration:.5,ease:"power2.out"},10.662);
+tl.fromTo("#vw10",{scaleY:0},{scaleY:1,duration:.5,ease:"power2.out"},10.680);
+tl.fromTo("#vw11",{scaleY:0},{scaleY:1,duration:.5,ease:"power2.out"},10.698);
+tl.fromTo("#vw12",{scaleY:0},{scaleY:1,duration:.5,ease:"power2.out"},10.716);
+tl.fromTo("#vw13",{scaleY:0},{scaleY:1,duration:.5,ease:"power2.out"},10.734);
+tl.fromTo("#vw14",{scaleY:0},{scaleY:1,duration:.5,ease:"power2.out"},10.752);
+tl.fromTo("#vw15",{scaleY:0},{scaleY:1,duration:.5,ease:"power2.out"},10.770);
+tl.fromTo("#vw16",{scaleY:0},{scaleY:1,duration:.5,ease:"power2.out"},10.788);
+tl.fromTo("#vw17",{scaleY:0},{scaleY:1,duration:.5,ease:"power2.out"},10.806);
+tl.fromTo("#vw18",{scaleY:0},{scaleY:1,duration:.5,ease:"power2.out"},10.824);
+tl.fromTo("#vw19",{scaleY:0},{scaleY:1,duration:.5,ease:"power2.out"},10.842);
+tl.fromTo("#vw20",{scaleY:0},{scaleY:1,duration:.5,ease:"power2.out"},10.860);
+tl.fromTo("#vw21",{scaleY:0},{scaleY:1,duration:.5,ease:"power2.out"},10.878);
+tl.fromTo("#vw22",{scaleY:0},{scaleY:1,duration:.5,ease:"power2.out"},10.896);
+tl.fromTo("#vw23",{scaleY:0},{scaleY:1,duration:.5,ease:"power2.out"},10.914);
+tl.fromTo("#vw24",{scaleY:0},{scaleY:1,duration:.5,ease:"power2.out"},10.932);
+tl.fromTo("#vw25",{scaleY:0},{scaleY:1,duration:.5,ease:"power2.out"},10.950);
+tl.fromTo("#vw26",{scaleY:0},{scaleY:1,duration:.5,ease:"power2.out"},10.968);
+tl.fromTo("#vw27",{scaleY:0},{scaleY:1,duration:.5,ease:"power2.out"},10.986);
+tl.fromTo("#vw28",{scaleY:0},{scaleY:1,duration:.5,ease:"power2.out"},11.004);
+tl.fromTo("#vw29",{scaleY:0},{scaleY:1,duration:.5,ease:"power2.out"},11.022);
+tl.fromTo("#vw30",{scaleY:0},{scaleY:1,duration:.5,ease:"power2.out"},11.040);
+tl.fromTo("#vw31",{scaleY:0},{scaleY:1,duration:.5,ease:"power2.out"},11.058);
+tl.fromTo("#vw32",{scaleY:0},{scaleY:1,duration:.5,ease:"power2.out"},11.076);
+tl.fromTo("#vw33",{scaleY:0},{scaleY:1,duration:.5,ease:"power2.out"},11.094);
+tl.fromTo("#vw34",{scaleY:0},{scaleY:1,duration:.5,ease:"power2.out"},11.112);
+tl.fromTo("#vw35",{scaleY:0},{scaleY:1,duration:.5,ease:"power2.out"},11.130);
+tl.fromTo("#vw36",{scaleY:0},{scaleY:1,duration:.5,ease:"power2.out"},11.148);
+tl.fromTo("#vw37",{scaleY:0},{scaleY:1,duration:.5,ease:"power2.out"},11.166);
+tl.fromTo("#vw38",{scaleY:0},{scaleY:1,duration:.5,ease:"power2.out"},11.184);
+tl.fromTo("#vw39",{scaleY:0},{scaleY:1,duration:.5,ease:"power2.out"},11.202);
+tl.to("#a4",{opacity:0,duration:.2},13.8);
+tl.fromTo("#a5t",{opacity:0,y:28},{opacity:1,y:0,duration:.4,ease:"power3.out"},14.2);
+tl.fromTo("#a5u",{opacity:0,y:90},{opacity:1,y:0,duration:.6,ease:"power3.out"},14.3);
+tl.to("#a5",{opacity:0,duration:.2},21.68);
+tl.fromTo("#a6t",{opacity:0,y:26},{opacity:1,y:0,duration:.5,ease:"power3.out"},22.1);
+tl.fromTo("#nd0",{scale:0},{scale:1,duration:.34,ease:"back.out(1.6)"},22.40);
+tl.fromTo("#ln0",{opacity:0},{opacity:.45,duration:.4},22.60);
+tl.fromTo("#nd1",{scale:0},{scale:1,duration:.34,ease:"back.out(1.6)"},22.49);
+tl.fromTo("#ln1",{opacity:0},{opacity:.45,duration:.4},22.69);
+tl.fromTo("#nd2",{scale:0},{scale:1,duration:.34,ease:"back.out(1.6)"},22.58);
+tl.fromTo("#ln2",{opacity:0},{opacity:.45,duration:.4},22.78);
+tl.fromTo("#nd3",{scale:0},{scale:1,duration:.34,ease:"back.out(1.6)"},22.67);
+tl.fromTo("#ln3",{opacity:0},{opacity:.45,duration:.4},22.87);
+tl.fromTo("#nd4",{scale:0},{scale:1,duration:.34,ease:"back.out(1.6)"},22.76);
+tl.fromTo("#ln4",{opacity:0},{opacity:.45,duration:.4},22.96);
+tl.fromTo("#nd5",{scale:0},{scale:1,duration:.34,ease:"back.out(1.6)"},22.85);
+tl.fromTo("#ln5",{opacity:0},{opacity:.45,duration:.4},23.05);
+tl.fromTo("#nd6",{scale:0},{scale:1,duration:.34,ease:"back.out(1.6)"},22.94);
+tl.fromTo("#ln6",{opacity:0},{opacity:.45,duration:.4},23.14);
+tl.fromTo("#nd7",{scale:0},{scale:1,duration:.34,ease:"back.out(1.6)"},23.03);
+tl.fromTo("#ln7",{opacity:0},{opacity:.45,duration:.4},23.23);
+tl.fromTo("#nd8",{scale:0},{scale:1,duration:.34,ease:"back.out(1.6)"},23.12);
+tl.fromTo("#ln8",{opacity:0},{opacity:.45,duration:.4},23.32);
+tl.fromTo("#nd9",{scale:0},{scale:1,duration:.34,ease:"back.out(1.6)"},23.21);
+tl.fromTo("#ln9",{opacity:0},{opacity:.45,duration:.4},23.41);
+tl.fromTo("#nd10",{scale:0},{scale:1,duration:.34,ease:"back.out(1.6)"},23.30);
+tl.fromTo("#ln10",{opacity:0},{opacity:.45,duration:.4},23.50);
+tl.fromTo("#nd11",{scale:0},{scale:1,duration:.34,ease:"back.out(1.6)"},23.39);
+tl.fromTo("#ln11",{opacity:0},{opacity:.45,duration:.4},23.59);
+tl.to("#a6",{opacity:0,duration:.2},31.68);
+tl.fromTo("#a7t",{opacity:0,scale:.86},{opacity:1,scale:1,duration:.5,ease:"back.out(1.3)"},32.1);
+tl.fromTo("#a7s",{opacity:0,y:26},{opacity:1,y:0,duration:.4,ease:"power3.out"},33.0);
+tl.to("#a7",{opacity:0,duration:.2},39.68);
+tl.fromTo("#a8t",{opacity:0,y:24},{opacity:1,y:0,duration:.4,ease:"power3.out"},40.1);
+tl.fromTo("#a8c",{scale:0},{scale:1,duration:.5,ease:"back.out(1.5)"},40.3);
+tl.fromTo("#an0",{scale:0,x:0,y:0},{scale:1,x:0,y:0,duration:.44,ease:"back.out(1.6)"},40.50);
+tl.fromTo("#an1",{scale:0,x:0,y:0},{scale:1,x:0,y:0,duration:.44,ease:"back.out(1.6)"},40.61);
+tl.fromTo("#an2",{scale:0,x:0,y:0},{scale:1,x:0,y:0,duration:.44,ease:"back.out(1.6)"},40.72);
+tl.fromTo("#an3",{scale:0,x:0,y:0},{scale:1,x:0,y:0,duration:.44,ease:"back.out(1.6)"},40.83);
+tl.fromTo("#an4",{scale:0,x:0,y:0},{scale:1,x:0,y:0,duration:.44,ease:"back.out(1.6)"},40.94);
+tl.fromTo("#an5",{scale:0,x:0,y:0},{scale:1,x:0,y:0,duration:.44,ease:"back.out(1.6)"},41.05);
+tl.fromTo("#an6",{scale:0,x:0,y:0},{scale:1,x:0,y:0,duration:.44,ease:"back.out(1.6)"},41.16);
+tl.fromTo("#an7",{scale:0,x:0,y:0},{scale:1,x:0,y:0,duration:.44,ease:"back.out(1.6)"},41.27);
+tl.fromTo("#an8",{scale:0,x:0,y:0},{scale:1,x:0,y:0,duration:.44,ease:"back.out(1.6)"},41.38);
+tl.fromTo("#an9",{scale:0,x:0,y:0},{scale:1,x:0,y:0,duration:.44,ease:"back.out(1.6)"},41.49);
+tl.to("#a8",{opacity:0,duration:.2},45.68);
+tl.fromTo("#a9t",{opacity:0,y:24},{opacity:1,y:0,duration:.4,ease:"power3.out"},46.1);
+tl.fromTo("#am0",{opacity:0,y:70},{opacity:1,y:0,duration:.42,ease:"power3.out"},46.30);
+tl.fromTo("#am1",{opacity:0,y:70},{opacity:1,y:0,duration:.42,ease:"power3.out"},46.46);
+tl.fromTo("#am2",{opacity:0,y:70},{opacity:1,y:0,duration:.42,ease:"power3.out"},46.62);
+tl.fromTo("#am3",{opacity:0,y:70},{opacity:1,y:0,duration:.42,ease:"power3.out"},46.78);
+tl.to("#a9",{opacity:0,duration:.2},49.8);
+tl.fromTo("#a10w",{opacity:0,scale:.82},{opacity:1,scale:1,duration:.5,ease:"back.out(1.4)"},50.2);
+tl.fromTo("#a10s",{opacity:0,y:18},{opacity:1,y:0,duration:.4,ease:"power2.out"},50.8);
+tl.to("#root", { opacity: 1, duration: 0.02, ease: "none" }, 59.95);
+tl.seek(0);
+window.__timelines["main"] = tl;
+</script>
+</body>
+</html>

@@ -1,0 +1,2 @@
+try{const{ctx}=await import("./ctx.mjs");const{main}=await import("./main-runtime.mjs");if(!await main(ctx))process.exitCode=1}catch{process.exitCode=1;process.stdout.write(`${JSON.stringify({protocol:"form-batch.result/v1",businessOutcome:"failure",code:"FORM_BATCH_STARTUP_FAILED",content:"技能启动失败，请检查宿主 SDK 是否可加载及技能脚本是否完整；不要重试相同命令或添加 shell 参数。"})}
+`)}

@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1280, height=720" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="_base.css" />
+    <style>
+      #root {
+        position: relative;
+        width: 1280px;
+        height: 720px;
+        overflow: hidden;
+        background: #dfe6fb;
+        font-family: var(--mk-font);
+        color: var(--mk-ink);
+      }
+      .clip {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      .wash {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(60% 60% at 12% 18%, #ffffff 0%, transparent 58%),
+          radial-gradient(55% 55% at 90% 82%, #b9c7f5 0%, transparent 60%),
+          linear-gradient(155deg, #f1f5ff 0%, #d5dffb 100%);
+      }
+
+      /* 大标题：逐词着色，底部被卡片遮挡 */
+      .hero {
+        position: absolute;
+        left: 0;
+        top: 186px;
+        width: 1280px;
+        text-align: center;
+        font-size: 104px;
+        font-weight: 400;
+        letter-spacing: -0.03em;
+      }
+      .hero .w {
+        display: inline-block;
+        color: var(--mk-ink-3);
+      }
+
+      /* 前景玻璃卡片：带景深虚化 */
+      .glass {
+        position: absolute;
+        border-radius: 28px;
+        background: rgba(255, 255, 255, 0.5);
+        border: 1px solid rgba(255, 255, 255, 0.75);
+        box-shadow: 0 20px 60px rgba(40, 60, 140, 0.12);
+      }
+
+      /* 头像：圆形 */
+      .avatar {
+        position: absolute;
+        border-radius: 50%;
+        overflow: hidden;
+        box-shadow: 0 14px 36px rgba(40, 60, 140, 0.26);
+        border: 4px solid #fff;
+      }
+      .avatar .face {
+        width: 100%;
+        height: 100%;
+      }
+
+      /* 数据卡 */
+      .card {
+        position: absolute;
+        border-radius: 26px;
+        background: linear-gradient(160deg, #5b8ee6 0%, #7fa8f0 100%);
+        box-shadow: 0 22px 56px rgba(40, 80, 170, 0.34);
+        padding: 26px 30px;
+        color: #fff;
+      }
+      .card .row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 22px;
+        padding: 14px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+      }
+      .card .row:last-child {
+        border-bottom: 0;
+      }
+      .card .row span:last-child {
+        font-weight: 500;
+      }
+      .card .head {
+        font-size: 26px;
+        font-weight: 500;
+        margin-bottom: 10px;
+      }
+      .card .col3 {
+        display: flex;
+        justify-content: space-between;
+        font-size: 15px;
+        opacity: 0.8;
+        margin-top: 6px;
+      }
+      .card .col3 b {
+        display: block;
+        margin-top: 8px;
+        font-size: 22px;
+        font-weight: 500;
+        opacity: 1;
+      }
+
+      .caption {
+        position: absolute;
+        left: 0;
+        top: 600px;
+        width: 1280px;
+        text-align: center;
+        font-size: 26px;
+        color: #4c5a86;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="depth-cards"
+      data-start="0"
+      data-duration="7"
+      data-width="1280"
+      data-height="720"
+    >
+      <div class="clip wash" id="wash" data-start="0" data-duration="7" data-track-index="0"></div>
+
+      <div class="clip glass" id="gl1" data-start="0" data-duration="7" data-track-index="1" style="left: 344px; top: 96px; width: 600px; height: 372px"></div>
+
+      <div class="clip hero" id="hero" data-start="0" data-duration="7" data-track-index="2">
+        <span class="w" id="w1">Because</span> <span class="w" id="w2">you</span>
+      </div>
+
+      <div class="clip" id="mid" data-start="0" data-duration="7" data-track-index="3">
+        <div class="avatar" id="av1" style="left: 518px; top: 58px; width: 138px; height: 138px">
+          <div class="face" style="background: linear-gradient(160deg, #8f9ad6 0%, #6f7cc0 100%)"></div>
+        </div>
+        <div class="avatar" id="av2" style="left: 620px; top: 138px; width: 138px; height: 138px">
+          <div class="face" style="background: linear-gradient(160deg, #d8c6b0 0%, #b89f86 100%)"></div>
+        </div>
+      </div>
+
+      <div class="clip" id="front" data-start="0" data-duration="7" data-track-index="4">
+        <div class="card" id="c1" style="left: -46px; top: 356px; width: 98px; height: 340px"></div>
+        <div class="card" id="c2" style="left: 148px; top: 430px; width: 434px; height: 250px">
+          <div class="head">Currency exchange</div>
+          <div class="col3">
+            <span>Currency<b>USD</b></span>
+            <span>Buy<b>383,00</b></span>
+            <span>Sell<b>383,00</b></span>
+          </div>
+        </div>
+        <div class="card" id="c3" style="left: 1018px; top: 462px; width: 150px; height: 170px">
+          <div class="head" style="font-size: 22px">C360</div>
+          <div style="font-size: 15px; opacity: 0.85">Manage</div>
+        </div>
+      </div>
+
+      <div class="clip caption" id="cap" data-start="0" data-duration="7" data-track-index="5">
+        每一次选择，都被稳稳接住
+      </div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["depth-cards"] = tl;
+
+      // ===== 可调参数 =====
+      const CONFIG = {
+        words: ["Because", "you"],
+        // 景深：远景模糊、清晰、再虚
+        depth: [
+          { sel: "#gl1", blur: 3, t: 0.2 },
+          { sel: "#mid", blur: 0, t: 0.5 },
+          { sel: "#front", blur: 2, t: 0.8 },
+        ],
+      };
+
+      // 1. 远景玻璃卡
+      tl.fromTo("#gl1", { opacity: 0, scale: 0.9, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(3px)", duration: 0.9, ease: "power3.out" }, 0.2);
+
+      // 2. 标题逐词着色
+      ["#w1", "#w2"].forEach((sel, i) => {
+        tl.fromTo(sel, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 0.55 + i * 0.16);
+        tl.fromTo(sel, { color: "#b9b1ab" }, { color: "#1c1b1f", duration: 0.45, ease: "power2.out" }, 0.95 + i * 0.28);
+      });
+
+      // 3. 中景头像：错位入场
+      tl.fromTo("#av1", { opacity: 0, y: -70, scale: 0.7 }, { opacity: 1, y: 0, scale: 1, duration: 0.8, ease: "expo.out" }, 0.5);
+      tl.fromTo("#av2", { opacity: 0, y: -70, scale: 0.7 }, { opacity: 1, y: 0, scale: 1, duration: 0.8, ease: "expo.out" }, 0.68);
+
+      // 4. 前景卡片：从下方滑入
+      tl.fromTo("#c1", { opacity: 0, x: -90 }, { opacity: 1, x: 0, duration: 0.8, ease: "expo.out" }, 0.85);
+      tl.fromTo("#c2", { opacity: 0, y: 130 }, { opacity: 1, y: 0, duration: 0.85, ease: "expo.out" }, 1.0);
+      tl.fromTo("#c3", { opacity: 0, x: 90 }, { opacity: 1, x: 0, duration: 0.8, ease: "expo.out" }, 1.15);
+
+      // 5. 景深呼吸：中景清晰、前景虚化
+      tl.to("#front", { filter: "blur(2px)", duration: 0.8, ease: "power2.inOut" }, 2.2);
+      tl.to("#mid", { filter: "blur(0px)", duration: 0.8, ease: "power2.inOut" }, 2.2);
+      tl.to("#mid", { filter: "blur(2.5px)", duration: 0.9, ease: "power2.inOut" }, 3.6);
+      tl.to("#front", { filter: "blur(0px)", duration: 0.9, ease: "power2.inOut" }, 3.6);
+
+      // 6. 视差漂移
+      tl.to("#mid", { y: -8, duration: 2.0, ease: "sine.inOut" }, 2.4);
+      tl.to("#mid", { y: 0, duration: 2.0, ease: "sine.inOut" }, 4.4);
+      tl.to("#front", { y: 8, duration: 2.0, ease: "sine.inOut" }, 2.4);
+      tl.to("#front", { y: 0, duration: 2.0, ease: "sine.inOut" }, 4.4);
+
+      // 7. 字幕
+      tl.fromTo("#cap", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 2.8);
+
+      tl.seek(0);
+    </script>
+  </body>
+</html>

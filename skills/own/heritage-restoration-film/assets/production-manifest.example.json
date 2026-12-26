@@ -1,0 +1,56 @@
+{
+  "schema": "heritage-restoration-film/v1",
+  "project": {
+    "title": "项目名",
+    "artifact": "文物名称",
+    "asset_class": "concept",
+    "disclaimer": "AI生成 · 数字复原为概念演绎，不代表文物现状或科学修复结论。"
+  },
+  "references": [
+    {
+      "id": "REF01",
+      "file": "references/full-view.jpg",
+      "source": "待填真实来源",
+      "view": "全形/局部/残损细节",
+      "identity_anchors": ["锚点一", "锚点二"],
+      "usage": ["keyframe", "poster"]
+    }
+  ],
+  "shots": [
+    {
+      "shot_id": "V01",
+      "narrative_beat": "残损凝视",
+      "start": 0.0,
+      "end": 5.0,
+      "reference_ids": ["REF01"],
+      "first_frame": "frames/V01-first.png",
+      "last_frame": "frames/V01-last.png",
+      "prompt_file": "prompts/V01.txt",
+      "video_task_id": null,
+      "video_file": null,
+      "status": "planned"
+    }
+  ],
+  "models": {
+    "image": "按实际填写",
+    "video": "按实际填写",
+    "image_to_3d": "按实际填写",
+    "tts": "按实际填写"
+  },
+  "three_d": {
+    "glb": null,
+    "mesh_count": null,
+    "triangle_count": null,
+    "web_entry": null,
+    "persistence": "not-deployed"
+  },
+  "posters": [],
+  "voiceover": {
+    "source_video": null,
+    "timeline": null,
+    "audio": null
+  },
+  "open_items": [
+    "正式二维码目标未提供时不要生成假二维码"
+  ]
+}

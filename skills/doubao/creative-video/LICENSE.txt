@@ -1,0 +1,18 @@
+# 许可证与来源声明
+
+本成品合并自库内既有技能，第三方内容按其原许可证保留；原始未改目录见 archive\ 下对应 `作废_<vendor>_<name>`。
+
+## 组件许可证
+
+- **gc-still-image-motion-director**：MIT License，Copyright (c) 2026 LiamGvchi。
+- **jimeng-drama**：marketplace 技能；其预演查看器依赖 three.js（MIT License），本成品未携带该 vendor 文件。
+- **camera-motion-prompt-optimizer / cinematic-shot-prompt-expert（own 镜像）**：marketplace 技能，随附上游元信息。
+- **seedance-25 / doubao-creative-video / dreamina-canvas-cli**：库内自有技能文档与经验蒸馏。
+
+## 上游覆盖
+
+上述第三方与镜像组件随其应用升级整目录覆盖，不会自动合入本族；本地改动不会被上游保留。升级后需手工摘取新增脚本与章节，来源记录见 `assets/provenance.md`。
+
+## 免责
+
+软件按"现状"提供，不附任何明示或默示担保；使用者自行评估生成内容的肖像权、版权、音乐授权与合规风险。

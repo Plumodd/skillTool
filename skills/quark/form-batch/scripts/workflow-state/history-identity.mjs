@@ -1,0 +1,1 @@
+export function historyBindingKey(value){return`${value?.fieldId||""}\x00${value?.fingerprint||""}\x00${value?.questionNo||""}`}export function historyFailureKey(value){return value?.kind==="bound"?historyBindingKey(value):`unbound\x00${value?.questionNo||""}`}

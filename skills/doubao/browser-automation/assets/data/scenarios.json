@@ -1,0 +1,313 @@
+{
+  "scenarios": [
+    {
+      "id": "default",
+      "description": "通用兜底,未识别到类目或意图模糊",
+      "recommendedHosts": [],
+      "clarificationHint": "想做什么？目标站点是哪个？",
+      "navBudgetPerLeg": 2,
+      "multiSiteBuffer": 3
+    },
+    {
+      "id": "ecommerce",
+      "description": "电商购物 / 比价 / 商品查询 / 优惠核对 / 评价检索",
+      "recommendedHosts": [
+        "taobao.com",
+        "tmall.com",
+        "jd.com",
+        "pinduoduo.com",
+        "1688.com",
+        "suning.com",
+        "vip.com",
+        "dangdang.com",
+        "xiaohongshu.com",
+        "dewu.com",
+        "amazon.com",
+        "ebay.com",
+        "walmart.com",
+        "etsy.com",
+        "target.com",
+        "aliexpress.com"
+      ],
+      "clarificationHint": "想买/比价/查评价哪类商品？在哪个平台？",
+      "navBudgetPerLeg": 2,
+      "multiSiteBuffer": 3
+    },
+    {
+      "id": "socialMedia",
+      "description": "社交媒体内容浏览 / 信息采集 / 舆情分析 / 关注 / 收藏",
+      "recommendedHosts": [
+        "weibo.com",
+        "zhihu.com",
+        "douban.com",
+        "tieba.baidu.com",
+        "weixin.qq.com",
+        "qzone.qq.com",
+        "maimai.cn",
+        "jianshu.com",
+        "guokr.com",
+        "hupu.com",
+        "xiaohongshu.com",
+        "bilibili.com",
+        "facebook.com",
+        "x.com",
+        "instagram.com",
+        "linkedin.com",
+        "reddit.com",
+        "threads.net"
+      ],
+      "clarificationHint": "在哪个平台？想浏览/搜索/采集什么内容？",
+      "navBudgetPerLeg": 2,
+      "multiSiteBuffer": 3
+    },
+    {
+      "id": "shortVideo",
+      "description": "短视频 / 长视频 / 直播 / 影视播放 / 频道订阅（仅观看/搜索，发评论/回复/弹幕走 reply）",
+      "recommendedHosts": [
+        "douyin.com",
+        "kuaishou.com",
+        "bilibili.com",
+        "iqiyi.com",
+        "youku.com",
+        "v.qq.com",
+        "mgtv.com",
+        "ixigua.com",
+        "1905.com",
+        "youtube.com",
+        "netflix.com",
+        "twitch.tv",
+        "disneyplus.com",
+        "tiktok.com",
+        "pinterest.com"
+      ],
+      "clarificationHint": "在哪个平台？想看/搜索什么内容？",
+      "navBudgetPerLeg": 2,
+      "multiSiteBuffer": 3
+    },
+    {
+      "id": "search",
+      "description": "通用搜索 / 信息检索 / 网页查询 / 关键词搜索",
+      "recommendedHosts": [
+        "quark.cn/s",
+        "google.com",
+        "bing.com",
+        "sogou.com",
+        "so.com",
+        "sm.cn",
+        "duckduckgo.com"
+      ],
+      "clarificationHint": "搜索什么关键词？",
+      "navBudgetPerLeg": 1,
+      "multiSiteBuffer": 2,
+      "allowSearchEngines": true
+    },
+    {
+      "id": "recruiting",
+      "description": "招聘求职 / 岗位搜索 / 投递简历 / 公司点评 / 薪资行情 / 内推机会",
+      "recommendedHosts": [
+        "zhipin.com",
+        "liepin.com",
+        "lagou.com",
+        "51job.com",
+        "zhaopin.com"
+      ],
+      "clarificationHint": "求职/招人/查公司？岗位或行业关键词是？",
+      "navBudgetPerLeg": 2,
+      "multiSiteBuffer": 3
+    },
+    {
+      "id": "travel",
+      "description": "出行预订 / 机票火车 / 酒店民宿 / 路线攻略 / 景点门票 / 价格比对",
+      "recommendedHosts": [
+        "ctrip.com",
+        "qunar.com",
+        "fliggy.com",
+        "tuniu.com",
+        "mafengwo.cn",
+        "12306.cn",
+        "elong.com",
+        "booking.com",
+        "expedia.com",
+        "airbnb.com"
+      ],
+      "clarificationHint": "订机票/酒店/火车还是查攻略？目的地和日期是？",
+      "navBudgetPerLeg": 2,
+      "multiSiteBuffer": 3
+    },
+    {
+      "id": "localService",
+      "description": "本地生活 / 团购外卖 / 商家点评 / 同城分类 / 二手交易 / 房源查询",
+      "recommendedHosts": [
+        "meituan.com",
+        "dianping.com",
+        "ele.me",
+        "58.com",
+        "ganji.com"
+      ],
+      "clarificationHint": "找店/团购/外卖还是同城服务？在哪个城市？",
+      "navBudgetPerLeg": 2,
+      "multiSiteBuffer": 3
+    },
+    {
+      "id": "news",
+      "description": "新闻资讯 / 热点追踪 / 时政经济 / 专题报道 / 评论解读 / 多媒体报道",
+      "recommendedHosts": [
+        "sina.com.cn",
+        "sohu.com",
+        "163.com",
+        "ifeng.com",
+        "news.cn",
+        "thepaper.cn",
+        "huanqiu.com",
+        "cctv.com",
+        "people.com.cn",
+        "xinhuanet.com",
+        "chinanews.com.cn",
+        "cnn.com",
+        "bbc.com",
+        "nytimes.com"
+      ],
+      "clarificationHint": "看什么领域的新闻？偏好哪家媒体？",
+      "navBudgetPerLeg": 2,
+      "multiSiteBuffer": 3
+    },
+    {
+      "id": "sports",
+      "description": "体育赛事 / 赛况比分 / 排名积分 / 球队状态 / 伤病动态 / 赛事预测分析",
+      "recommendedHosts": [
+        "sina.com.cn",
+        "hupu.com",
+        "dongqiudi.com",
+        "zhibo8.com",
+        "espn.com",
+        "fifa.com",
+        "scoresports.com"
+      ],
+      "clarificationHint": "看哪项赛事？想了解赛况、排名还是球队分析？",
+      "navBudgetPerLeg": 2,
+      "multiSiteBuffer": 3
+    },
+    {
+      "id": "reply",
+      "description": "回复消息/评论/私信，发表评论/留言/弹幕，发布内容，发送私信等社交/IM 写操作（邮件回复走 email）",
+      "recommendedHosts": [
+        "xiaohongshu.com",
+        "bilibili.com",
+        "weibo.com",
+        "zhihu.com",
+        "douyin.com"
+      ],
+      "clarificationHint": "回复哪个平台的消息？私信/评论/弹幕？",
+      "navBudgetPerLeg": 2,
+      "multiSiteBuffer": 3
+    },
+    {
+      "id": "email",
+      "description": "通用邮件操作：查看/检索/阅读、批量回复、转发、撰写、草稿及附件下载；不处理受支持邮箱的指定邮件回复交接",
+      "recommendedHosts": [
+        "mail.163.com",
+        "mail.google.com",
+        "outlook.live.com",
+        "outlook.office.com",
+        "mail.qq.com"
+      ],
+      "clarificationHint": "哪个邮箱？查看/回复/写新邮件？",
+      "navBudgetPerLeg": 2,
+      "multiSiteBuffer": 3
+    },
+    {
+      "id": "specific-email",
+      "description": "指定 Gmail、阿里企业邮箱、QQ、网易 163、企业微信邮箱单封回复：进详情后交给 email-reply",
+      "recommendedHosts": [
+        "mail.google.com",
+        "mail.alibaba-inc.com",
+        "mail.qq.com",
+        "mail.163.com",
+        "exmail.qq.com"
+      ],
+      "clarificationHint": "请选择一封 Gmail、阿里企业邮箱、QQ、163 或企业微信邮箱邮件回复。",
+      "navBudgetPerLeg": 2,
+      "multiSiteBuffer": 3
+    },
+    {
+      "id": "email-reply-fallback",
+      "description": "email-reply 不可恢复失败后的当前邮件详情页回复兜底",
+      "recommendedHosts": [],
+      "clarificationHint": "邮件回复脚本失败，请按兜底流程处理当前详情页。",
+      "navBudgetPerLeg": 2,
+      "multiSiteBuffer": 0
+    },
+    {
+      "id": "officeCollab",
+      "description": "在线文档 / 表格协作 / 多人编辑 / 评论批注 / 团队空间",
+      "recommendedHosts": [],
+      "clarificationHint": "哪个平台？操作文档/表格/幻灯片？",
+      "navBudgetPerLeg": 2,
+      "multiSiteBuffer": 3
+    },
+    {
+      "id": "cloudDisk",
+      "description": "网盘文件检索 / 分享链接获取 / 提取码确认 / 容量查询",
+      "recommendedHosts": [],
+      "clarificationHint": "哪个网盘？找文件还是拿分享链接？",
+      "navBudgetPerLeg": 2,
+      "multiSiteBuffer": 3
+    },
+    {
+      "id": "docLibrary",
+      "description": "在线文库 / 论文检索 / 文档预览 / 元数据 + 摘要(付费墙明示)",
+      "recommendedHosts": [],
+      "clarificationHint": "哪个文库？搜索什么主题的文档？",
+      "navBudgetPerLeg": 2,
+      "multiSiteBuffer": 3
+    },
+    {
+      "id": "designAssets",
+      "description": "设计素材 / 图库检索 / 灵感参考 / 缩略图浏览 / 授权确认",
+      "recommendedHosts": [],
+      "clarificationHint": "哪个素材站？找什么类型的素材？",
+      "navBudgetPerLeg": 2,
+      "multiSiteBuffer": 3
+    },
+    {
+      "id": "formFilling",
+      "description": "表单填写 / 问卷作答 / 试题练习 / 做题答题 / 信息录入 / 预约申请",
+      "recommendedHosts": [
+        "wjx.cn",
+        "v.wjx.cn",
+        "ks.wjx.com",
+        "mnks.jxedt.com",
+        "jxedt.com",
+        "examcoo.com"
+      ],
+      "clarificationHint": "在哪个网站？要填写哪些信息或回答哪类题目？",
+      "navBudgetPerLeg": 3,
+      "multiSiteBuffer": 2
+    },
+    {
+      "id": "resource",
+      "description": "资源搜索与下载 / 嗅探 / 文档下载 /  软件安装包下载 / 图片下载 / 音视频下载 / app下载",
+      "recommendedHosts": ["quark.cn/s"],
+      "clarificationHint": "下载什么资源？格式/版本/来源有偏好吗？",
+      "navBudgetPerLeg": 3,
+      "multiSiteBuffer": 4,
+      "allowSearchEngines": true
+    },
+    {
+      "id": "history",
+      "description": "个人浏览历史查询 / 最近看过的页面 / 历史记录回溯 / 模糊回忆",
+      "recommendedHosts": [],
+      "clarificationHint": "想找什么时候看过的页面？记得什么关键词？",
+      "navBudgetPerLeg": 1,
+      "multiSiteBuffer": 1
+    },
+    {
+      "id": "docExport",
+      "description": "网页内容提取并导出为文档（PDF/Word/Excel）",
+      "recommendedHosts": [],
+      "clarificationHint": "导出为什么格式？需要全部内容还是部分？",
+      "navBudgetPerLeg": 2,
+      "multiSiteBuffer": 2
+    }
+  ]
+}

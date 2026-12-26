@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1280, height=720" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="_base.css" />
+    <style>
+      #root {
+        position: relative;
+        width: 1280px;
+        height: 720px;
+        overflow: hidden;
+        background: #f5f2ec;
+        font-family: var(--mk-font);
+        color: var(--mk-ink);
+      }
+      .clip {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      .left {
+        position: absolute;
+        left: 68px;
+        top: 0;
+        width: 430px;
+        height: 720px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 20px;
+      }
+      .headline {
+        font-size: 72px;
+        font-weight: 700;
+        line-height: 1.16;
+        letter-spacing: -0.02em;
+      }
+      .headline .accent {
+        color: var(--mk-violet);
+      }
+      .sub {
+        font-size: 19px;
+        color: var(--mk-ink-2);
+        line-height: 1.6;
+      }
+
+      /* 拍立得卡片 */
+      .polaroid {
+        position: absolute;
+        width: 196px;
+        padding: 10px 10px 34px;
+        background: #fff;
+        box-shadow: 0 12px 30px rgba(28, 27, 31, 0.14);
+        border-radius: 3px;
+      }
+      .polaroid .ph {
+        width: 176px;
+        height: 176px;
+        border-radius: 2px;
+      }
+      .polaroid .cap {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 9px;
+        text-align: center;
+        font-size: 14px;
+        color: var(--mk-ink-2);
+        letter-spacing: 0.06em;
+      }
+      /* 胶带 */
+      .polaroid .tape {
+        position: absolute;
+        left: 50%;
+        top: -11px;
+        width: 62px;
+        height: 22px;
+        margin-left: -31px;
+        background: rgba(214, 196, 160, 0.85);
+        border-radius: 1px;
+      }
+
+      /* 便签 */
+      .note {
+        position: absolute;
+        left: 476px;
+        top: 384px;
+        width: 156px;
+        padding: 18px 20px;
+        background: var(--mk-mint);
+        border-radius: 4px;
+        box-shadow: 0 8px 22px rgba(28, 27, 31, 0.08);
+        font-size: 16px;
+        line-height: 1.6;
+        color: #3c6b54;
+      }
+      .note b {
+        display: block;
+        font-weight: 500;
+      }
+
+      /* 手绘虚线路径 */
+      .sketch {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1280px;
+        height: 720px;
+        pointer-events: none;
+      }
+      .sketch path {
+        fill: none;
+        stroke: rgba(111, 108, 246, 0.35);
+        stroke-width: 1.5;
+        stroke-dasharray: 4 5;
+      }
+      .sketch ellipse {
+        fill: none;
+        stroke: rgba(236, 107, 156, 0.55);
+        stroke-width: 1.5;
+        stroke-dasharray: 4 4;
+      }
+
+      .quote {
+        position: absolute;
+        left: 672px;
+        top: 404px;
+        width: 280px;
+        font-size: 19px;
+        line-height: 1.7;
+        color: var(--mk-ink-2);
+      }
+
+      /* 贴纸 */
+      .sticker {
+        position: absolute;
+        width: 34px;
+        height: 34px;
+      }
+      .spark {
+        position: absolute;
+        left: 652px;
+        top: 84px;
+        width: 42px;
+        height: 42px;
+      }
+      .heart {
+        position: absolute;
+        left: 946px;
+        top: 96px;
+        width: 38px;
+        height: 36px;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="polaroid-scatter"
+      data-start="0"
+      data-duration="6"
+      data-width="1280"
+      data-height="720"
+    >
+      <div class="clip mk-dots-bg" id="bg" data-start="0" data-duration="6" data-track-index="0"></div>
+
+      <svg class="clip sketch" id="sketch" data-start="0" data-duration="6" data-track-index="1" viewBox="0 0 1280 720">
+        <path id="sk1" d="M 700 340 C 760 400, 830 390, 880 330" />
+        <path id="sk2" d="M 880 330 C 960 300, 1010 340, 1040 390" />
+        <ellipse id="sk3" cx="498" cy="364" rx="38" ry="34" />
+      </svg>
+
+      <div class="clip left" data-start="0" data-duration="6" data-track-index="2">
+        <div><span class="mk-pill" id="pill"><span class="mk-dot"></span>创造 · 自由画板</span></div>
+        <div class="headline">
+          <div id="h1">自由画板，</div>
+          <div class="accent" id="h2">随手成册</div>
+        </div>
+        <div class="sub" id="sub">25 套手账版式 · 拍立得 / 胶带 / 贴纸</div>
+        <div id="chip"><span class="mk-chip">版式 <b style="color: var(--mk-violet); font-weight: 500">11</b> / 25</span></div>
+      </div>
+
+      <div class="clip" id="stage" data-start="0" data-duration="6" data-track-index="3">
+        <div class="polaroid" id="p1" style="left: 422px; top: 122px">
+          <div class="tape"></div>
+          <div class="ph" style="background: linear-gradient(135deg, #5b7f6e 0%, #9fb89a 45%, #e8d9b0 100%)"></div>
+          <div class="cap">雨窗 · 光影</div>
+        </div>
+        <div class="polaroid" id="p2" style="left: 632px; top: 88px">
+          <div class="tape"></div>
+          <div class="ph" style="background: linear-gradient(160deg, #f2ede8 0%, #e6d5cf 55%, #d9bfb8 100%)"></div>
+          <div class="cap">樱花 · 春日</div>
+        </div>
+        <div class="polaroid" id="p3" style="left: 826px; top: 170px">
+          <div class="tape"></div>
+          <div class="ph" style="background: linear-gradient(180deg, #3d3522 0%, #8a6f2a 50%, #c79a3a 100%)"></div>
+          <div class="cap">黄昏 · 山野</div>
+        </div>
+
+        <div class="note" id="note"><b>拍摄手账</b>参考图 · 03</div>
+        <div class="quote" id="quote">光和雨都收进参考里，<br />等一场合适的天色。</div>
+
+        <svg class="spark" id="spark" viewBox="0 0 42 42">
+          <path d="M21 2 L24.5 17.5 L40 21 L24.5 24.5 L21 40 L17.5 24.5 L2 21 L17.5 17.5 Z" fill="#f2b233" />
+        </svg>
+        <svg class="heart" id="heart" viewBox="0 0 38 36">
+          <path d="M19 35 C4 24, 0 15, 0 9.5 C0 4, 4.5 0, 10 0 C14 0, 17 2.5, 19 6 C21 2.5, 24 0, 28 0 C33.5 0, 38 4, 38 9.5 C38 15, 34 24, 19 35 Z" fill="#e8645a" />
+        </svg>
+      </div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["polaroid-scatter"] = tl;
+
+      // ===== 可调参数 =====
+      const CONFIG = {
+        // 卡片最终姿态：[x, y, rotation]
+        cards: [
+          { sel: "#p1", x: 0, y: 0, rot: -7 },
+          { sel: "#p2", x: 0, y: 0, rot: 6 },
+          { sel: "#p3", x: 0, y: 0, rot: -4 },
+        ],
+        scatter: 520, // 入场时散布距离
+      };
+
+      // 1. 左侧文案
+      tl.fromTo("#pill", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.1);
+      tl.fromTo("#h1", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 0.22);
+      tl.fromTo("#h2", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 0.34);
+      tl.fromTo("#sub", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.5);
+      tl.fromTo("#chip", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.68);
+
+      // 2. 拍立得：从四周飞入并旋转归位
+      const dirs = [
+        [-1, -0.6],
+        [0.2, -1],
+        [1, -0.3],
+      ];
+      CONFIG.cards.forEach((c, i) => {
+        const [dx, dy] = dirs[i];
+        tl.fromTo(
+          c.sel,
+          {
+            opacity: 0,
+            x: dx * CONFIG.scatter,
+            y: dy * CONFIG.scatter,
+            rotation: c.rot + (i % 2 ? 40 : -40),
+            scale: 0.8,
+          },
+          { opacity: 1, x: c.x, y: c.y, rotation: c.rot, scale: 1, duration: 0.95, ease: "expo.out" },
+          0.45 + i * 0.13
+        );
+        // 落位后轻微呼吸
+        tl.to(c.sel, { y: c.y - 6, rotation: c.rot + (i % 2 ? 1.2 : -1.2), duration: 1.6, ease: "sine.inOut" }, 1.6 + i * 0.2);
+        tl.to(c.sel, { y: c.y, rotation: c.rot, duration: 1.6, ease: "sine.inOut" }, 3.3 + i * 0.2);
+      });
+
+      // 3. 手绘虚线：描边生长
+      ["#sk1", "#sk2"].forEach((sel, i) => {
+        const el = document.querySelector(sel);
+        const len = el.getTotalLength();
+        gsap.set(el, { strokeDasharray: `${len} ${len}`, strokeDashoffset: len });
+        tl.to(el, { strokeDashoffset: 0, duration: 0.7, ease: "power2.inOut" }, 1.3 + i * 0.45);
+      });
+      tl.fromTo("#sk3", { opacity: 0, scale: 0.6, transformOrigin: "center" }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(2)" }, 1.9);
+
+      // 4. 便签与引言
+      tl.fromTo("#note", { opacity: 0, y: 24, rotation: -6 }, { opacity: 1, y: 0, rotation: -3, duration: 0.6, ease: "power3.out" }, 1.7);
+      tl.fromTo("#quote", { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.6, ease: "power2.out" }, 2.2);
+
+      // 5. 贴纸弹出
+      tl.fromTo("#spark", { opacity: 0, scale: 0, rotation: -90 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.5, ease: "back.out(2.4)" }, 1.5);
+      tl.fromTo("#heart", { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(2.4)" }, 1.75);
+      tl.to("#spark", { rotation: 18, duration: 0.9, ease: "sine.inOut", repeat: 3, yoyo: true }, 2.1);
+      tl.to("#heart", { scale: 1.14, duration: 0.5, ease: "sine.inOut", repeat: 3, yoyo: true }, 2.3);
+
+      tl.seek(0);
+    </script>
+  </body>
+</html>

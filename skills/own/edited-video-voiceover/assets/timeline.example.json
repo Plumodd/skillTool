@@ -1,0 +1,27 @@
+{
+  "schema": "edited-video-voiceover/v1",
+  "duration": 12.0,
+  "segments": [
+    {
+      "id": 1,
+      "start": 0.5,
+      "end": 3.8,
+      "text": "先从画面建立主题，再给观众一点观看时间。",
+      "file": "01.mp3"
+    },
+    {
+      "id": 2,
+      "start": 4.2,
+      "end": 7.8,
+      "text": "旁白跟随镜头解释正在发生的变化，而不是抢在画面前面。",
+      "file": "02.mp3"
+    },
+    {
+      "id": 3,
+      "start": 8.2,
+      "end": 10.8,
+      "text": "结尾收束，保留最后的视觉余韵。",
+      "file": "03.mp3"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+export function createSiereduFieldId(sectionId,cardId){return`sieredu:${sectionId}:${cardId}:main`}

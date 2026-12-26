@@ -1,0 +1,16 @@
+# 许可证与来源声明
+
+本成品合并自库内既有技能，第三方内容按其原许可证保留；原始未改目录见 archive\ 下对应 `作废_<vendor>_<name>`。
+
+## 组件许可证
+
+- **byted-mediakit-image / byted-mediakit-shared / byted-mediakit-video**：MIT License，Copyright © 2025 Beijing Volcano Engine Technology Ltd.
+- 外部 `mediakit-cli` 二进制及其服务端能力由运行环境注入，不在本成品内分发；其许可证与条款以发行方为准。
+
+## 上游覆盖
+
+上述组件随其应用升级整目录覆盖，不会自动合入本族；本地改动不会被上游保留。升级后需手工摘取新增工具、枚举与限制变更，来源记录见 `assets/provenance.md`。
+
+## 免责
+
+软件按"现状"提供，不附任何明示或默示担保；使用者自行评估处理结果的版权、隐私与合规风险。

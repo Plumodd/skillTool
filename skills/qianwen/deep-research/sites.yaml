@@ -1,0 +1,33 @@
+# 舆情收集站点配置
+# 定义支持的站点及其属性
+
+sites:
+  weibo:
+    name: 微博
+    domain: weibo.com
+    url: https://www.weibo.com
+    require_login: true
+
+  xiaohongshu:
+    name: 小红书
+    domain: xiaohongshu.com
+    url: https://www.xiaohongshu.com
+    require_login: true
+
+  bilibili:
+    name: B站
+    domain: bilibili.com
+    url: https://www.bilibili.com
+    require_login: true
+
+  zhihu:
+    name: 知乎
+    domain: zhihu.com
+    url: https://www.zhihu.com
+    require_login: true
+
+  douyin:
+    name: 抖音
+    domain: douyin.com
+    url: https://www.douyin.com
+    require_login: true

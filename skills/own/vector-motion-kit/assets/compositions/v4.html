@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1280, height=720" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+@font-face{font-family:"Urbanist";src:url("../assets/fonts/urbanist.ttf") format("truetype");font-weight:100 900;font-style:normal}
+@font-face{font-family:"Nunito";src:url("../assets/fonts/nunito.ttf") format("truetype");font-weight:100 900;font-style:normal}
+@font-face{font-family:"Poppins";src:url("../assets/fonts/poppins-v24-latin-regular.ttf") format("truetype");font-weight:400;font-style:normal}
+@font-face{font-family:"Poppins";src:url("../assets/fonts/poppins-v24-latin-700.ttf") format("truetype");font-weight:700;font-style:normal}
+@font-face{font-family:"Playfair";src:url("../assets/fonts/playfair-display-v40-latin-700.ttf") format("truetype");font-weight:700;font-style:normal}
+:root{--ink:#1a1627;--lav:#c9b6fb;--accent:#8a6bf0;--sans:"Urbanist",sans-serif;--round:"Nunito",sans-serif;--serif:"Playfair",serif}
+*{box-sizing:border-box}
+html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:transparent}
+#root{position:relative;width:1280px;height:720px;overflow:hidden;background:#f7f5fb;color:var(--ink);font-family:var(--sans)}
+.clip{position:absolute;inset:0;overflow:hidden}
+.center{position:absolute;left:0;width:1280px;text-align:center}
+.acc{font-family:var(--serif);font-style:italic;font-weight:700;color:var(--accent)}
+.screen{position:absolute;background:#fff;border-radius:26px;box-shadow:0 26px 60px rgba(60,40,130,.22);overflow:hidden}
+.card{position:absolute;background:#fff;border-radius:16px;box-shadow:0 12px 30px rgba(60,40,130,.13)}
+.pill{position:absolute;background:#fff;border-radius:999px;box-shadow:0 5px 16px rgba(60,40,130,.13);font-size:12px;padding:7px 14px;color:#39334d}
+.rowline{height:12px;border-radius:6px;background:#ece9f5;margin-bottom:9px}
+
+
+.c4arc{position:absolute;border-radius:50%;border-width:34px;border-style:solid;transform-origin:center}
+.c4phone{position:absolute;width:350px;height:650px;background:#fff;border-radius:42px;box-shadow:inset 0 0 0 7px #23212b,0 30px 66px rgba(40,30,80,.22);overflow:hidden}
+.c4bub{position:absolute;padding:12px 16px;border-radius:18px;background:#fff;box-shadow:0 8px 22px rgba(40,30,80,.13);font-size:13px;line-height:1.5;max-width:250px}
+.c4ttl{position:absolute;font-size:72px;line-height:1.12;font-weight:700;letter-spacing:-.045em;color:#24202c}
+.c4bar{position:absolute;bottom:0;width:46px;border-radius:14px 14px 0 0}
+.c4mascot{position:absolute;width:112px;height:112px;border-radius:50% 50% 46% 46%;box-shadow:inset -8px -12px 18px rgba(0,0,0,.12),0 12px 24px rgba(40,30,80,.16)}
+.c4mascot::before,.c4mascot::after{content:"";position:absolute;top:38px;width:14px;height:18px;border-radius:50%;background:#1d1a26}
+.c4mascot::before{left:29px}.c4mascot::after{right:29px}
+
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-width="1280" data-height="720" data-fps="30">
+<div class="clip" id="c1" data-start="0" data-duration="3.0" data-track-index="1"><div class="c4arc" id="ca0" style="left:-120px;top:-160px;width:620px;height:620px;border-color:#ffcf3f;transform:rotate(20deg)"></div><div class="c4arc" id="ca1" style="left:780px;top:340px;width:560px;height:560px;border-color:#ff4f9a;transform:rotate(-30deg)"></div><div class="c4arc" id="ca2" style="left:-160px;top:380px;width:500px;height:500px;border-color:#7c4dff;transform:rotate(40deg)"></div><div class="c4arc" id="ca3" style="left:830px;top:-180px;width:480px;height:480px;border-color:#39d9a0;transform:rotate(-15deg)"></div><div class="c4arc" id="ca4" style="left:400px;top:250px;width:680px;height:680px;border-color:#49b9ff;transform:rotate(60deg)"></div><div id="c1t" class="c4ttl center" style="top:170px">小小日常，<br />大大改变</div></div>
+<div class="clip" id="c2" data-start="3.0" data-duration="3.0" data-track-index="2"><div id="c2p" class="c4phone" style="left:465px;top:30px"><div style="padding:22px;font-size:16px;font-weight:700">Doti</div><div class="rowline" style="margin:14px 20px"></div><div class="rowline" style="margin:14px 20px"></div><div class="rowline" style="margin:14px 20px"></div><div class="rowline" style="margin:14px 20px"></div><div class="rowline" style="margin:14px 20px"></div><div class="rowline" style="margin:14px 20px"></div><div class="rowline" style="margin:14px 20px"></div><div class="rowline" style="margin:14px 20px"></div><div class="rowline" style="margin:14px 20px"></div><div class="rowline" style="margin:14px 20px"></div><div class="rowline" style="margin:14px 20px"></div><div class="rowline" style="margin:14px 20px"></div></div><div id="c2t" class="center" style="top:100px;font-size:44px">A life well planned</div></div>
+<div class="clip" id="c3" data-start="6.0" data-duration="5.0" data-track-index="3"><div id="c3p" class="c4phone" style="left:465px;top:30px"><div style="padding:22px;font-size:16px;font-weight:700">Doti</div><div class="rowline" style="margin:14px 20px"></div><div class="rowline" style="margin:14px 20px"></div><div class="rowline" style="margin:14px 20px"></div><div class="rowline" style="margin:14px 20px"></div><div class="rowline" style="margin:14px 20px"></div><div class="rowline" style="margin:14px 20px"></div><div class="rowline" style="margin:14px 20px"></div><div class="rowline" style="margin:14px 20px"></div><div class="rowline" style="margin:14px 20px"></div><div class="rowline" style="margin:14px 20px"></div><div class="rowline" style="margin:14px 20px"></div><div class="rowline" style="margin:14px 20px"></div><div class="rowline" style="margin:14px 20px"></div><div class="rowline" style="margin:14px 20px"></div></div><div class="c4bub" id="cb0" style="left:80px;top:110px">Good morning!</div><div class="c4bub" id="cb1" style="left:820px;top:170px">45 mins breaking news</div><div class="c4bub" id="cb2" style="left:110px;top:250px">10 mins workout</div><div class="c4bub" id="cb3" style="left:790px;top:300px">Lunch break 🍜</div></div>
+<div class="clip" id="c4" data-start="11.0" data-duration="4.0" data-track-index="4"><div id="c4t" class="c4ttl" style="left:80px;top:130px;width:470px">Unlock Sleep Insights <span class="acc">With Daily Reports</span></div><div class="c4phone" id="c4p" style="left:760px;top:50px;transform:scale(.9);transform-origin:top left"><div style="padding:20px;font-size:14px;font-weight:700">Sleep report</div><div class="rowline" style="margin:12px 18px"></div><div class="rowline" style="margin:12px 18px"></div><div class="rowline" style="margin:12px 18px"></div><div class="rowline" style="margin:12px 18px"></div><div class="rowline" style="margin:12px 18px"></div><div class="rowline" style="margin:12px 18px"></div><div class="rowline" style="margin:12px 18px"></div><div class="rowline" style="margin:12px 18px"></div><div class="rowline" style="margin:12px 18px"></div><div class="rowline" style="margin:12px 18px"></div><div class="rowline" style="margin:12px 18px"></div><div class="rowline" style="margin:12px 18px"></div></div></div>
+<div class="clip" id="c5" data-start="15.0" data-duration="9.0" data-track-index="5"><div id="c5t" class="c4ttl" style="left:70px;top:90px;width:470px">Make Every Bite Count <span class="acc">With Doti</span></div><div id="c5bars" style="position:absolute;left:100px;top:220px;width:1080px;height:420px"><div class="c4bar" id="cbar0" style="left:170px;height:40px;background:#ffb63f"></div><div class="c4bar" id="cbar1" style="left:262px;height:111px;background:#ff5c8a"></div><div class="c4bar" id="cbar2" style="left:354px;height:182px;background:#7b5cf5"></div><div class="c4bar" id="cbar3" style="left:446px;height:43px;background:#39d0a5"></div><div class="c4bar" id="cbar4" style="left:538px;height:114px;background:#4fb8ff"></div><div class="c4bar" id="cbar5" style="left:630px;height:185px;background:#ffb63f"></div><div class="c4bar" id="cbar6" style="left:722px;height:46px;background:#ff5c8a"></div><div class="c4bar" id="cbar7" style="left:814px;height:117px;background:#7b5cf5"></div><div class="c4bar" id="cbar8" style="left:906px;height:188px;background:#39d0a5"></div><div class="c4bar" id="cbar9" style="left:998px;height:49px;background:#4fb8ff"></div></div></div>
+<div class="clip" id="c6" data-start="24.0" data-duration="6.0" data-track-index="6"><div id="c6t" class="center" style="top:90px;font-size:46px">HRV Quality</div><svg id="c6ring" width="420" height="420" viewBox="0 0 420 420" style="position:absolute;left:430px;top:170px"><circle cx="210" cy="210" r="170" fill="none" stroke="#ece9f4" stroke-width="26"/><circle id="c6arc" cx="210" cy="210" r="170" fill="none" stroke="url(#hg)" stroke-width="26" stroke-linecap="round" stroke-dasharray="1068" stroke-dashoffset="1068" transform="rotate(-90 210 210)"/><defs><linearGradient id="hg"><stop offset="0" stop-color="#ffd24a"/><stop offset=".5" stop-color="#ff5c8a"/><stop offset="1" stop-color="#7b5cf5"/></linearGradient></defs></svg><div id="c6s" class="center" style="top:330px;font-size:30px">Pay Attention To Stress</div></div>
+<div class="clip" id="c7" data-start="30.0" data-duration="5.0" data-track-index="7"><div class="c4arc" style="left:420px;top:-180px;width:640px;height:640px;border-color:#9b7bf5;border-width:40px"></div><div id="c7t" class="center" style="top:280px;font-size:70px;font-weight:700">Habit Tracker</div><div id="c7s" class="center" style="top:370px;font-size:30px">Daily Planner</div></div>
+<div class="clip" id="c8" data-start="35.0" data-duration="11.0" data-track-index="8"><div id="c8t" class="center" style="top:80px;font-size:66px;font-weight:700;line-height:1.12">Make Every Day<br />Better With DOTI</div><div class="c4mascot" id="cm0" style="left:250px;top:280px;background:#5edb78"></div><div class="c4mascot" id="cm1" style="left:440px;top:320px;background:#ff6a8b"></div><div class="c4mascot" id="cm2" style="left:630px;top:280px;background:#9b7bf5"></div><div class="c4mascot" id="cm3" style="left:820px;top:320px;background:#ffc94d"></div><div class="c4mascot" id="cm4" style="left:1010px;top:280px;background:#5ec8f0"></div></div>
+<div class="clip" id="c9" data-start="46.0" data-duration="11.0" data-track-index="9"><div id="c9p" class="c4phone" style="left:465px;top:30px"><div style="padding:20px;font-size:15px;font-weight:700">Daily tasks</div><div style="margin:14px 18px;padding:14px;background:#f7f5fb;border-radius:12px;font-size:12px">Read for 1 hour</div><div style="margin:14px 18px;padding:14px;background:#f7f5fb;border-radius:12px;font-size:12px">Eat an apple</div><div style="margin:14px 18px;padding:14px;background:#f7f5fb;border-radius:12px;font-size:12px">Workout 45 mins</div><div style="margin:14px 18px;padding:14px;background:#f7f5fb;border-radius:12px;font-size:12px">Skin care</div></div><div class="c4bub" id="c9b1" style="left:100px;top:180px">Read for 1 hour</div><div class="c4bub" id="c9b2" style="left:870px;top:330px">Eat an apple</div></div>
+<div class="clip" id="c10" data-start="57.0" data-duration="12.0" data-track-index="10"><div id="c10t" class="center" style="top:70px;font-size:60px;font-weight:700">All Habit Tracker<br />&amp; Daily Planner</div><div id="c10p" class="c4phone" style="left:465px;top:180px;transform:scale(.72);transform-origin:top center"><div style="padding:20px;font-size:15px;font-weight:700">Doti</div><div class="rowline" style="margin:12px 18px"></div><div class="rowline" style="margin:12px 18px"></div><div class="rowline" style="margin:12px 18px"></div><div class="rowline" style="margin:12px 18px"></div><div class="rowline" style="margin:12px 18px"></div><div class="rowline" style="margin:12px 18px"></div><div class="rowline" style="margin:12px 18px"></div><div class="rowline" style="margin:12px 18px"></div><div class="rowline" style="margin:12px 18px"></div><div class="rowline" style="margin:12px 18px"></div><div class="rowline" style="margin:12px 18px"></div><div class="rowline" style="margin:12px 18px"></div></div></div>
+
+</div>
+<script>
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#c1t",{opacity:0,y:36},{opacity:1,y:0,duration:.5,ease:"power3.out"},.2);
+tl.fromTo("#ca0",{scale:.5,opacity:0,rotation:30},{scale:1,opacity:1,rotation:0,duration:.8,ease:"power3.out"},0.15);
+tl.fromTo("#ca1",{scale:.5,opacity:0,rotation:19},{scale:1,opacity:1,rotation:0,duration:.8,ease:"power3.out"},0.27);
+tl.fromTo("#ca2",{scale:.5,opacity:0,rotation:8},{scale:1,opacity:1,rotation:0,duration:.8,ease:"power3.out"},0.39);
+tl.fromTo("#ca3",{scale:.5,opacity:0,rotation:-3},{scale:1,opacity:1,rotation:0,duration:.8,ease:"power3.out"},0.51);
+tl.fromTo("#ca4",{scale:.5,opacity:0,rotation:-14},{scale:1,opacity:1,rotation:0,duration:.8,ease:"power3.out"},0.63);
+tl.to("#c1",{opacity:0,duration:.2},2.8);
+tl.fromTo("#c2p",{y:720,rotation:-10},{y:30,rotation:0,duration:.7,ease:"power3.out"},3.1);
+tl.fromTo("#c2t",{opacity:0,y:24},{opacity:1,y:0,duration:.4},3.5);
+tl.to("#c2",{opacity:0,duration:.2},5.8);
+tl.fromTo("#c3p",{opacity:0,scale:.9},{opacity:1,scale:1,duration:.5},6.1);
+tl.fromTo("#cb0",{opacity:0,x:-80,y:30},{opacity:1,x:0,y:0,duration:.42,ease:"back.out(1.4)"},6.40);
+tl.fromTo("#cb1",{opacity:0,x:80,y:30},{opacity:1,x:0,y:0,duration:.42,ease:"back.out(1.4)"},6.82);
+tl.fromTo("#cb2",{opacity:0,x:-80,y:30},{opacity:1,x:0,y:0,duration:.42,ease:"back.out(1.4)"},7.24);
+tl.fromTo("#cb3",{opacity:0,x:80,y:30},{opacity:1,x:0,y:0,duration:.42,ease:"back.out(1.4)"},7.66);
+tl.to("#c3",{opacity:0,duration:.2},10.8);
+tl.fromTo("#c4t",{opacity:0,x:-50},{opacity:1,x:0,duration:.5,ease:"power3.out"},11.15);
+tl.fromTo("#c4p",{opacity:0,x:120},{opacity:1,x:0,duration:.5,ease:"power3.out"},11.3);
+tl.to("#c4",{opacity:0,duration:.2},14.8);
+tl.fromTo("#c5t",{opacity:0,y:28},{opacity:1,y:0,duration:.5,ease:"power3.out"},15.15);
+tl.fromTo("#cbar0",{scaleY:0},{scaleY:1,duration:.55,ease:"back.out(1.3)",transformOrigin:"50% 100%"},15.50);
+tl.fromTo("#cbar1",{scaleY:0},{scaleY:1,duration:.55,ease:"back.out(1.3)",transformOrigin:"50% 100%"},15.66);
+tl.fromTo("#cbar2",{scaleY:0},{scaleY:1,duration:.55,ease:"back.out(1.3)",transformOrigin:"50% 100%"},15.82);
+tl.fromTo("#cbar3",{scaleY:0},{scaleY:1,duration:.55,ease:"back.out(1.3)",transformOrigin:"50% 100%"},15.98);
+tl.fromTo("#cbar4",{scaleY:0},{scaleY:1,duration:.55,ease:"back.out(1.3)",transformOrigin:"50% 100%"},16.14);
+tl.fromTo("#cbar5",{scaleY:0},{scaleY:1,duration:.55,ease:"back.out(1.3)",transformOrigin:"50% 100%"},16.30);
+tl.fromTo("#cbar6",{scaleY:0},{scaleY:1,duration:.55,ease:"back.out(1.3)",transformOrigin:"50% 100%"},16.46);
+tl.fromTo("#cbar7",{scaleY:0},{scaleY:1,duration:.55,ease:"back.out(1.3)",transformOrigin:"50% 100%"},16.62);
+tl.fromTo("#cbar8",{scaleY:0},{scaleY:1,duration:.55,ease:"back.out(1.3)",transformOrigin:"50% 100%"},16.78);
+tl.fromTo("#cbar9",{scaleY:0},{scaleY:1,duration:.55,ease:"back.out(1.3)",transformOrigin:"50% 100%"},16.94);
+tl.to("#c5",{opacity:0,duration:.2},23.8);
+tl.fromTo("#c6t",{opacity:0,y:20},{opacity:1,y:0,duration:.4},24.15);
+tl.fromTo("#c6arc",{strokeDashoffset:1068},{strokeDashoffset:250,duration:1.6,ease:"power2.out"},24.5);
+tl.fromTo("#c6s",{opacity:0,y:18},{opacity:1,y:0,duration:.4},25.2);
+tl.to("#c6",{opacity:0,duration:.2},29.8);
+tl.fromTo("#c7t",{opacity:0,scale:.8},{opacity:1,scale:1,duration:.5,ease:"back.out(1.3)"},30.15);
+tl.fromTo("#c7s",{opacity:0,y:20},{opacity:1,y:0,duration:.4},30.6);
+tl.to("#c7",{opacity:0,duration:.2},34.8);
+tl.fromTo("#c8t",{opacity:0,y:32},{opacity:1,y:0,duration:.5,ease:"power3.out"},35.15);
+tl.fromTo("#cm0",{scale:0,y:120},{scale:1,y:0,duration:.55,ease:"back.out(1.6)"},35.60);
+tl.fromTo("#cm1",{scale:0,y:120},{scale:1,y:0,duration:.55,ease:"back.out(1.6)"},35.90);
+tl.fromTo("#cm2",{scale:0,y:120},{scale:1,y:0,duration:.55,ease:"back.out(1.6)"},36.20);
+tl.fromTo("#cm3",{scale:0,y:120},{scale:1,y:0,duration:.55,ease:"back.out(1.6)"},36.50);
+tl.fromTo("#cm4",{scale:0,y:120},{scale:1,y:0,duration:.55,ease:"back.out(1.6)"},36.80);
+tl.to("#c8",{opacity:0,duration:.2},45.8);
+tl.fromTo("#c9p",{opacity:0,x:100},{opacity:1,x:0,duration:.5,ease:"power3.out"},46.15);
+tl.fromTo("#c9b1",{opacity:0,x:-60},{opacity:1,x:0,duration:.4},46.7);
+tl.fromTo("#c9b2",{opacity:0,x:60},{opacity:1,x:0,duration:.4},47.4);
+tl.to("#c9",{opacity:0,duration:.2},56.8);
+tl.fromTo("#c10t",{opacity:0,y:28},{opacity:1,y:0,duration:.5,ease:"power3.out"},57.15);
+tl.fromTo("#c10p",{opacity:0,scale:.6},{opacity:1,scale:.72,duration:.6,ease:"back.out(1.3)"},57.5);
+tl.to("#root", { opacity: 1, duration: 0.02, ease: "none" }, 68.95);
+tl.seek(0);
+window.__timelines["main"] = tl;
+</script>
+</body>
+</html>

@@ -1,0 +1,500 @@
+/* ===========================================================================
+   gilded-ledger.css —— 金融主题 · 财经报章 / 私人银行（光面）
+   ---------------------------------------------------------------------------
+   设计语言：暖纸底色（财经报纸的米色版面）、衬线字族、双细线（masthead 规则线）、
+   湖青主色 + 酒红语义色 + 鎏金发丝线。表格走 booktabs 财务体：无底色表头、
+   上下粗规则线、行间发丝线、等宽数字右对齐。克制、贵重、耐读——
+   一份可以打印出来放在红木桌上的投资备忘录。
+
+   自包含主题：在 _core.css 之后加载，完整覆盖全部领域组件，
+   与 build.py 的 class 契约（reference/render/markup.md）完全一致。
+   =========================================================================== */
+
+:root {
+  --font-body: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", serif;
+  --font-head: var(--font-body);
+  --font-mono: "SFMono-Regular", Menlo, Consolas, "Noto Sans Mono CJK SC", monospace;
+
+  --color-text: #2b2620;
+  --color-muted: #7c7264;
+  --color-accent: #0d6b72;            /* 湖青：财经报章的信任色 */
+  --color-accent-soft: #e9f1f0;
+  --color-claret: #8e2140;            /* 酒红：跌 / 高风险 / 强调数字 */
+  --color-gold: #b08d3e;              /* 鎏金：发丝线与细节 */
+  --color-rule: #ddd2bf;
+  --color-bg: #fdf9f0;                /* 暖纸 */
+  --color-panel: #f8f1e2;             /* 比纸面深半档的面板色 */
+
+  --measure: 55rem;
+  --base-size: 16.5px;
+  --leading: 1.7;
+
+  /* 图表色板：湖青锚定的旧世界财经配色，灰度可分辨 */
+  --chart-1: #0d6b72;
+  --chart-2: #8e2140;
+  --chart-3: #b08d3e;
+  --chart-4: #33597f;
+  --chart-5: #5c7046;
+  --chart-6: #a3572e;
+  --chart-7: #6d4a72;
+  --chart-8: #948a78;
+
+  --sem-pos: #1d6e4e;
+  --sem-warn: #a87718;
+  --sem-neg: #8e2140;
+  --ref-color: #0d6b72;
+  --chart-height: 380px;
+}
+
+html { background: #ece4d3; }
+body {
+  margin: 0;
+  color: var(--color-text);
+  background: var(--color-bg);
+  font: var(--base-size)/var(--leading) var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.report {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 3.2rem 3rem 6rem;
+  background: var(--color-bg);
+  box-shadow: 0 0 0 1px #e2d8c4, 0 18px 44px rgba(80, 62, 28, 0.14);
+}
+
+/* --- 标题区：报头（masthead）——上下双规则线，居中衬线大题 ---------------- */
+.doc-header {
+  text-align: center;
+  margin-bottom: 2.6rem;
+  padding: 1.5rem 0 1.4rem;
+  border-top: 3px solid var(--color-text);
+  border-bottom: 1px solid var(--color-text);
+  position: relative;
+}
+.doc-header::before {                 /* 顶部粗线下方的第二道细线：经典报头双规则 */
+  content: "";
+  position: absolute;
+  top: 5px; left: 0; right: 0;
+  height: 1px;
+  background: var(--color-text);
+}
+.doc-header::after {                  /* 底线之下的鎏金衬线 */
+  content: "";
+  position: absolute;
+  bottom: -4px; left: 0; right: 0;
+  height: 1px;
+  background: var(--color-gold);
+}
+.doc-title {
+  font-size: clamp(2rem, 4.6vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.14;
+  letter-spacing: 0.005em;
+  margin: 0 0 0.5rem;
+  color: var(--color-text);
+}
+.doc-subtitle {
+  font-size: 1.18rem;
+  font-style: italic;
+  color: var(--color-muted);
+  margin: 0 0 1rem;
+}
+.doc-byline {
+  font-size: 0.78rem;
+  font-style: normal;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--color-muted);
+  margin: 1rem 0 0;
+}
+.doc-byline::before, .doc-byline::after { content: "·"; color: var(--color-gold); margin: 0 0.8em; }
+.doc-author { color: var(--color-text); font-weight: 700; }
+.doc-byline .doc-date { color: var(--color-muted); }
+
+/* --- 摘要：投资要点——鎏金双线夹持的居中导语 ------------------------------ */
+.abstract {
+  max-width: 40rem;
+  margin: 0 auto 3rem;
+  padding: 1.3rem 0.4rem 1.4rem;
+  border-top: 3px double var(--color-gold);
+  border-bottom: 3px double var(--color-gold);
+}
+.abstract-title {
+  text-align: center;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.24em;
+  color: var(--color-claret);
+  margin: 0 0 0.8rem;
+}
+.abstract p {
+  margin: 0 0 0.7rem;
+  font-size: 1.02rem;
+  text-align: justify;
+  hyphens: auto;
+}
+.abstract p:last-child { margin-bottom: 0; }
+
+/* --- 章节标题 --------------------------------------------------------------- */
+.doc-body h1, .doc-body h2, .doc-body h3, .doc-body h4 {
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--color-text);
+  margin: 2.3em 0 0.6em;
+}
+.doc-body h1 {
+  font-size: 1.62rem;
+  padding-bottom: 0.4em;
+  border-bottom: 1px solid var(--color-gold);
+}
+.doc-body h2 { font-size: 1.28rem; }
+.doc-body h3 { font-size: 1.08rem; }
+.doc-body h4 { font-size: 0.98rem; font-style: italic; color: var(--color-muted); }
+.secnum { color: var(--color-claret); margin-right: 0.55em; font-variant-numeric: tabular-nums; }
+
+/* --- 正文 --------------------------------------------------------------------- */
+.doc-body p { margin: 0 0 1.1rem; }
+ul, ol { margin: 0.65em 0 1.15em 1.5em; padding: 0; }
+li { margin: 0.35em 0; }
+li::marker { color: var(--color-gold); }
+
+a {
+  color: var(--color-accent);
+  text-decoration: none;
+  border-bottom: 1px dotted var(--color-accent);
+}
+a:hover { border-bottom-style: solid; }
+a.xref { font-weight: 700; border-bottom: none; color: var(--color-claret); }
+a.ref { border-bottom: none; }
+.xref-broken { color: var(--sem-neg); font-weight: 700; background: #f7e6e6; padding: 0 0.25em; }
+
+/* --- callout ------------------------------------------------------------------- */
+.callout {
+  margin: 1.6em 0;
+  padding: 1.05em 1.35em;
+  background: var(--color-panel);
+  border: 1px solid var(--color-rule);
+  border-left: 4px solid var(--color-accent);
+}
+.callout-title {
+  font-weight: 700;
+  font-variant: small-caps;
+  letter-spacing: 0.06em;
+  font-size: 1.02em;
+  margin: 0 0 0.4em;
+  color: var(--color-accent);
+}
+.callout p:last-child, .callout ul:last-child, .callout ol:last-child { margin-bottom: 0; }
+.note    { border-left-color: var(--color-accent); }
+.info    { border-left-color: #33597f; background: #eef0ea; }
+.info .callout-title { color: #33597f; }
+.tip, .takeaway { border-left-color: var(--sem-pos); background: #edf2e6; }
+.tip .callout-title, .takeaway .callout-title { color: var(--sem-pos); }
+.warning { border-left-color: var(--color-claret); background: #f6e9e4; }
+.warning .callout-title { color: var(--color-claret); }
+.summary { border-left-color: var(--color-gold); }
+.summary .callout-title { color: var(--color-gold); }
+
+/* --- 定理族 ----------------------------------------------------------------------- */
+.theorem-block {
+  margin: 1.6em 0;
+  padding: 0.2em 0 0.2em 1.3em;
+  border-left: 3px solid var(--color-gold);
+}
+.theorem-block.theorem, .theorem-block.lemma, .theorem-block.proposition,
+.theorem-block.corollary, .theorem-block.claim, .theorem-block.conjecture { font-style: italic; }
+.theorem-block.definition, .theorem-block.example, .theorem-block.remark { font-style: normal; }
+.thm-title { margin: 0 0 0.3em; font-style: normal; }
+.thm-head { font-weight: 700; font-variant: small-caps; letter-spacing: 0.05em; color: var(--color-claret); }
+.proof { margin: 1.2em 0; color: var(--color-muted); }
+.proof-title { display: inline; font-style: italic; font-weight: 700; margin-right: 0.4em; }
+.proof-title + * { display: inline; }
+.qed { float: right; color: var(--color-muted); }
+
+/* --- 图 ------------------------------------------------------------------------------ */
+.figure { margin: 2.2em 0; text-align: center; }
+.figure img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--color-rule);
+  padding: 4px;
+  background: #fff;
+}
+figcaption { font-size: 0.86rem; font-style: italic; color: var(--color-muted); margin-top: 0.7em; }
+figcaption p { display: inline; margin: 0; }
+.fignum { font-weight: 700; font-style: normal; color: var(--color-claret); margin-right: 0.3em; }
+
+/* --- 表格：booktabs 财务体 ------------------------------------------------------------ */
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1.9em 0;
+  font-size: 0.92rem;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+caption {
+  caption-side: top;
+  text-align: left;
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--color-muted);
+  margin-bottom: 0.55em;
+}
+.tabnum { font-weight: 700; font-style: normal; color: var(--color-claret); }
+th, td { padding: 0.55em 0.9em; text-align: left; border-bottom: 1px solid var(--color-rule); }
+thead th {
+  border-top: 2.5px solid var(--color-text);
+  border-bottom: 1px solid var(--color-text);
+  font-weight: 700;
+  font-variant: small-caps;
+  letter-spacing: 0.05em;
+  background: none;
+}
+tbody tr:last-child td { border-bottom: 2.5px solid var(--color-text); }
+tbody tr:nth-child(even) { background: rgba(176, 141, 62, 0.05); }
+
+/* --- 公式 -------------------------------------------------------------------------------- */
+.math-block { margin: 1.4em 0; text-align: center; position: relative; overflow-x: auto; }
+.eqnum { position: absolute; right: 0; top: 50%; transform: translateY(-50%); color: var(--color-muted); }
+
+/* --- 代码与引用 --------------------------------------------------------------------------- */
+pre.code {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  line-height: 1.55;
+  background: #2e2a22;
+  color: #ede5d4;
+  padding: 1.1em 1.3em;
+  overflow-x: auto;
+}
+code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  background: #f1e9d8;
+  padding: 0.1em 0.35em;
+}
+pre.code code { background: none; padding: 0; }
+blockquote {
+  margin: 2em 1.5em;
+  padding: 0 0 0 1.3em;
+  border-left: 2px solid var(--color-gold);
+  color: var(--color-muted);
+  font-style: italic;
+  font-size: 1.05em;
+}
+blockquote p { margin: 0 0 0.5em; }
+hr {
+  border: none;
+  height: 5px;
+  margin: 3em auto;
+  width: 10rem;
+  border-top: 1px solid var(--color-gold);
+  border-bottom: 1px solid var(--color-gold);
+}
+
+/* --- 图表 ------------------------------------------------------------------------------------ */
+.chart-figure {
+  margin: 2.1em 0;
+  padding: 1.1em 1.1em 0.7em;
+  background: #fffdf7;
+  border: 1px solid var(--color-rule);
+}
+.chart-title {
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.98rem;
+  color: var(--color-text);
+  margin: 0 0 0.6em;
+}
+.chart-title .fignum { color: var(--color-claret); margin-right: 0.3em; }
+.chart { width: 100%; height: var(--chart-height); min-height: 240px; }
+
+/* --- KPI 卡片：账簿卡——纸面同色、鎏金边、衬线大数字 --------------------------------------- */
+.kpi-grid {
+  display: grid;
+  gap: 0.9rem;
+  margin: 1.7em 0;
+  grid-template-columns: repeat(auto-fit, minmax(168px, 1fr));
+}
+.kpi-card {
+  padding: 1.05rem 1.15rem 0.95rem;
+  background: #fffdf7;
+  border: 1px solid #d9c795;
+  border-radius: 0;
+  border-top: 3px double var(--color-gold);
+  box-shadow: 0 1px 0 rgba(80, 62, 28, 0.08);
+}
+.kpi-trend-up   { border-top-color: var(--sem-pos); }
+.kpi-trend-down { border-top-color: var(--sem-neg); }
+.kpi-trend-flat { border-top-color: var(--color-gold); }
+.kpi-value {
+  font-size: 1.85rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--color-text);
+  font-variant-numeric: tabular-nums lining-nums;
+  letter-spacing: -0.01em;
+}
+.kpi-label {
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-muted);
+  margin-top: 0.35rem;
+}
+.kpi-delta {
+  display: inline-block;
+  margin-top: 0.5rem;
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  font-variant-numeric: tabular-nums;
+}
+.kpi-delta.kpi-up::before   { content: "▲ "; font-size: 0.8em; }
+.kpi-delta.kpi-down::before { content: "▼ "; font-size: 0.8em; }
+.kpi-delta.kpi-up   { color: var(--sem-pos); }
+.kpi-delta.kpi-down { color: var(--sem-neg); }
+.kpi-delta.kpi-flat { color: var(--color-muted); }
+.kpi-note { font-size: 0.84rem; color: var(--color-muted); margin-top: 0.45rem; font-style: italic; }
+.kpi-note p { margin: 0.2em 0; }
+
+/* --- 风险条款卡 -------------------------------------------------------------------------------- */
+.clause-card {
+  margin: 1.5em 0;
+  padding: 1em 1.3em;
+  background: var(--color-panel);
+  border: 1px solid var(--color-rule);
+  border-left: 4px solid var(--color-muted);
+  border-radius: 0;
+}
+.clause-card.risk-high   { border-left-color: var(--sem-neg); background: #f6e9e4; }
+.clause-card.risk-medium { border-left-color: var(--sem-warn); background: #f7efdc; }
+.clause-card.risk-low    { border-left-color: var(--sem-pos); background: #edf2e6; }
+.clause-card p:last-child { margin-bottom: 0; }
+.clause-head { margin: 0 0 0.5em; font-weight: 700; }
+
+/* --- 内容盒 -------------------------------------------------------------------------------------- */
+.content-box {
+  margin: 1.7em 0;
+  padding: 1.15rem 1.4rem;
+  background: var(--color-panel);
+  border: 1px solid var(--color-rule);
+  border-top: 3px solid var(--color-accent);
+  border-left: 1px solid var(--color-rule);
+  border-radius: 0;
+}
+.content-box .box-title {
+  margin: 0 0 0.55em;
+  font-weight: 700;
+  font-variant: small-caps;
+  letter-spacing: 0.1em;
+  font-size: 1em;
+  color: var(--color-accent);
+}
+.content-box p:last-child, .content-box ul:last-child, .content-box ol:last-child { margin-bottom: 0; }
+.box-keyfindings     { border-top-color: var(--color-claret); }
+.box-keyfindings .box-title { color: var(--color-claret); }
+.box-methodology     { border-top-color: var(--color-muted); }
+.box-methodology .box-title { color: var(--color-muted); }
+.box-recommendations { border-top-color: var(--sem-pos); }
+.box-recommendations .box-title { color: var(--sem-pos); }
+.box-limitations     { border-top-color: var(--sem-warn); }
+.box-limitations .box-title { color: var(--sem-warn); }
+
+/* --- 方案对比卡 -------------------------------------------------------------------------------------- */
+.method-grid {
+  display: grid;
+  gap: 1.1rem;
+  margin: 1.7em 0;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+.method-card {
+  padding: 1.15rem 1.3rem;
+  background: #fffdf7;
+  border: 1px solid var(--color-rule);
+  border-radius: 0;
+  box-shadow: 0 1px 0 rgba(80, 62, 28, 0.08);
+}
+.method-title {
+  margin: 0 0 0.7em;
+  font-weight: 700;
+  font-size: 1.06rem;
+  color: var(--color-text);
+  padding-bottom: 0.45em;
+  border-bottom: 3px double var(--color-gold);
+}
+.method-pros, .method-cons { margin: 0.7em 0; }
+.proscons-title {
+  margin: 0 0 0.25em;
+  font-weight: 700;
+  font-variant: small-caps;
+  letter-spacing: 0.08em;
+  font-size: 0.95em;
+}
+.method-pros .proscons-title { color: var(--sem-pos); }
+.method-cons .proscons-title { color: var(--sem-neg); }
+.method-pros ul, .method-cons ul { margin: 0.2em 0 0.2em 1.3em; }
+
+/* --- 技术流程 ------------------------------------------------------------------------------------------ */
+.tech-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0.55rem;
+  margin: 1.7em 0;
+}
+.tech-node {
+  flex: 1 1 150px;
+  min-width: 130px;
+  padding: 0.85em 1.05em;
+  background: var(--color-panel);
+  border: 1px solid var(--color-rule);
+  border-top: 2px solid var(--color-gold);
+  border-radius: 0;
+}
+.tech-node-title { margin: 0 0 0.3em; font-weight: 700; font-size: 0.95rem; color: var(--color-accent); }
+.tech-node p { margin: 0.2em 0; font-size: 0.86rem; color: var(--color-muted); }
+.tech-arrow {
+  align-self: center;
+  flex: 0 0 auto;
+  width: 0; height: 0;
+  border-top: 7px solid transparent;
+  border-bottom: 7px solid transparent;
+  border-left: 11px solid var(--color-gold);
+}
+
+/* --- 响应式 ---------------------------------------------------------------------------------------------- */
+@media (max-width: 640px) {
+  .report { padding: 2rem 1.2rem 3.5rem; }
+  .doc-title { font-size: 1.8rem; }
+  .doc-byline::before, .doc-byline::after { margin: 0 0.4em; }
+  .abstract { padding-left: 0; padding-right: 0; }
+  .kpi-grid { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+  .method-grid { grid-template-columns: 1fr; }
+  .tech-flow { flex-direction: column; }
+  .tech-arrow {
+    align-self: center;
+    border-left: 7px solid transparent;
+    border-right: 7px solid transparent;
+    border-top: 11px solid var(--color-gold);
+    border-bottom: 0;
+  }
+}
+
+/* --- 打印 ---------------------------------------------------------------------------------------------------- */
+@media print {
+  html, body { background: #fff; }
+  body { font-size: 11pt; }
+  .report { padding: 0; max-width: none; box-shadow: none; background: #fff; }
+  .doc-body h1, .doc-body h2, .doc-body h3 { break-after: avoid; }
+  .kpi-card, .clause-card, .method-card, .content-box, .tech-node, .figure img { break-inside: avoid; }
+  .chart { break-inside: avoid; }
+  .chart-figure, .kpi-card, .method-card { background: #fff; }
+  pre.code { background: #f4f2ec; color: #2b2620; border: 1px solid var(--color-rule); }
+  a { color: var(--color-text); border-bottom: none; }
+}

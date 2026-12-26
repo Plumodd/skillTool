@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1280, height=720" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="_base.css" />
+    <style>
+      #root {
+        position: relative;
+        width: 1280px;
+        height: 720px;
+        overflow: hidden;
+        background: #eef1fb;
+        font-family: var(--mk-font);
+        color: var(--mk-ink);
+      }
+      .clip {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      /* 柔和蓝白渐变底 */
+      .wash {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(70% 70% at 15% 20%, #ffffff 0%, transparent 60%),
+          radial-gradient(60% 60% at 88% 75%, #c9d4f7 0%, transparent 62%),
+          linear-gradient(160deg, #f3f6ff 0%, #dfe6fb 100%);
+      }
+
+      /* 背景卡片：远景虚化 */
+      .ghost {
+        position: absolute;
+        border-radius: 30px;
+        background: rgba(255, 255, 255, 0.72);
+        border: 1px solid rgba(255, 255, 255, 0.9);
+        box-shadow: 0 24px 70px rgba(40, 60, 140, 0.14);
+      }
+      .ghost .ghost-title {
+        position: absolute;
+        left: 40px;
+        top: 34px;
+        font-size: 42px;
+        font-weight: 600;
+        color: #2b3558;
+        white-space: nowrap;
+      }
+      .ghost .ghost-sub {
+        position: absolute;
+        left: 40px;
+        top: 92px;
+        font-size: 22px;
+        color: #8b93ad;
+      }
+      .ghost .ghost-check {
+        position: absolute;
+        right: 40px;
+        top: 44px;
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        background: #9aa3bf;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* 头像 */
+      .avatar {
+        position: absolute;
+        border-radius: 50%;
+        overflow: hidden;
+        box-shadow: 0 12px 34px rgba(40, 60, 140, 0.22);
+      }
+      .avatar .face {
+        width: 100%;
+        height: 100%;
+      }
+
+      /* 对话气泡 */
+      .bubble {
+        position: absolute;
+        left: 330px;
+        top: 60px;
+        width: 380px;
+        padding: 22px 26px;
+        border-radius: 26px;
+        background: linear-gradient(135deg, #ffffff 0%, #d9f3ec 100%);
+        box-shadow: 0 16px 44px rgba(40, 60, 140, 0.16);
+        font-size: 20px;
+        line-height: 1.5;
+        color: #1c1b1f;
+      }
+
+      /* 音频卡 */
+      .audio {
+        position: absolute;
+        left: 330px;
+        top: 196px;
+        width: 420px;
+        height: 216px;
+        border-radius: 26px;
+        background: linear-gradient(180deg, #0c1445 0%, #1a3a6e 100%);
+        box-shadow: 0 24px 60px rgba(12, 20, 69, 0.4);
+        padding: 26px 28px;
+        color: #fff;
+        overflow: hidden;
+      }
+      .audio h4 {
+        font-size: 23px;
+        font-weight: 500;
+      }
+      .audio .wave {
+        margin-top: 44px;
+        height: 44px;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+      .audio .bar {
+        width: 4px;
+        border-radius: 99px;
+        background: rgba(255, 255, 255, 0.78);
+        height: 6px;
+      }
+      .audio .ctl {
+        position: absolute;
+        left: 28px;
+        bottom: 24px;
+        display: flex;
+        gap: 12px;
+      }
+      .audio .btn {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.16);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .caption {
+        position: absolute;
+        left: 0;
+        top: 610px;
+        width: 1280px;
+        text-align: center;
+        font-size: 26px;
+        color: #5c6688;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="chat-bubble"
+      data-start="0"
+      data-duration="7"
+      data-width="1280"
+      data-height="720"
+    >
+      <div class="clip wash" id="wash" data-start="0" data-duration="7" data-track-index="0"></div>
+
+      <div class="clip" id="ghosts" data-start="0" data-duration="7" data-track-index="1">
+        <div class="ghost" id="gh1" style="left: 250px; top: -34px; width: 556px; height: 150px">
+          <div class="ghost-title">Tidy House</div>
+          <div class="ghost-sub">Once a week</div>
+          <div class="ghost-check"><svg width="22" height="16" viewBox="0 0 22 16"><path d="M2 8 L8 14 L20 2" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" /></svg></div>
+        </div>
+        <div class="ghost" id="gh2" style="left: 202px; top: 74px; width: 640px; height: 190px">
+          <div class="ghost-title">Brush your hair</div>
+          <div class="ghost-sub">2 times a week</div>
+          <div class="ghost-check"><svg width="22" height="16" viewBox="0 0 22 16"><path d="M2 8 L8 14 L20 2" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" /></svg></div>
+        </div>
+        <div class="ghost" id="gh3" style="left: 108px; top: 204px; width: 872px; height: 214px">
+          <div class="ghost-title">Skin care</div>
+          <div class="ghost-sub">3 times a week</div>
+          <div class="ghost-check"><svg width="22" height="16" viewBox="0 0 22 16"><path d="M2 8 L8 14 L20 2" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" /></svg></div>
+        </div>
+      </div>
+
+      <div class="clip" id="actors" data-start="0" data-duration="7" data-track-index="2">
+        <div class="avatar" id="av1" style="left: 170px; top: 74px; width: 116px; height: 116px">
+          <div class="face" style="background: linear-gradient(150deg, #d8ecff 0%, #c6dcf7 60%, #e8f4f0 100%)"></div>
+        </div>
+        <div class="avatar" id="av2" style="left: 164px; top: 256px; width: 116px; height: 116px">
+          <div class="face" style="background: linear-gradient(150deg, #f2e6d8 0%, #e6d2bc 100%)"></div>
+        </div>
+      </div>
+
+      <div class="clip bubble" id="bubble" data-start="0" data-duration="7" data-track-index="4">
+        Hey! Don't forget to listen to some white noise before bed.
+      </div>
+
+      <div class="clip audio" id="audio" data-start="0" data-duration="7" data-track-index="5">
+        <h4>Rain Therapy</h4>
+        <div class="wave" id="wave"></div>
+        <div class="ctl">
+          <div class="btn"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><path d="M4 8v4M7 6v8M10 4v12M13 7v6M16 8v4" /></svg></div>
+          <div class="btn"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="10" r="7" /><path d="M10 6v4l3 2" /></svg></div>
+          <div class="btn"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><path d="M3 7h14M3 12h14M6 4v16M14 4v16" /></svg></div>
+        </div>
+      </div>
+
+      <div class="clip caption" id="cap" data-start="0" data-duration="7" data-track-index="5">
+        提醒在最合适的时候出现
+      </div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["chat-bubble"] = tl;
+
+      // ===== 可调参数 =====
+      const CONFIG = {
+        barCount: 46,
+        waveSeed: 23,
+        ghostDepth: 0.5, // 远景卡片的虚化程度
+      };
+
+      function prng(seed) {
+        let s = seed;
+        return () => {
+          s = (s * 16807) % 2147483647;
+          return (s - 1) / 2147483646;
+        };
+      }
+      const rnd = prng(CONFIG.waveSeed);
+
+      // 波形条
+      const wave = document.getElementById("wave");
+      const bars = [];
+      for (let i = 0; i < CONFIG.barCount; i++) {
+        const b = document.createElement("div");
+        b.className = "bar";
+        wave.appendChild(b);
+        bars.push(b);
+      }
+
+      // 1. 远景卡片：视差依次推近（由远及近）
+      [
+        { sel: "#gh1", s: 0.86, b: 7, t: 0.15 },
+        { sel: "#gh2", s: 0.92, b: 4, t: 0.3 },
+        { sel: "#gh3", s: 1.0, b: 0, t: 0.45 },
+      ].forEach((g) => {
+        tl.fromTo(g.sel, { opacity: 0, scale: g.s - 0.1, filter: `blur(${g.b + 8}px)` }, { opacity: 1, scale: g.s, filter: `blur(${g.b}px)`, duration: 0.9, ease: "power3.out" }, g.t);
+      });
+
+      // 2. 头像弹出
+      tl.fromTo("#av1", { opacity: 0, scale: 0.4, x: -30 }, { opacity: 1, scale: 1, x: 0, duration: 0.6, ease: "back.out(1.9)" }, 0.7);
+      tl.fromTo("#av2", { opacity: 0, scale: 0.4, x: -30 }, { opacity: 1, scale: 1, x: 0, duration: 0.6, ease: "back.out(1.9)" }, 0.85);
+
+      // 3. 气泡：从头像处弹出
+      tl.fromTo("#bubble", { opacity: 0, scale: 0.7, x: -60, transformOrigin: "0% 50%" }, { opacity: 1, scale: 1, x: 0, duration: 0.55, ease: "back.out(1.7)" }, 1.15);
+
+      // 4. 音频卡：上滑入场
+      tl.fromTo("#audio", { opacity: 0, y: 60, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.7, ease: "expo.out" }, 1.6);
+
+      // 5. 波形起伏
+      bars.forEach((b, i) => {
+        const env = Math.sin((i / CONFIG.barCount) * Math.PI);
+        const peak = 6 + env * 30 * (0.4 + rnd() * 0.8);
+        tl.fromTo(b, { height: 5, opacity: 0.3 }, { height: peak, opacity: 0.85, duration: 0.45, ease: "power2.out" }, 2.0 + i * 0.012);
+        tl.to(b, { height: Math.max(5, peak * (0.45 + rnd() * 0.5)), duration: 0.55, ease: "sine.inOut" }, 2.7 + rnd() * 0.3);
+        tl.to(b, { height: peak * (0.75 + rnd() * 0.25), duration: 0.6, ease: "sine.inOut" }, 3.5 + rnd() * 0.3);
+        tl.to(b, { height: Math.max(5, peak * (0.4 + rnd() * 0.55)), duration: 0.7, ease: "sine.inOut" }, 4.4 + rnd() * 0.3);
+        tl.to(b, { height: peak * 0.85, duration: 0.8, ease: "sine.inOut" }, 5.4 + rnd() * 0.3);
+      });
+
+      // 6. 整体呼吸
+      tl.to("#ghosts", { y: -10, duration: 1.8, ease: "sine.inOut" }, 2.2);
+      tl.to("#ghosts", { y: 0, duration: 1.8, ease: "sine.inOut" }, 4.0);
+
+      // 7. 字幕
+      tl.fromTo("#cap", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 2.6);
+
+      tl.seek(0);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1280, height=720" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+@font-face{font-family:"Urbanist";src:url("../assets/fonts/urbanist.ttf") format("truetype");font-weight:100 900;font-style:normal}
+@font-face{font-family:"Nunito";src:url("../assets/fonts/nunito.ttf") format("truetype");font-weight:100 900;font-style:normal}
+@font-face{font-family:"Poppins";src:url("../assets/fonts/poppins-v24-latin-regular.ttf") format("truetype");font-weight:400;font-style:normal}
+@font-face{font-family:"Poppins";src:url("../assets/fonts/poppins-v24-latin-700.ttf") format("truetype");font-weight:700;font-style:normal}
+@font-face{font-family:"Playfair";src:url("../assets/fonts/playfair-display-v40-latin-700.ttf") format("truetype");font-weight:700;font-style:normal}
+:root{--ink:#1a1627;--lav:#c9b6fb;--accent:#8a6bf0;--sans:"Urbanist",sans-serif;--round:"Nunito",sans-serif;--serif:"Playfair",serif}
+*{box-sizing:border-box}
+html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:transparent}
+#root{position:relative;width:1280px;height:720px;overflow:hidden;background:#f7f5fb;color:var(--ink);font-family:var(--sans)}
+.clip{position:absolute;inset:0;overflow:hidden}
+.center{position:absolute;left:0;width:1280px;text-align:center}
+.acc{font-family:var(--serif);font-style:italic;font-weight:700;color:var(--accent)}
+.screen{position:absolute;background:#fff;border-radius:26px;box-shadow:0 26px 60px rgba(60,40,130,.22);overflow:hidden}
+.card{position:absolute;background:#fff;border-radius:16px;box-shadow:0 12px 30px rgba(60,40,130,.13)}
+.pill{position:absolute;background:#fff;border-radius:999px;box-shadow:0 5px 16px rgba(60,40,130,.13);font-size:12px;padding:7px 14px;color:#39334d}
+.rowline{height:12px;border-radius:6px;background:#ece9f5;margin-bottom:9px}
+
+
+.b3phone{position:absolute;width:390px;height:640px;background:#fff;border-radius:40px;box-shadow:inset 0 0 0 7px #1e2430,0 30px 70px rgba(20,40,90,.25);overflow:hidden}
+.b3bub{position:absolute;max-width:240px;padding:12px 16px;border-radius:18px;background:#f2f4ff;font-size:13px;line-height:1.5;box-shadow:0 6px 18px rgba(20,40,90,.1)}
+.b3card{position:absolute;width:210px;height:130px;background:#fff;border-radius:16px;box-shadow:0 16px 40px rgba(20,40,90,.14);padding:16px}
+.b3ttl{position:absolute;font-size:70px;line-height:1.14;font-weight:400;letter-spacing:-.05em;color:#1d2433}
+.b3feat{position:absolute;font-size:84px;font-family:var(--serif);font-style:italic;color:#1d2433}
+.b3app{position:absolute;width:180px;height:180px;border-radius:40px;background:linear-gradient(145deg,#2340d8,#0b1a63);box-shadow:0 24px 50px rgba(20,40,90,.3)}
+.b3app::after{content:"";position:absolute;left:48px;top:48px;width:84px;height:84px;border:14px solid #fff;border-radius:50%;border-right-color:transparent;transform:rotate(-28deg)}
+
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-width="1280" data-height="720" data-fps="30">
+<div class="clip" id="b1" data-start="0" data-duration="3.5" data-track-index="1"><div id="b1t" class="center" style="top:110px;font-size:44px;color:#667">Because you</div><div class="b3bub" id="bb0" style="left:140px;top:220px">Good morning</div><div class="b3bub" id="bb1" style="left:820px;top:260px">How can I help?</div><div class="b3bub" id="bb2" style="left:300px;top:390px">Pay my bills</div><div class="b3bub" id="bb3" style="left:760px;top:450px">Done ✓</div><div class="b3card" id="bc1" style="left:200px;top:240px"><div class="rowline d"></div></div><div class="b3card" id="bc2" style="left:900px;top:380px"><div class="rowline"></div></div></div>
+<div class="clip" id="b2" data-start="3.5" data-duration="0.75" data-track-index="2"><div id="b2p" class="b3phone" style="left:445px;top:40px"><div style="padding:24px;font-size:16px;font-weight:700">Payments and benefits</div><div class="rowline" style="margin:14px 20px"></div><div class="rowline" style="margin:14px 20px"></div><div class="rowline" style="margin:14px 20px"></div><div class="rowline" style="margin:14px 20px"></div><div class="rowline" style="margin:14px 20px"></div><div class="rowline" style="margin:14px 20px"></div><div class="rowline" style="margin:14px 20px"></div><div class="rowline" style="margin:14px 20px"></div><div class="rowline" style="margin:14px 20px"></div><div class="rowline" style="margin:14px 20px"></div><div class="rowline" style="margin:14px 20px"></div><div class="rowline" style="margin:14px 20px"></div></div><div id="b2t" class="b3ttl" style="left:60px;top:290px">This is<br />modern banking</div></div>
+<div class="clip" id="b3" data-start="4.25" data-duration="9.75" data-track-index="3"><div id="b3p" class="b3phone" style="left:170px;top:40px"><div style="padding:24px;font-size:15px;font-weight:700">Home</div><div class="rowline" style="margin:12px 20px"></div><div class="rowline" style="margin:12px 20px"></div><div class="rowline" style="margin:12px 20px"></div><div class="rowline" style="margin:12px 20px"></div><div class="rowline" style="margin:12px 20px"></div><div class="rowline" style="margin:12px 20px"></div><div class="rowline" style="margin:12px 20px"></div><div class="rowline" style="margin:12px 20px"></div><div class="rowline" style="margin:12px 20px"></div><div class="rowline" style="margin:12px 20px"></div><div class="rowline" style="margin:12px 20px"></div><div class="rowline" style="margin:12px 20px"></div><div class="rowline" style="margin:12px 20px"></div><div class="rowline" style="margin:12px 20px"></div></div><div class="b3phone" id="b3p2" style="left:720px;top:90px;transform:scale(.86);transform-origin:top left"><div style="padding:24px;font-size:15px;font-weight:700">My account</div><div class="rowline" style="margin:12px 20px"></div><div class="rowline" style="margin:12px 20px"></div><div class="rowline" style="margin:12px 20px"></div><div class="rowline" style="margin:12px 20px"></div><div class="rowline" style="margin:12px 20px"></div><div class="rowline" style="margin:12px 20px"></div><div class="rowline" style="margin:12px 20px"></div><div class="rowline" style="margin:12px 20px"></div><div class="rowline" style="margin:12px 20px"></div><div class="rowline" style="margin:12px 20px"></div><div class="rowline" style="margin:12px 20px"></div><div class="rowline" style="margin:12px 20px"></div></div><div class="b3feat" id="b3f1" style="left:620px;top:110px">Sleek</div><div class="b3feat" id="b3f2" style="left:620px;top:250px">Intuitive</div><div class="b3feat" id="b3f3" style="left:620px;top:390px">Enjoyable</div></div>
+<div class="clip" id="b4" data-start="14.0" data-duration="2.75" data-track-index="4"><div id="b4t" class="center" style="top:290px;font-size:62px;letter-spacing:-.04em">Converse Bank <span class="acc">breaks</span> the standards</div></div>
+<div class="clip" id="b5" data-start="16.75" data-duration="3.71" data-track-index="5"><div id="b5t" class="center" style="top:120px;font-size:36px;color:#667">Download Converse Mobile</div><div id="b5a" class="b3app" style="left:550px;top:200px"></div><div id="b5w" class="center" style="top:420px;font-size:48px;font-weight:700;letter-spacing:-.04em">CONVERSE<span style="color:#e15c4a">BANK</span></div></div>
+
+</div>
+<script>
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#b1t",{opacity:0,y:20},{opacity:1,y:0,duration:.4},.15);
+tl.fromTo("#bb0",{opacity:0,scale:.7,y:20},{opacity:1,scale:1,y:0,duration:.4,ease:"back.out(1.5)"},0.40);
+tl.fromTo("#bb1",{opacity:0,scale:.7,y:20},{opacity:1,scale:1,y:0,duration:.4,ease:"back.out(1.5)"},0.62);
+tl.fromTo("#bb2",{opacity:0,scale:.7,y:20},{opacity:1,scale:1,y:0,duration:.4,ease:"back.out(1.5)"},0.84);
+tl.fromTo("#bb3",{opacity:0,scale:.7,y:20},{opacity:1,scale:1,y:0,duration:.4,ease:"back.out(1.5)"},1.06);
+tl.fromTo("#bc1",{opacity:0,y:40},{opacity:1,y:0,duration:.4,ease:"power3.out"},1.00);
+tl.fromTo("#bc2",{opacity:0,y:40},{opacity:1,y:0,duration:.4,ease:"power3.out"},1.20);
+tl.to("#b1",{opacity:0,duration:.15},3.35);
+tl.fromTo("#b2p",{y:760,rotation:-8},{y:40,rotation:0,duration:.6,ease:"power3.out"},3.55);
+tl.fromTo("#b2t",{opacity:0,x:-50},{opacity:1,x:0,duration:.5,ease:"power3.out"},3.7);
+tl.to("#b2",{opacity:0,duration:.12},4.13);
+tl.fromTo("#b3p",{opacity:0,y:60},{opacity:1,y:0,duration:.5,ease:"power3.out"},4.35);
+tl.fromTo("#b3p2",{opacity:0,x:120},{opacity:1,x:0,duration:.5,ease:"power3.out"},4.55);
+tl.fromTo("#b3f1",{opacity:0,y:36},{opacity:1,y:0,duration:.42,ease:"power3.out"},7.40);
+tl.fromTo("#b3f2",{opacity:0,y:36},{opacity:1,y:0,duration:.42,ease:"power3.out"},9.80);
+tl.fromTo("#b3f3",{opacity:0,y:36},{opacity:1,y:0,duration:.42,ease:"power3.out"},12.20);
+tl.to("#b3",{opacity:0,duration:.16},13.84);
+tl.fromTo("#b4t",{opacity:0,scale:.92},{opacity:1,scale:1,duration:.5,ease:"back.out(1.2)"},14.15);
+tl.to("#b4",{opacity:0,duration:.16},16.59);
+tl.fromTo("#b5t",{opacity:0,y:20},{opacity:1,y:0,duration:.4},16.9);
+tl.fromTo("#b5a",{scale:0,rotation:-18},{scale:1,rotation:0,duration:.55,ease:"back.out(1.5)"},17.2);
+tl.fromTo("#b5w",{opacity:0,y:26},{opacity:1,y:0,duration:.5,ease:"power3.out"},18.0);
+tl.to("#root", { opacity: 1, duration: 0.02, ease: "none" }, 20.4);
+tl.seek(0);
+window.__timelines["main"] = tl;
+</script>
+</body>
+</html>

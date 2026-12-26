@@ -1,0 +1,1 @@
+export const JXJYPT_GENERIC_SITE_PROFILE={id:"jxjypt",title:"继续教育在线试卷",hosts:["jxjypt.cn"],schemaMode:"model_scan"};

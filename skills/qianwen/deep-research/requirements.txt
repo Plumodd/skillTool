@@ -1,0 +1,10 @@
+# 本族 Python 依赖（宿主未注入的按需安装）
+aiohttp
+markdown
+tldextract
+html2text
+httpx
+psutil
+python-dotenv
+requests
+websockets

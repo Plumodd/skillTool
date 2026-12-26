@@ -1,0 +1,2809 @@
+[
+  {
+    "host": "sogou.com",
+    "name": "搜狗",
+    "aliases": [
+      "搜狗搜索",
+      "sogou"
+    ],
+    "entryUrl": "https://www.sogou.com",
+    "scenarios": [
+      "search"
+    ]
+  },
+  {
+    "host": "so.com",
+    "name": "360搜索",
+    "aliases": [
+      "360",
+      "360 搜索",
+      "haosou",
+      "好搜"
+    ],
+    "entryUrl": "https://www.so.com",
+    "scenarios": [
+      "search"
+    ]
+  },
+  {
+    "host": "sm.cn",
+    "name": "神马搜索",
+    "aliases": [
+      "神马",
+      "shenma"
+    ],
+    "entryUrl": "https://m.sm.cn",
+    "scenarios": [
+      "search"
+    ]
+  },
+  {
+    "host": "taobao.com",
+    "name": "淘宝",
+    "aliases": [
+      "淘宝网",
+      "taobao",
+      "tb",
+      "Taobao",
+      "TB"
+    ],
+    "entryUrl": "https://www.taobao.com",
+    "scenarios": [
+      "ecommerce",
+      "reply"
+    ],
+    "requiresLogin": true
+  },
+  {
+    "host": "tmall.com",
+    "name": "天猫",
+    "aliases": [
+      "天猫商城",
+      "tmall"
+    ],
+    "entryUrl": "https://www.tmall.com",
+    "scenarios": [
+      "ecommerce",
+      "reply"
+    ],
+    "requiresLogin": true
+  },
+  {
+    "host": "jd.com",
+    "name": "京东",
+    "aliases": [
+      "京东商城",
+      "jingdong",
+      "jd 商城",
+      "JD"
+    ],
+    "entryUrl": "https://www.jd.com",
+    "scenarios": [
+      "ecommerce",
+      "reply"
+    ],
+    "requiresLogin": true
+  },
+  {
+    "host": "pinduoduo.com",
+    "name": "拼多多",
+    "aliases": [
+      "PDD",
+      "pinduoduo",
+      "拼多多购物"
+    ],
+    "entryUrl": "https://www.pinduoduo.com",
+    "scenarios": [
+      "ecommerce"
+    ],
+    "requiresLogin": false
+  },
+  {
+    "host": "1688.com",
+    "name": "1688",
+    "aliases": [
+      "1688",
+      "ali1688"
+    ],
+    "entryUrl": "https://www.1688.com",
+    "scenarios": [
+      "ecommerce"
+    ],
+    "requiresLogin": false
+  },
+  {
+    "host": "suning.com",
+    "name": "苏宁易购",
+    "aliases": [
+      "苏宁",
+      "suning",
+      "易购",
+      "苏宁易购"
+    ],
+    "entryUrl": "https://www.suning.com",
+    "scenarios": [
+      "ecommerce"
+    ],
+    "requiresLogin": false
+  },
+  {
+    "host": "vip.com",
+    "name": "唯品会",
+    "aliases": [
+      "vipcom",
+      "weipinhui"
+    ],
+    "entryUrl": "https://www.vip.com",
+    "scenarios": [
+      "ecommerce"
+    ],
+    "requiresLogin": true
+  },
+  {
+    "host": "dangdang.com",
+    "name": "当当",
+    "aliases": [
+      "当当网",
+      "dangdang"
+    ],
+    "entryUrl": "https://www.dangdang.com",
+    "scenarios": [
+      "ecommerce"
+    ],
+    "requiresLogin": false
+  },
+  {
+    "host": "goofish.com",
+    "name": "闲鱼",
+    "aliases": [
+      "闲鱼二手",
+      "xianyu",
+      "goofish"
+    ],
+    "entryUrl": "https://www.goofish.com",
+    "scenarios": [
+      "ecommerce"
+    ],
+    "requiresLogin": true
+  },
+  {
+    "host": "xiaohongshu.com",
+    "name": "小红书",
+    "aliases": [
+      "小红书 APP",
+      "xhs",
+      "XHS",
+      "xiaohongshu"
+    ],
+    "entryUrl": "https://www.xiaohongshu.com",
+    "scenarios": [
+      "socialMedia",
+      "reply"
+    ],
+    "requiresLogin": true
+  },
+  {
+    "host": "weibo.com",
+    "name": "微博",
+    "aliases": [
+      "新浪微博",
+      "weibo",
+      "sina weibo"
+    ],
+    "entryUrl": "https://www.weibo.com",
+    "scenarios": [
+      "socialMedia",
+      "reply"
+    ],
+    "requiresLogin": true
+  },
+  {
+    "host": "zhihu.com",
+    "name": "知乎",
+    "aliases": [
+      "知乎问答",
+      "zhihu",
+      "zhihu问答"
+    ],
+    "entryUrl": "https://www.zhihu.com",
+    "scenarios": [
+      "socialMedia",
+      "reply"
+    ],
+    "requiresLogin": true
+  },
+  {
+    "host": "douban.com",
+    "name": "豆瓣",
+    "aliases": [
+      "豆瓣网",
+      "douban",
+      "douban网"
+    ],
+    "entryUrl": "https://www.douban.com",
+    "scenarios": [
+      "socialMedia",
+      "reply"
+    ],
+    "requiresLogin": false
+  },
+  {
+    "host": "tieba.baidu.com",
+    "name": "百度贴吧",
+    "aliases": [
+      "贴吧",
+      "tieba",
+      "baidu tieba",
+      "百度贴吧"
+    ],
+    "entryUrl": "https://tieba.baidu.com",
+    "scenarios": [
+      "socialMedia",
+      "reply"
+    ],
+    "requiresLogin": false
+  },
+  {
+    "host": "weixin.qq.com",
+    "name": "微信网页版",
+    "aliases": [
+      "微信",
+      "weixin",
+      "wechat"
+    ],
+    "entryUrl": "https://wx.qq.com",
+    "scenarios": [
+      "socialMedia"
+    ],
+    "requiresLogin": true
+  },
+  {
+    "host": "qzone.qq.com",
+    "name": "QQ空间",
+    "aliases": [
+      "QQ 空间",
+      "qzone",
+      "qq zone",
+      "QQZ"
+    ],
+    "entryUrl": "https://qzone.qq.com",
+    "scenarios": [
+      "socialMedia"
+    ],
+    "requiresLogin": true
+  },
+  {
+    "host": "maimai.cn",
+    "name": "脉脉",
+    "aliases": [
+      "maimai",
+      "mai mai",
+      "脉脉 APP"
+    ],
+    "entryUrl": "https://maimai.cn",
+    "scenarios": [
+      "socialMedia"
+    ],
+    "requiresLogin": false
+  },
+  {
+    "host": "jianshu.com",
+    "name": "简书",
+    "aliases": [
+      "简书博客",
+      "jianshu"
+    ],
+    "entryUrl": "https://www.jianshu.com",
+    "scenarios": [
+      "socialMedia"
+    ],
+    "requiresLogin": false
+  },
+  {
+    "host": "guokr.com",
+    "name": "果壳",
+    "aliases": [
+      "果壳网",
+      "guokr"
+    ],
+    "entryUrl": "https://www.guokr.com",
+    "scenarios": [
+      "socialMedia"
+    ],
+    "requiresLogin": false
+  },
+  {
+    "host": "hupu.com",
+    "name": "虎扑",
+    "aliases": [
+      "虎扑体育",
+      "hupu"
+    ],
+    "entryUrl": "https://www.hupu.com",
+    "scenarios": [
+      "socialMedia",
+      "sports"
+    ],
+    "requiresLogin": false
+  },
+  {
+    "host": "douyin.com",
+    "name": "抖音",
+    "aliases": [
+      "抖音视频",
+      "douyin",
+      "DY"
+    ],
+    "entryUrl": "https://www.douyin.com",
+    "scenarios": [
+      "shortVideo",
+      "reply"
+    ],
+    "requiresLogin": false
+  },
+  {
+    "host": "kuaishou.com",
+    "name": "快手",
+    "aliases": [
+      "快手视频",
+      "kuaishou",
+      "KS"
+    ],
+    "entryUrl": "https://www.kuaishou.com",
+    "scenarios": [
+      "shortVideo",
+      "reply"
+    ],
+    "requiresLogin": false
+  },
+  {
+    "host": "bilibili.com",
+    "name": "B站",
+    "aliases": [
+      "bilibili",
+      "b 站",
+      "b站",
+      "哔哩哔哩",
+      "bili"
+    ],
+    "entryUrl": "https://www.bilibili.com",
+    "scenarios": [
+      "video",
+      "socialMedia",
+      "reply"
+    ],
+    "requiresLogin": false
+  },
+  {
+    "host": "iqiyi.com",
+    "name": "爱奇艺",
+    "aliases": [
+      "iqiyi",
+      "IQY",
+      "iqy",
+      "爱奇艺视频"
+    ],
+    "entryUrl": "https://www.iqiyi.com",
+    "scenarios": [
+      "video"
+    ],
+    "requiresLogin": false
+  },
+  {
+    "host": "youku.com",
+    "name": "优酷",
+    "aliases": [
+      "优酷视频",
+      "youku"
+    ],
+    "entryUrl": "https://www.youku.com",
+    "scenarios": [
+      "video"
+    ],
+    "requiresLogin": false
+  },
+  {
+    "host": "v.qq.com",
+    "name": "腾讯视频",
+    "aliases": [
+      "tencent video",
+      "tx 视频"
+    ],
+    "entryUrl": "https://v.qq.com",
+    "scenarios": [
+      "video"
+    ],
+    "requiresLogin": false
+  },
+  {
+    "host": "mgtv.com",
+    "name": "芒果TV",
+    "aliases": [
+      "mgtv",
+      "MGTV",
+      "芒果",
+      "mango tv"
+    ],
+    "entryUrl": "https://www.mgtv.com",
+    "scenarios": [
+      "video"
+    ],
+    "requiresLogin": true
+  },
+  {
+    "host": "ixigua.com",
+    "name": "西瓜视频",
+    "aliases": [
+      "ixigua",
+      "XG视频",
+      "xigua 视频"
+    ],
+    "entryUrl": "https://www.ixigua.com",
+    "scenarios": [
+      "video",
+      "shortVideo"
+    ],
+    "requiresLogin": true
+  },
+  {
+    "host": "1905.com",
+    "name": "电影网",
+    "aliases": [
+      "1905 电影网",
+      "m1905",
+      "1905"
+    ],
+    "entryUrl": "https://www.1905.com",
+    "scenarios": [
+      "video"
+    ]
+  },
+  {
+    "host": "zhipin.com",
+    "name": "BOSS直聘",
+    "aliases": [
+      "BOSS",
+      "boss zhipin",
+      "zhipin"
+    ],
+    "entryUrl": "https://www.zhipin.com",
+    "scenarios": [
+      "recruiting"
+    ]
+  },
+  {
+    "host": "liepin.com",
+    "name": "猎聘",
+    "aliases": [
+      "liepin",
+      "猎聘网"
+    ],
+    "entryUrl": "https://www.liepin.com",
+    "scenarios": [
+      "recruiting"
+    ]
+  },
+  {
+    "host": "lagou.com",
+    "name": "拉勾",
+    "aliases": [
+      "拉勾网",
+      "lagou"
+    ],
+    "entryUrl": "https://www.lagou.com",
+    "scenarios": [
+      "recruiting"
+    ]
+  },
+  {
+    "host": "51job.com",
+    "name": "前程无忧",
+    "aliases": [
+      "51job",
+      "qiancheng wuyou",
+      "51 招聘"
+    ],
+    "entryUrl": "https://www.51job.com",
+    "scenarios": [
+      "recruiting"
+    ]
+  },
+  {
+    "host": "zhaopin.com",
+    "name": "智联招聘",
+    "aliases": [
+      "智联",
+      "zhaopin",
+      "zhilian"
+    ],
+    "entryUrl": "https://www.zhaopin.com",
+    "scenarios": [
+      "recruiting"
+    ]
+  },
+  {
+    "host": "tianyancha.com",
+    "name": "天眼查",
+    "aliases": [
+      "天眼查",
+      "tianyancha",
+      "天眼",
+      "企业查询"
+    ],
+    "entryUrl": "https://www.tianyancha.com",
+    "scenarios": [
+      "default"
+    ]
+  },
+  {
+    "host": "qcc.com",
+    "name": "企查查",
+    "aliases": [
+      "企查查",
+      "qichacha",
+      "qcc",
+      "企业信用"
+    ],
+    "entryUrl": "https://www.qcc.com",
+    "scenarios": [
+      "default"
+    ]
+  },
+  {
+    "host": "aiqicha.baidu.com",
+    "name": "爱企查",
+    "aliases": [
+      "爱企查",
+      "aiqicha",
+      "百度爱企查"
+    ],
+    "entryUrl": "https://aiqicha.baidu.com",
+    "scenarios": [
+      "default"
+    ]
+  },
+  {
+    "host": "ctrip.com",
+    "name": "携程",
+    "aliases": [
+      "携程旅行",
+      "ctrip"
+    ],
+    "entryUrl": "https://www.ctrip.com",
+    "scenarios": [
+      "travel"
+    ]
+  },
+  {
+    "host": "qunar.com",
+    "name": "去哪儿",
+    "aliases": [
+      "去哪儿网",
+      "qunar"
+    ],
+    "entryUrl": "https://www.qunar.com",
+    "scenarios": [
+      "travel"
+    ]
+  },
+  {
+    "host": "fliggy.com",
+    "name": "飞猪",
+    "aliases": [
+      "飞猪旅行",
+      "fliggy"
+    ],
+    "entryUrl": "https://www.fliggy.com",
+    "scenarios": [
+      "travel"
+    ]
+  },
+  {
+    "host": "tuniu.com",
+    "name": "途牛",
+    "aliases": [
+      "途牛旅游",
+      "tuniu"
+    ],
+    "entryUrl": "https://www.tuniu.com",
+    "scenarios": [
+      "travel"
+    ]
+  },
+  {
+    "host": "mafengwo.cn",
+    "name": "马蜂窝",
+    "aliases": [
+      "马蜂窝旅游",
+      "mafengwo"
+    ],
+    "entryUrl": "https://www.mafengwo.cn",
+    "scenarios": [
+      "travel"
+    ]
+  },
+  {
+    "host": "12306.cn",
+    "name": "12306",
+    "aliases": [
+      "铁路 12306",
+      "12306 购票"
+    ],
+    "entryUrl": "https://www.12306.cn",
+    "scenarios": [
+      "travel"
+    ]
+  },
+  {
+    "host": "elong.com",
+    "name": "艺龙",
+    "aliases": [
+      "艺龙旅行",
+      "elong"
+    ],
+    "entryUrl": "https://www.elong.com",
+    "scenarios": [
+      "travel"
+    ]
+  },
+  {
+    "host": "meituan.com",
+    "name": "美团",
+    "aliases": [
+      "美团外卖",
+      "meituan"
+    ],
+    "entryUrl": "https://www.meituan.com",
+    "scenarios": [
+      "localService"
+    ]
+  },
+  {
+    "host": "dianping.com",
+    "name": "大众点评",
+    "aliases": [
+      "点评",
+      "dianping"
+    ],
+    "entryUrl": "https://www.dianping.com",
+    "scenarios": [
+      "localService"
+    ],
+    "requiresLogin": true
+  },
+  {
+    "host": "ele.me",
+    "name": "饿了么",
+    "aliases": [
+      "饿了么外卖",
+      "eleme",
+      "ele",
+      "ELE"
+    ],
+    "entryUrl": "https://www.ele.me",
+    "scenarios": [
+      "localService"
+    ]
+  },
+  {
+    "host": "58.com",
+    "name": "58同城",
+    "aliases": [
+      "58",
+      "58 同城",
+      "五八同城"
+    ],
+    "entryUrl": "https://www.58.com",
+    "scenarios": [
+      "localService"
+    ]
+  },
+  {
+    "host": "ganji.com",
+    "name": "赶集网",
+    "aliases": [
+      "赶集",
+      "ganji"
+    ],
+    "entryUrl": "https://www.ganji.com",
+    "scenarios": [
+      "localService"
+    ]
+  },
+  {
+    "host": "xiachufang.com",
+    "name": "下厨房",
+    "aliases": [
+      "下厨房",
+      "xiachufang",
+      "下厨房菜谱"
+    ],
+    "entryUrl": "https://www.xiachufang.com",
+    "scenarios": [
+      "default"
+    ]
+  },
+  {
+    "host": "meishichina.com",
+    "name": "美食天下",
+    "aliases": [
+      "美食天下",
+      "meishichina",
+      "美食天下菜谱"
+    ],
+    "entryUrl": "https://www.meishichina.com",
+    "scenarios": [
+      "default"
+    ]
+  },
+  {
+    "host": "douguo.com",
+    "name": "豆果美食",
+    "aliases": [
+      "豆果美食",
+      "douguo",
+      "豆果",
+      "豆果菜谱"
+    ],
+    "entryUrl": "https://www.douguo.com",
+    "scenarios": [
+      "default"
+    ]
+  },
+  {
+    "host": "meishij.net",
+    "name": "美食杰",
+    "aliases": [
+      "美食杰",
+      "meishij",
+      "美食杰菜谱"
+    ],
+    "entryUrl": "https://www.meishij.net",
+    "scenarios": [
+      "default"
+    ]
+  },
+  {
+    "host": "mail.qq.com",
+    "name": "QQ邮箱",
+    "aliases": [
+      "QQ mail",
+      "qq 邮箱",
+      "qqmail"
+    ],
+    "entryUrl": "https://mail.qq.com",
+    "scenarios": [
+      "email",
+      "specific-email"
+    ]
+  },
+  {
+    "host": "exmail.qq.com",
+    "name": "企业微信邮箱",
+    "aliases": [
+      "企业微信邮箱",
+      "wecom mail",
+      "exmail"
+    ],
+    "entryUrl": "https://exmail.qq.com",
+    "scenarios": [
+      "email",
+      "specific-email"
+    ]
+  },
+  {
+    "host": "mail.163.com",
+    "name": "网易邮箱",
+    "aliases": [
+      "163 邮箱",
+      "163 mail",
+      "wangyi mail",
+      "NM163"
+    ],
+    "entryUrl": "https://mail.163.com",
+    "scenarios": [
+      "email",
+      "specific-email"
+    ]
+  },
+  {
+    "host": "mail.aliyun.com",
+    "name": "阿里云邮箱",
+    "aliases": [
+      "阿里邮箱",
+      "aliyun mail",
+      "aliyun email"
+    ],
+    "entryUrl": "https://mail.aliyun.com",
+    "scenarios": [
+      "email"
+    ]
+  },
+  {
+    "host": "mail.alibaba-inc.com",
+    "name": "阿里企业邮箱",
+    "aliases": [
+      "阿里企业邮箱",
+      "阿里内网邮箱",
+      "alibaba mail"
+    ],
+    "entryUrl": "https://mail.alibaba-inc.com",
+    "scenarios": [
+      "email",
+      "specific-email"
+    ]
+  },
+  {
+    "host": "docs.qq.com",
+    "name": "腾讯文档",
+    "aliases": [
+      "tencent docs",
+      "txdoc",
+      "qq docs"
+    ],
+    "entryUrl": "https://docs.qq.com",
+    "scenarios": [
+      "officeCollab"
+    ]
+  },
+  {
+    "host": "shimo.im",
+    "name": "石墨文档",
+    "aliases": [
+      "shimo",
+      "石墨",
+      "shimo docs",
+      "SMD"
+    ],
+    "entryUrl": "https://shimo.im",
+    "scenarios": [
+      "officeCollab"
+    ]
+  },
+  {
+    "host": "yiqixie.com",
+    "name": "一起写",
+    "aliases": [
+      "yiqixie",
+      "一起写文档"
+    ],
+    "entryUrl": "https://www.yiqixie.com",
+    "scenarios": [
+      "officeCollab"
+    ]
+  },
+  {
+    "host": "feishu.cn",
+    "name": "飞书",
+    "aliases": [
+      "飞书 lark",
+      "feishu"
+    ],
+    "entryUrl": "https://www.feishu.cn",
+    "scenarios": [
+      "officeCollab"
+    ]
+  },
+  {
+    "host": "y.qq.com",
+    "name": "QQ音乐",
+    "aliases": [
+      "QQ音乐",
+      "qq音乐",
+      "qqmusic",
+      "QQ Music"
+    ],
+    "entryUrl": "https://y.qq.com",
+    "scenarios": [
+      "default"
+    ]
+  },
+  {
+    "host": "music.163.com",
+    "name": "网易云音乐",
+    "aliases": [
+      "网易云",
+      "网易云音乐",
+      "cloudmusic",
+      "云音乐"
+    ],
+    "entryUrl": "https://music.163.com",
+    "scenarios": [
+      "default"
+    ]
+  },
+  {
+    "host": "kugou.com",
+    "name": "酷狗音乐",
+    "aliases": [
+      "酷狗",
+      "kugou",
+      "酷狗音乐",
+      "KuGou"
+    ],
+    "entryUrl": "https://www.kugou.com",
+    "scenarios": [
+      "default"
+    ]
+  },
+  {
+    "host": "kuwo.cn",
+    "name": "酷我音乐",
+    "aliases": [
+      "酷我",
+      "kuwo",
+      "酷我音乐",
+      "KuWo"
+    ],
+    "entryUrl": "https://www.kuwo.cn",
+    "scenarios": [
+      "default"
+    ]
+  },
+  {
+    "host": "qidian.com",
+    "name": "起点中文网",
+    "aliases": [
+      "起点",
+      "qidian"
+    ],
+    "entryUrl": "https://www.qidian.com",
+    "scenarios": [
+      "reading"
+    ]
+  },
+  {
+    "host": "jjwxc.net",
+    "name": "晋江文学城",
+    "aliases": [
+      "晋江",
+      "jjwxc"
+    ],
+    "entryUrl": "https://www.jjwxc.net",
+    "scenarios": [
+      "reading"
+    ]
+  },
+  {
+    "host": "zongheng.com",
+    "name": "纵横中文网",
+    "aliases": [
+      "纵横",
+      "zongheng"
+    ],
+    "entryUrl": "https://www.zongheng.com",
+    "scenarios": [
+      "reading"
+    ]
+  },
+  {
+    "host": "17k.com",
+    "name": "17K小说",
+    "aliases": [
+      "17K",
+      "17k",
+      "17k 小说网"
+    ],
+    "entryUrl": "https://www.17k.com",
+    "scenarios": [
+      "reading"
+    ]
+  },
+  {
+    "host": "hongxiu.com",
+    "name": "红袖读书",
+    "aliases": [
+      "红袖",
+      "hongxiu"
+    ],
+    "entryUrl": "https://www.hongxiu.com",
+    "scenarios": [
+      "reading"
+    ]
+  },
+  {
+    "host": "autohome.com.cn",
+    "name": "汽车之家",
+    "aliases": [
+      "autohome",
+      "qicheZhijia"
+    ],
+    "entryUrl": "https://www.autohome.com.cn",
+    "scenarios": [
+      "automotive"
+    ]
+  },
+  {
+    "host": "xcar.com.cn",
+    "name": "爱卡汽车",
+    "aliases": [
+      "xcar",
+      "爱卡"
+    ],
+    "entryUrl": "https://www.xcar.com.cn",
+    "scenarios": [
+      "automotive"
+    ]
+  },
+  {
+    "host": "bitauto.com",
+    "name": "易车",
+    "aliases": [
+      "bitauto",
+      "易车网"
+    ],
+    "entryUrl": "https://www.bitauto.com",
+    "scenarios": [
+      "automotive"
+    ]
+  },
+  {
+    "host": "pcauto.com.cn",
+    "name": "太平洋汽车",
+    "aliases": [
+      "pcauto",
+      "太平洋汽车网"
+    ],
+    "entryUrl": "https://www.pcauto.com.cn",
+    "scenarios": [
+      "automotive"
+    ]
+  },
+  {
+    "host": "dongchedi.com",
+    "name": "懂车帝",
+    "aliases": [
+      "懂车帝",
+      "dongchedi",
+      "懂车",
+      "DCD"
+    ],
+    "entryUrl": "https://www.dongchedi.com",
+    "scenarios": [
+      "automotive"
+    ]
+  },
+  {
+    "host": "xincheping.com",
+    "name": "新车评网",
+    "aliases": [
+      "新车评",
+      "xincheping",
+      "新车评网",
+      "XCP"
+    ],
+    "entryUrl": "https://www.xincheping.com",
+    "scenarios": [
+      "automotive"
+    ]
+  },
+  {
+    "host": "pconline.com.cn",
+    "name": "太平洋科技",
+    "aliases": [
+      "太平洋",
+      "太平洋电脑",
+      "pconline",
+      "太平洋科技网"
+    ],
+    "entryUrl": "https://product.pconline.com.cn",
+    "scenarios": [
+      "default"
+    ]
+  },
+  {
+    "host": "zol.com.cn",
+    "name": "中关村在线",
+    "aliases": [
+      "中关村",
+      "zol",
+      "ZOL",
+      "中关村在线网"
+    ],
+    "entryUrl": "https://www.zol.com.cn",
+    "scenarios": [
+      "default"
+    ]
+  },
+  {
+    "host": "ithome.com",
+    "name": "IT之家",
+    "aliases": [
+      "IT之家",
+      "ithome",
+      "IT 之家",
+      "it之家"
+    ],
+    "entryUrl": "https://www.ithome.com",
+    "scenarios": [
+      "default"
+    ]
+  },
+  {
+    "host": "sina.com.cn",
+    "name": "新浪",
+    "aliases": [
+      "新浪网",
+      "sina"
+    ],
+    "entryUrl": "https://www.sina.com.cn",
+    "scenarios": [
+      "news",
+      "sports"
+    ]
+  },
+  {
+    "host": "sohu.com",
+    "name": "搜狐",
+    "aliases": [
+      "搜狐网",
+      "sohu"
+    ],
+    "entryUrl": "https://www.sohu.com",
+    "scenarios": [
+      "news"
+    ]
+  },
+  {
+    "host": "163.com",
+    "name": "网易",
+    "aliases": [
+      "wangyi",
+      "163",
+      "NETEASE"
+    ],
+    "entryUrl": "https://www.163.com",
+    "scenarios": [
+      "news"
+    ]
+  },
+  {
+    "host": "ifeng.com",
+    "name": "凤凰网",
+    "aliases": [
+      "凤凰",
+      "ifengh"
+    ],
+    "entryUrl": "https://www.ifeng.com",
+    "scenarios": [
+      "news"
+    ]
+  },
+  {
+    "host": "news.cn",
+    "name": "新华网",
+    "aliases": [
+      "新华",
+      "xinhua"
+    ],
+    "entryUrl": "https://www.news.cn",
+    "scenarios": [
+      "news"
+    ]
+  },
+  {
+    "host": "thepaper.cn",
+    "name": "澎湃新闻",
+    "aliases": [
+      "澎湃",
+      "澎湃新闻",
+      "thepaper"
+    ],
+    "entryUrl": "https://www.thepaper.cn",
+    "scenarios": [
+      "news"
+    ]
+  },
+  {
+    "host": "huanqiu.com",
+    "name": "环球网",
+    "aliases": [
+      "环球",
+      "环球网",
+      "huanqiu"
+    ],
+    "entryUrl": "https://www.huanqiu.com",
+    "scenarios": [
+      "news"
+    ]
+  },
+  {
+    "host": "cctv.com",
+    "name": "央视网",
+    "aliases": [
+      "央视",
+      "央视网",
+      "cctv",
+      "CCTV"
+    ],
+    "entryUrl": "https://www.cctv.com",
+    "scenarios": [
+      "news"
+    ]
+  },
+  {
+    "host": "people.com.cn",
+    "name": "人民网",
+    "aliases": [
+      "人民网",
+      "people",
+      "PEOPLE"
+    ],
+    "entryUrl": "https://www.people.com.cn",
+    "scenarios": [
+      "news"
+    ]
+  },
+  {
+    "host": "xinhuanet.com",
+    "name": "新华社",
+    "aliases": [
+      "新华社",
+      "xinhuanet"
+    ],
+    "entryUrl": "https://www.xinhuanet.com",
+    "scenarios": [
+      "news"
+    ]
+  },
+  {
+    "host": "chinanews.com.cn",
+    "name": "中国新闻网",
+    "aliases": [
+      "中新",
+      "中新网",
+      "中国新闻网",
+      "chinanews"
+    ],
+    "entryUrl": "https://www.chinanews.com.cn",
+    "scenarios": [
+      "news"
+    ]
+  },
+  {
+    "host": "36kr.com",
+    "name": "36氪",
+    "aliases": [
+      "36氪",
+      "36kr",
+      "三十六氪",
+      "36krypton"
+    ],
+    "entryUrl": "https://www.36kr.com",
+    "scenarios": [
+      "news"
+    ],
+    "requiresLogin": true
+  },
+  {
+    "host": "ifanr.com",
+    "name": "爱范儿",
+    "aliases": [
+      "爱范儿",
+      "ifanr",
+      "aifaner"
+    ],
+    "entryUrl": "https://www.ifanr.com",
+    "scenarios": [
+      "news"
+    ]
+  },
+  {
+    "host": "toutiao.com",
+    "name": "今日头条",
+    "aliases": [
+      "今日头条",
+      "头条",
+      "toutiao"
+    ],
+    "entryUrl": "https://www.toutiao.com",
+    "scenarios": [
+      "news"
+    ],
+    "requiresLogin": true
+  },
+  {
+    "host": "baijiahao.baidu.com",
+    "name": "百家号",
+    "aliases": [
+      "百家号",
+      "百度百家号",
+      "百度百家",
+      "baijiahao"
+    ],
+    "entryUrl": "https://baijiahao.baidu.com",
+    "scenarios": [
+      "news"
+    ]
+  },
+  {
+    "host": "yidianzixun.com",
+    "name": "一点资讯",
+    "aliases": [
+      "一点资讯",
+      "一点号",
+      "yidianzixun",
+      "yidian"
+    ],
+    "entryUrl": "https://www.yidianzixun.com",
+    "scenarios": [
+      "news"
+    ]
+  },
+  {
+    "host": "news.qq.com",
+    "name": "腾讯新闻",
+    "aliases": [
+      "腾讯新闻",
+      "qq news",
+      "Tencent News"
+    ],
+    "entryUrl": "https://news.qq.com",
+    "scenarios": [
+      "news"
+    ]
+  },
+  {
+    "host": "huxiu.com",
+    "name": "虎嗅",
+    "aliases": [
+      "虎嗅",
+      "虎嗅网",
+      "huxiu"
+    ],
+    "entryUrl": "https://www.huxiu.com",
+    "scenarios": [
+      "news"
+    ]
+  },
+  {
+    "host": "geekpark.net",
+    "name": "极客公园",
+    "aliases": [
+      "极客公园",
+      "geekpark"
+    ],
+    "entryUrl": "https://www.geekpark.net",
+    "scenarios": [
+      "news"
+    ]
+  },
+  {
+    "host": "leiphone.com",
+    "name": "雷峰网",
+    "aliases": [
+      "雷峰网",
+      "leiphone"
+    ],
+    "entryUrl": "https://www.leiphone.com",
+    "scenarios": [
+      "news"
+    ]
+  },
+  {
+    "host": "sspai.com",
+    "name": "少数派",
+    "aliases": [
+      "少数派",
+      "sspai"
+    ],
+    "entryUrl": "https://sspai.com",
+    "scenarios": [
+      "news",
+      "default"
+    ]
+  },
+  {
+    "host": "guancha.cn",
+    "name": "观察者网",
+    "aliases": [
+      "观察者网",
+      "观察者",
+      "guancha"
+    ],
+    "entryUrl": "https://www.guancha.cn",
+    "scenarios": [
+      "news"
+    ]
+  },
+  {
+    "host": "jiemian.com",
+    "name": "界面新闻",
+    "aliases": [
+      "界面新闻",
+      "界面",
+      "jiemian"
+    ],
+    "entryUrl": "https://www.jiemian.com",
+    "scenarios": [
+      "news"
+    ]
+  },
+  {
+    "host": "yicai.com",
+    "name": "第一财经",
+    "aliases": [
+      "第一财经",
+      "一财",
+      "yicai"
+    ],
+    "entryUrl": "https://www.yicai.com",
+    "scenarios": [
+      "news",
+      "finance"
+    ]
+  },
+  {
+    "host": "caixin.com",
+    "name": "财新网",
+    "aliases": [
+      "财新",
+      "财新网",
+      "caixin"
+    ],
+    "entryUrl": "https://www.caixin.com",
+    "scenarios": [
+      "news",
+      "finance"
+    ]
+  },
+  {
+    "host": "wallstreetcn.com",
+    "name": "华尔街见闻",
+    "aliases": [
+      "华尔街见闻",
+      "wallstreetcn"
+    ],
+    "entryUrl": "https://wallstreetcn.com",
+    "scenarios": [
+      "news",
+      "finance"
+    ]
+  },
+  {
+    "host": "cls.cn",
+    "name": "财联社",
+    "aliases": [
+      "财联社",
+      "cls"
+    ],
+    "entryUrl": "https://www.cls.cn",
+    "scenarios": [
+      "news",
+      "finance"
+    ]
+  },
+  {
+    "host": "icourse163.org",
+    "name": "中国大学MOOC",
+    "aliases": [
+      "mooc",
+      "icourse",
+      "ICOURSE",
+      "中国 mooc"
+    ],
+    "entryUrl": "https://www.icourse163.org",
+    "scenarios": [
+      "education"
+    ]
+  },
+  {
+    "host": "zybang.com",
+    "name": "作业帮",
+    "aliases": [
+      "作业",
+      "zybang",
+      "ZY",
+      "zy"
+    ],
+    "entryUrl": "https://www.zybang.com",
+    "scenarios": [
+      "education"
+    ]
+  },
+  {
+    "host": "cnblogs.com",
+    "name": "博客园",
+    "aliases": [
+      "博客园",
+      "cnblogs",
+      "博客园社区"
+    ],
+    "entryUrl": "https://www.cnblogs.com",
+    "scenarios": [
+      "education"
+    ]
+  },
+  {
+    "host": "ke.qq.com",
+    "name": "腾讯课堂",
+    "aliases": [
+      "腾讯课堂",
+      "qqke",
+      "腾讯学堂"
+    ],
+    "entryUrl": "https://ke.qq.com",
+    "scenarios": [
+      "education"
+    ]
+  },
+  {
+    "host": "fenbi.com",
+    "name": "粉笔网",
+    "aliases": [
+      "粉笔",
+      "fenbi",
+      "粉笔公考",
+      "粉笔网"
+    ],
+    "entryUrl": "https://www.fenbi.com",
+    "scenarios": [
+      "education"
+    ]
+  },
+  {
+    "host": "huatu.com",
+    "name": "华图在线",
+    "aliases": [
+      "华图",
+      "huatu",
+      "华图教育",
+      "华图在线"
+    ],
+    "entryUrl": "https://www.huatu.com",
+    "scenarios": [
+      "education"
+    ]
+  },
+  {
+    "host": "study.163.com",
+    "name": "网易云课堂",
+    "aliases": [
+      "网易云课堂",
+      "网易课堂",
+      "163课堂"
+    ],
+    "entryUrl": "https://study.163.com",
+    "scenarios": [
+      "education"
+    ]
+  },
+  {
+    "host": "kekenet.com",
+    "name": "可可英语",
+    "aliases": [
+      "可可英语",
+      "kekenet",
+      "可可",
+      "keke英语"
+    ],
+    "entryUrl": "https://www.kekenet.com",
+    "scenarios": [
+      "education"
+    ]
+  },
+  {
+    "host": "cnki.net",
+    "name": "知网",
+    "aliases": [
+      "知网",
+      "cnki",
+      "CNKI",
+      "中国知网"
+    ],
+    "entryUrl": "https://www.cnki.net",
+    "scenarios": [
+      "education"
+    ]
+  },
+  {
+    "host": "scholar.google.com",
+    "name": "谷歌学术",
+    "aliases": [
+      "谷歌学术",
+      "google scholar",
+      "Google Scholar"
+    ],
+    "entryUrl": "https://scholar.google.com",
+    "scenarios": [
+      "education"
+    ]
+  },
+  {
+    "host": "wanfangdata.com.cn",
+    "name": "万方数据",
+    "aliases": [
+      "万方",
+      "wanfang",
+      "万方数据",
+      "万维学术"
+    ],
+    "entryUrl": "https://www.wanfangdata.com.cn",
+    "scenarios": [
+      "education"
+    ]
+  },
+  {
+    "host": "wjx.cn",
+    "name": "问卷星",
+    "aliases": [
+      "wjx",
+      "wjx.cn",
+      "问卷星官网",
+      "问卷星表单"
+    ],
+    "entryUrl": "https://www.wjx.cn",
+    "scenarios": [
+      "formFilling"
+    ]
+  },
+  {
+    "host": "v.wjx.cn",
+    "name": "问卷星问卷",
+    "aliases": [
+      "vwjx",
+      "v.wjx.cn",
+      "问卷星v站",
+      "问卷星问卷页"
+    ],
+    "entryUrl": "https://v.wjx.cn",
+    "scenarios": [
+      "formFilling"
+    ]
+  },
+  {
+    "host": "ks.wjx.com",
+    "name": "问卷星考试",
+    "aliases": [
+      "kswjx",
+      "ks.wjx",
+      "问卷星考试",
+      "问卷星考试系统"
+    ],
+    "entryUrl": "https://ks.wjx.com",
+    "scenarios": [
+      "formFilling"
+    ]
+  },
+  {
+    "host": "jxedt.com",
+    "name": "驾校一点通",
+    "aliases": [
+      "jxedt",
+      "jxedt.com",
+      "驾校一点通",
+      "驾考练习"
+    ],
+    "entryUrl": "https://www.jxedt.com",
+    "scenarios": [
+      "formFilling"
+    ]
+  },
+  {
+    "host": "mnks.jxedt.com",
+    "name": "驾校一点通模拟考试",
+    "aliases": [
+      "mnksjxedt",
+      "mnks.jxedt.com",
+      "驾考模拟考试",
+      "科目一模拟"
+    ],
+    "entryUrl": "https://mnks.jxedt.com",
+    "scenarios": [
+      "formFilling"
+    ]
+  },
+  {
+    "host": "examcoo.com",
+    "name": "考试酷",
+    "aliases": [
+      "考试酷",
+      "examcoo",
+      "examcoo.com",
+      "www.examcoo.com",
+      "在线考试",
+      "试卷作答"
+    ],
+    "entryUrl": "https://www.examcoo.com",
+    "scenarios": [
+      "formFilling"
+    ]
+  },
+  {
+    "host": "haodf.com",
+    "name": "好大夫在线",
+    "aliases": [
+      "好大夫",
+      "haodaifu"
+    ],
+    "entryUrl": "https://www.haodf.com",
+    "scenarios": [
+      "health"
+    ]
+  },
+  {
+    "host": "39.net",
+    "name": "39健康网",
+    "aliases": [
+      "39 健康",
+      "39 jiankang",
+      "39net",
+      "jk39"
+    ],
+    "entryUrl": "https://www.39.net",
+    "scenarios": [
+      "health"
+    ]
+  },
+  {
+    "host": "dxy.cn",
+    "name": "丁香园",
+    "aliases": [
+      "丁香",
+      "dingxiang"
+    ],
+    "entryUrl": "https://www.dxy.cn",
+    "scenarios": [
+      "health"
+    ]
+  },
+  {
+    "host": "eastmoney.com",
+    "name": "东方财富",
+    "aliases": [
+      "东财",
+      "eastmoney"
+    ],
+    "entryUrl": "https://www.eastmoney.com",
+    "scenarios": [
+      "finance"
+    ]
+  },
+  {
+    "host": "10jqka.com.cn",
+    "name": "同花顺",
+    "aliases": [
+      "同花顺",
+      "10jqka"
+    ],
+    "entryUrl": "https://www.10jqka.com.cn",
+    "scenarios": [
+      "finance"
+    ]
+  },
+  {
+    "host": "xueqiu.com",
+    "name": "雪球",
+    "aliases": [
+      "雪球网",
+      "xueqiu"
+    ],
+    "entryUrl": "https://xueqiu.com",
+    "scenarios": [
+      "finance"
+    ]
+  },
+  {
+    "host": "jrj.com.cn",
+    "name": "金融界",
+    "aliases": [
+      "金融界",
+      "jinrongjie"
+    ],
+    "entryUrl": "https://www.jrj.com.cn",
+    "scenarios": [
+      "finance"
+    ]
+  },
+  {
+    "host": "pan.baidu.com",
+    "name": "百度网盘",
+    "aliases": [
+      "百度云",
+      "baiduyun"
+    ],
+    "entryUrl": "https://pan.baidu.com",
+    "scenarios": [
+      "cloudDisk"
+    ]
+  },
+  {
+    "host": "pan.quark.cn",
+    "name": "夸克网盘",
+    "aliases": [
+      "夸克网盘",
+      "quark pan",
+      "kpan",
+      "QP"
+    ],
+    "entryUrl": "https://pan.quark.cn",
+    "scenarios": [
+      "cloudDisk"
+    ]
+  },
+  {
+    "host": "115.com",
+    "name": "115网盘",
+    "aliases": [
+      "115 网盘",
+      "115pan",
+      "yiyaowu",
+      "115"
+    ],
+    "entryUrl": "https://115.com",
+    "scenarios": [
+      "cloudDisk"
+    ]
+  },
+  {
+    "host": "pan.xunlei.com",
+    "name": "迅雷云盘",
+    "aliases": [
+      "迅雷云盘",
+      "xunlei pan",
+      "XLP",
+      "xlp"
+    ],
+    "entryUrl": "https://pan.xunlei.com",
+    "scenarios": [
+      "cloudDisk"
+    ]
+  },
+  {
+    "host": "vt.quark.cn",
+    "name": "夸克文档",
+    "aliases": [
+      "夸克文档",
+      "夸克文库",
+      "quark doc"
+    ],
+    "entryUrl": "https://vt.quark.cn",
+    "scenarios": [
+      "docLibrary"
+    ]
+  },
+  {
+    "host": "wenku.baidu.com",
+    "name": "百度文库",
+    "aliases": [
+      "百度文库",
+      "baidu wenku"
+    ],
+    "entryUrl": "https://wenku.baidu.com",
+    "scenarios": [
+      "docLibrary"
+    ]
+  },
+  {
+    "host": "doc88.com",
+    "name": "道客巴巴",
+    "aliases": [
+      "道客巴巴",
+      "doc88",
+      "daoke baba"
+    ],
+    "entryUrl": "https://www.doc88.com",
+    "scenarios": [
+      "docLibrary"
+    ]
+  },
+  {
+    "host": "docin.com",
+    "name": "豆丁",
+    "aliases": [
+      "豆丁网",
+      "docin"
+    ],
+    "entryUrl": "https://www.docin.com",
+    "scenarios": [
+      "docLibrary"
+    ]
+  },
+  {
+    "host": "58pic.com",
+    "name": "千图网",
+    "aliases": [
+      "千图",
+      "58pic",
+      "qiantu"
+    ],
+    "entryUrl": "https://www.58pic.com",
+    "scenarios": [
+      "designAssets"
+    ]
+  },
+  {
+    "host": "nipic.com",
+    "name": "昵图网",
+    "aliases": [
+      "昵图",
+      "nipic"
+    ],
+    "entryUrl": "https://www.nipic.com",
+    "scenarios": [
+      "designAssets"
+    ]
+  },
+  {
+    "host": "huaban.com",
+    "name": "花瓣网",
+    "aliases": [
+      "花瓣",
+      "huaban"
+    ],
+    "entryUrl": "https://huaban.com",
+    "scenarios": [
+      "designAssets"
+    ]
+  },
+  {
+    "host": "zcool.com.cn",
+    "name": "站酷",
+    "aliases": [
+      "站酷",
+      "zcool"
+    ],
+    "entryUrl": "https://www.zcool.com.cn",
+    "scenarios": [
+      "designAssets"
+    ]
+  },
+  {
+    "host": "store.steampowered.com",
+    "name": "Steam",
+    "aliases": [
+      "Steam",
+      "steam",
+      "Steam商店",
+      "steam平台"
+    ],
+    "entryUrl": "https://store.steampowered.com",
+    "scenarios": [
+      "default"
+    ]
+  },
+  {
+    "host": "taptap.cn",
+    "name": "TapTap",
+    "aliases": [
+      "TapTap",
+      "taptap",
+      "TAP"
+    ],
+    "entryUrl": "https://www.taptap.cn",
+    "scenarios": [
+      "default"
+    ]
+  },
+  {
+    "host": "gamersky.com",
+    "name": "游民星空",
+    "aliases": [
+      "游民星空",
+      "gamersky",
+      "游民"
+    ],
+    "entryUrl": "https://www.gamersky.com",
+    "scenarios": [
+      "default"
+    ]
+  },
+  {
+    "host": "3dmgame.com",
+    "name": "3DM",
+    "aliases": [
+      "3DM",
+      "3dm",
+      "3DM游戏网"
+    ],
+    "entryUrl": "https://www.3dmgame.com",
+    "scenarios": [
+      "default"
+    ]
+  },
+  {
+    "host": "ali213.net",
+    "name": "游侠网",
+    "aliases": [
+      "游侠",
+      "ali213",
+      "游侠网",
+      "youxia"
+    ],
+    "entryUrl": "https://www.ali213.net",
+    "scenarios": [
+      "default"
+    ]
+  },
+  {
+    "host": "douyu.com",
+    "name": "斗鱼",
+    "aliases": [
+      "斗鱼",
+      "douyu",
+      "斗鱼直播",
+      "斗鱼TV"
+    ],
+    "entryUrl": "https://www.douyu.com",
+    "scenarios": [
+      "default"
+    ]
+  },
+  {
+    "host": "huya.com",
+    "name": "虎牙",
+    "aliases": [
+      "虎牙",
+      "huya",
+      "虎牙直播",
+      "虎牙TV"
+    ],
+    "entryUrl": "https://www.huya.com",
+    "scenarios": [
+      "default"
+    ]
+  },
+  {
+    "host": "wanplus.com",
+    "name": "玩加电竞",
+    "aliases": [
+      "玩加",
+      "wanplus",
+      "玩加电竞",
+      "WanPlus"
+    ],
+    "entryUrl": "https://www.wanplus.com",
+    "scenarios": [
+      "default"
+    ]
+  },
+  {
+    "host": "baike.baidu.com",
+    "name": "百度百科",
+    "aliases": [
+      "百度百科",
+      "baidu baike"
+    ],
+    "entryUrl": "https://baike.baidu.com",
+    "scenarios": [
+      "default"
+    ]
+  },
+  {
+    "host": "csdn.net",
+    "name": "CSDN",
+    "aliases": [
+      "csdn",
+      "CSDN",
+      "csdn 社区"
+    ],
+    "entryUrl": "https://www.csdn.net",
+    "scenarios": [
+      "default"
+    ],
+    "requiresLogin": true
+  },
+  {
+    "host": "gitee.com",
+    "name": "码云",
+    "aliases": [
+      "码云",
+      "gitee"
+    ],
+    "entryUrl": "https://gitee.com",
+    "scenarios": [
+      "default"
+    ]
+  },
+  {
+    "host": "juejin.cn",
+    "name": "掘金",
+    "aliases": [
+      "掘金",
+      "掘金社区",
+      "juejin"
+    ],
+    "entryUrl": "https://juejin.cn",
+    "scenarios": [
+      "default"
+    ]
+  },
+  {
+    "host": "oschina.net",
+    "name": "开源中国",
+    "aliases": [
+      "开源中国",
+      "开源中国社区",
+      "oschina",
+      "OSC"
+    ],
+    "entryUrl": "https://www.oschina.net",
+    "scenarios": [
+      "default"
+    ]
+  },
+  {
+    "host": "google.com",
+    "name": "Google",
+    "aliases": [
+      "谷歌",
+      "谷歌搜索",
+      "google",
+      "Google search"
+    ],
+    "entryUrl": "https://www.google.com",
+    "scenarios": [
+      "search"
+    ]
+  },
+  {
+    "host": "bing.com",
+    "name": "Bing",
+    "aliases": [
+      "bing",
+      "Bing search"
+    ],
+    "entryUrl": "https://www.bing.com",
+    "scenarios": [
+      "search"
+    ]
+  },
+  {
+    "host": "duckduckgo.com",
+    "name": "DuckDuckGo",
+    "aliases": [
+      "duckduckgo",
+      "duck duck go"
+    ],
+    "entryUrl": "https://duckduckgo.com",
+    "scenarios": [
+      "search"
+    ]
+  },
+  {
+    "host": "amazon.com",
+    "name": "Amazon",
+    "aliases": [
+      "亚马逊",
+      "amazon",
+      "amazon.com"
+    ],
+    "entryUrl": "https://www.amazon.com",
+    "scenarios": [
+      "ecommerce"
+    ]
+  },
+  {
+    "host": "ebay.com",
+    "name": "eBay",
+    "aliases": [
+      "ebay",
+      "eBay"
+    ],
+    "entryUrl": "https://www.ebay.com",
+    "scenarios": [
+      "ecommerce"
+    ]
+  },
+  {
+    "host": "walmart.com",
+    "name": "Walmart",
+    "aliases": [
+      "walmart",
+      "Walmart"
+    ],
+    "entryUrl": "https://www.walmart.com",
+    "scenarios": [
+      "ecommerce"
+    ]
+  },
+  {
+    "host": "etsy.com",
+    "name": "Etsy",
+    "aliases": [
+      "etsy",
+      "Etsy"
+    ],
+    "entryUrl": "https://www.etsy.com",
+    "scenarios": [
+      "ecommerce"
+    ]
+  },
+  {
+    "host": "target.com",
+    "name": "Target",
+    "aliases": [
+      "target",
+      "Target"
+    ],
+    "entryUrl": "https://www.target.com",
+    "scenarios": [
+      "ecommerce"
+    ]
+  },
+  {
+    "host": "aliexpress.com",
+    "name": "AliExpress",
+    "aliases": [
+      "aliexpress",
+      "ali express"
+    ],
+    "entryUrl": "https://www.aliexpress.com",
+    "scenarios": [
+      "ecommerce"
+    ]
+  },
+  {
+    "host": "facebook.com",
+    "name": "Facebook",
+    "aliases": [
+      "facebook",
+      "FB",
+      "fb",
+      "meta fb"
+    ],
+    "entryUrl": "https://www.facebook.com",
+    "scenarios": [
+      "socialMedia"
+    ]
+  },
+  {
+    "host": "x.com",
+    "name": "X (Twitter)",
+    "aliases": [
+      "twitter",
+      "X",
+      "x twitter"
+    ],
+    "entryUrl": "https://x.com",
+    "scenarios": [
+      "socialMedia"
+    ]
+  },
+  {
+    "host": "instagram.com",
+    "name": "Instagram",
+    "aliases": [
+      "instagram",
+      "insta"
+    ],
+    "entryUrl": "https://www.instagram.com",
+    "scenarios": [
+      "socialMedia"
+    ]
+  },
+  {
+    "host": "linkedin.com",
+    "name": "LinkedIn",
+    "aliases": [
+      "领英",
+      "linkedin",
+      "LinkedIn"
+    ],
+    "entryUrl": "https://www.linkedin.com",
+    "scenarios": [
+      "socialMedia"
+    ]
+  },
+  {
+    "host": "reddit.com",
+    "name": "Reddit",
+    "aliases": [
+      "reddit",
+      "Reddit"
+    ],
+    "entryUrl": "https://www.reddit.com",
+    "scenarios": [
+      "socialMedia"
+    ]
+  },
+  {
+    "host": "threads.net",
+    "name": "Threads",
+    "aliases": [
+      "threads",
+      "Threads"
+    ],
+    "entryUrl": "https://www.threads.net",
+    "scenarios": [
+      "socialMedia"
+    ]
+  },
+  {
+    "host": "youtube.com",
+    "name": "YouTube",
+    "aliases": [
+      "youtube",
+      "yt video"
+    ],
+    "entryUrl": "https://www.youtube.com",
+    "scenarios": [
+      "shortVideo"
+    ]
+  },
+  {
+    "host": "netflix.com",
+    "name": "Netflix",
+    "aliases": [
+      "netflix",
+      "Netflix"
+    ],
+    "entryUrl": "https://www.netflix.com",
+    "scenarios": [
+      "shortVideo"
+    ]
+  },
+  {
+    "host": "twitch.tv",
+    "name": "Twitch",
+    "aliases": [
+      "twitch",
+      "Twitch"
+    ],
+    "entryUrl": "https://www.twitch.tv",
+    "scenarios": [
+      "shortVideo"
+    ]
+  },
+  {
+    "host": "disneyplus.com",
+    "name": "Disney+",
+    "aliases": [
+      "disney plus",
+      "disneyplus",
+      "DSP",
+      "dsp"
+    ],
+    "entryUrl": "https://www.disneyplus.com",
+    "scenarios": [
+      "shortVideo"
+    ]
+  },
+  {
+    "host": "tiktok.com",
+    "name": "TikTok",
+    "aliases": [
+      "tiktok",
+      "tik tok"
+    ],
+    "entryUrl": "https://www.tiktok.com",
+    "scenarios": [
+      "shortVideo"
+    ]
+  },
+  {
+    "host": "pinterest.com",
+    "name": "Pinterest",
+    "aliases": [
+      "pinterest",
+      "Pinterest"
+    ],
+    "entryUrl": "https://www.pinterest.com",
+    "scenarios": [
+      "shortVideo"
+    ]
+  },
+  {
+    "host": "booking.com",
+    "name": "Booking.com",
+    "aliases": [
+      "booking",
+      "Booking"
+    ],
+    "entryUrl": "https://www.booking.com",
+    "scenarios": [
+      "travel"
+    ]
+  },
+  {
+    "host": "expedia.com",
+    "name": "Expedia",
+    "aliases": [
+      "expedia",
+      "Expedia"
+    ],
+    "entryUrl": "https://www.expedia.com",
+    "scenarios": [
+      "travel"
+    ]
+  },
+  {
+    "host": "airbnb.com",
+    "name": "Airbnb",
+    "aliases": [
+      "airbnb",
+      "Airbnb"
+    ],
+    "entryUrl": "https://www.airbnb.com",
+    "scenarios": [
+      "travel"
+    ]
+  },
+  {
+    "host": "mail.google.com",
+    "name": "Gmail",
+    "aliases": [
+      "gmail",
+      "Gmail"
+    ],
+    "entryUrl": "https://mail.google.com",
+    "scenarios": [
+      "email",
+      "specific-email"
+    ]
+  },
+  {
+    "host": "outlook.live.com",
+    "name": "Outlook",
+    "aliases": [
+      "outlook",
+      "Outlook"
+    ],
+    "entryUrl": "https://outlook.live.com",
+    "scenarios": [
+      "email",
+      "reply"
+    ]
+  },
+  {
+    "host": "mail.yahoo.com",
+    "name": "Yahoo Mail",
+    "aliases": [
+      "yahoo mail",
+      "ymail"
+    ],
+    "entryUrl": "https://mail.yahoo.com",
+    "scenarios": [
+      "email",
+      "reply"
+    ]
+  },
+  {
+    "host": "cnn.com",
+    "name": "CNN",
+    "aliases": [
+      "cnn",
+      "CNN",
+      "cnn news"
+    ],
+    "entryUrl": "https://www.cnn.com",
+    "scenarios": [
+      "news"
+    ]
+  },
+  {
+    "host": "bbc.com",
+    "name": "BBC",
+    "aliases": [
+      "bbc",
+      "BBC",
+      "bbc news"
+    ],
+    "entryUrl": "https://www.bbc.com",
+    "scenarios": [
+      "news"
+    ]
+  },
+  {
+    "host": "nytimes.com",
+    "name": "New York Times",
+    "aliases": [
+      "nytimes",
+      "ny times"
+    ],
+    "entryUrl": "https://www.nytimes.com",
+    "scenarios": [
+      "news"
+    ]
+  },
+  {
+    "host": "webmd.com",
+    "name": "WebMD",
+    "aliases": [
+      "webmd",
+      "WebMD"
+    ],
+    "entryUrl": "https://www.webmd.com",
+    "scenarios": [
+      "health"
+    ]
+  },
+  {
+    "host": "healthline.com",
+    "name": "Healthline",
+    "aliases": [
+      "healthline",
+      "Healthline"
+    ],
+    "entryUrl": "https://www.healthline.com",
+    "scenarios": [
+      "health"
+    ]
+  },
+  {
+    "host": "drive.google.com",
+    "name": "Google Drive",
+    "aliases": [
+      "google drive",
+      "gdrive"
+    ],
+    "entryUrl": "https://drive.google.com",
+    "scenarios": [
+      "cloudDisk"
+    ]
+  },
+  {
+    "host": "dropbox.com",
+    "name": "Dropbox",
+    "aliases": [
+      "dropbox",
+      "Dropbox",
+      "DBX",
+      "db dropbox"
+    ],
+    "entryUrl": "https://www.dropbox.com",
+    "scenarios": [
+      "cloudDisk"
+    ]
+  },
+  {
+    "host": "onedrive.live.com",
+    "name": "OneDrive",
+    "aliases": [
+      "onedrive",
+      "one drive"
+    ],
+    "entryUrl": "https://onedrive.live.com",
+    "scenarios": [
+      "cloudDisk"
+    ]
+  },
+  {
+    "host": "mega.io",
+    "name": "MEGA",
+    "aliases": [
+      "mega",
+      "MEGA",
+      "mega nz"
+    ],
+    "entryUrl": "https://mega.io",
+    "scenarios": [
+      "cloudDisk"
+    ]
+  },
+  {
+    "host": "scribd.com",
+    "name": "Scribd",
+    "aliases": [
+      "scribd",
+      "Scribd"
+    ],
+    "entryUrl": "https://www.scribd.com",
+    "scenarios": [
+      "docLibrary"
+    ]
+  },
+  {
+    "host": "slideshare.net",
+    "name": "SlideShare",
+    "aliases": [
+      "slideshare",
+      "slide share"
+    ],
+    "entryUrl": "https://www.slideshare.net",
+    "scenarios": [
+      "docLibrary"
+    ]
+  },
+  {
+    "host": "unsplash.com",
+    "name": "Unsplash",
+    "aliases": [
+      "unsplash",
+      "Unsplash"
+    ],
+    "entryUrl": "https://unsplash.com",
+    "scenarios": [
+      "designAssets"
+    ]
+  },
+  {
+    "host": "pexels.com",
+    "name": "Pexels",
+    "aliases": [
+      "pexels",
+      "Pexels"
+    ],
+    "entryUrl": "https://www.pexels.com",
+    "scenarios": [
+      "designAssets"
+    ]
+  },
+  {
+    "host": "pixabay.com",
+    "name": "Pixabay",
+    "aliases": [
+      "pixabay",
+      "Pixabay"
+    ],
+    "entryUrl": "https://pixabay.com",
+    "scenarios": [
+      "designAssets"
+    ]
+  },
+  {
+    "host": "behance.net",
+    "name": "Behance",
+    "aliases": [
+      "behance",
+      "Behance"
+    ],
+    "entryUrl": "https://www.behance.net",
+    "scenarios": [
+      "designAssets"
+    ]
+  },
+  {
+    "host": "wikipedia.org",
+    "name": "Wikipedia",
+    "aliases": [
+      "wikipedia",
+      "wiki"
+    ],
+    "entryUrl": "https://www.wikipedia.org",
+    "scenarios": [
+      "default"
+    ]
+  },
+  {
+    "host": "github.com",
+    "name": "GitHub",
+    "aliases": [
+      "github",
+      "GitHub"
+    ],
+    "entryUrl": "https://github.com",
+    "scenarios": [
+      "default"
+    ]
+  },
+  {
+    "host": "stackoverflow.com",
+    "name": "Stack Overflow",
+    "aliases": [
+      "stackoverflow",
+      "stack overflow"
+    ],
+    "entryUrl": "https://stackoverflow.com",
+    "scenarios": [
+      "default"
+    ]
+  },
+  {
+    "host": "notion.so",
+    "name": "Notion",
+    "aliases": [
+      "notion",
+      "Notion"
+    ],
+    "entryUrl": "https://www.notion.so",
+    "scenarios": [
+      "default"
+    ]
+  },
+  {
+    "host": "imdb.com",
+    "name": "IMDb",
+    "aliases": [
+      "imdb",
+      "IMDb"
+    ],
+    "entryUrl": "https://www.imdb.com",
+    "scenarios": [
+      "default"
+    ]
+  },
+  {
+    "host": "medium.com",
+    "name": "Medium",
+    "aliases": [
+      "medium",
+      "Medium"
+    ],
+    "entryUrl": "https://medium.com",
+    "scenarios": [
+      "default"
+    ]
+  },
+  {
+    "host": "quora.com",
+    "name": "Quora",
+    "aliases": [
+      "quora",
+      "Quora"
+    ],
+    "entryUrl": "https://www.quora.com",
+    "scenarios": [
+      "default"
+    ]
+  },
+  {
+    "host": "evernote.com",
+    "name": "Evernote",
+    "aliases": [
+      "evernote",
+      "Evernote"
+    ],
+    "entryUrl": "https://evernote.com",
+    "scenarios": [
+      "default"
+    ]
+  },
+  {
+    "host": "dongqiudi.com",
+    "name": "懂球帝",
+    "aliases": [
+      "懂球帝",
+      "dongqiudi",
+      "DQD"
+    ],
+    "entryUrl": "https://www.dongqiudi.com",
+    "scenarios": [
+      "sports"
+    ],
+    "requiresLogin": false
+  },
+  {
+    "host": "zhibo8.com",
+    "name": "直播吧",
+    "aliases": [
+      "直播吧",
+      "zhibo8",
+      "ZB8"
+    ],
+    "entryUrl": "https://www.zhibo8.com",
+    "scenarios": [
+      "sports"
+    ],
+    "requiresLogin": false
+  },
+  {
+    "host": "espn.com",
+    "name": "ESPN",
+    "aliases": [
+      "ESPN",
+      "espn"
+    ],
+    "entryUrl": "https://www.espn.com",
+    "scenarios": [
+      "sports"
+    ],
+    "requiresLogin": false
+  },
+  {
+    "host": "fifa.com",
+    "name": "FIFA",
+    "aliases": [
+      "FIFA",
+      "fifa"
+    ],
+    "entryUrl": "https://www.fifa.com",
+    "scenarios": [
+      "sports"
+    ],
+    "requiresLogin": false
+  },
+  {
+    "host": "scoresports.com",
+    "name": "ScoreSports",
+    "aliases": [
+      "ScoreSports",
+      "scoresports"
+    ],
+    "entryUrl": "https://www.scoresports.com",
+    "scenarios": [
+      "sports"
+    ],
+    "requiresLogin": false
+  }
+]

@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1280, height=720" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="_base.css" />
+    <style>
+      #root {
+        position: relative;
+        width: 1280px;
+        height: 720px;
+        overflow: hidden;
+        background: var(--mk-paper);
+        font-family: var(--mk-font);
+        color: var(--mk-ink);
+      }
+      .clip {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      .left {
+        position: absolute;
+        left: 68px;
+        top: 0;
+        width: 520px;
+        height: 720px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 22px;
+      }
+      .headline {
+        font-size: 76px;
+        font-weight: 700;
+        line-height: 1.14;
+        letter-spacing: -0.02em;
+      }
+      .headline .accent {
+        color: var(--mk-violet);
+      }
+      .sub {
+        font-size: 20px;
+        color: var(--mk-ink-2);
+        line-height: 1.6;
+      }
+      .chips {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      /* 右侧：深色音频卡 */
+      .card {
+        position: absolute;
+        left: 550px;
+        top: 118px;
+        width: 678px;
+        height: 440px;
+        border-radius: 28px;
+        background: linear-gradient(160deg, #0b0d2a 0%, #141737 60%, #1b1f4a 100%);
+        box-shadow: 0 40px 90px rgba(20, 23, 55, 0.35);
+        padding: 30px 36px;
+        color: #fff;
+        overflow: hidden;
+      }
+      .card-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 16px;
+        color: rgba(255, 255, 255, 0.82);
+      }
+      .card-top .live {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+      .card-top .rec {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--mk-red);
+      }
+      .card-top .badge {
+        padding: 5px 13px;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.09);
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.75);
+      }
+
+      /* 波形 */
+      .wave {
+        margin-top: 34px;
+        height: 92px;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+      .bar {
+        flex: 1;
+        border-radius: 99px;
+        background: linear-gradient(180deg, #7f7bff 0%, #4f56e8 100%);
+        height: 10px;
+      }
+
+      .transcript {
+        margin-top: 26px;
+        font-size: 30px;
+        line-height: 1.5;
+        font-weight: 500;
+      }
+      .transcript .hl {
+        display: inline-block;
+        padding: 1px 9px;
+        border-radius: 7px;
+        background: #e8c547;
+        color: #2b2308;
+        font-size: 15px;
+        font-weight: 600;
+        vertical-align: middle;
+        margin-left: 8px;
+      }
+      .card-foot {
+        position: absolute;
+        left: 36px;
+        right: 36px;
+        bottom: 26px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.45);
+      }
+      .tabs {
+        display: flex;
+        gap: 20px;
+        align-items: center;
+      }
+      .tabs .on {
+        padding: 5px 12px;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.13);
+        color: rgba(255, 255, 255, 0.85);
+      }
+
+      /* 悬浮麦克风 */
+      .mic {
+        position: absolute;
+        left: 478px;
+        top: 436px;
+        width: 84px;
+        height: 84px;
+        border-radius: 50%;
+        background: var(--mk-violet);
+        box-shadow: 0 14px 34px rgba(111, 108, 246, 0.45);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .mic svg {
+        width: 34px;
+        height: 34px;
+      }
+      .ripple {
+        position: absolute;
+        left: 478px;
+        top: 436px;
+        width: 84px;
+        height: 84px;
+        border-radius: 50%;
+        border: 1.5px solid rgba(111, 108, 246, 0.5);
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="waveform-card"
+      data-start="0"
+      data-duration="6"
+      data-width="1280"
+      data-height="720"
+    >
+      <div class="clip mk-dots-bg" data-start="0" data-duration="6" data-track-index="0"></div>
+
+      <div class="clip left" data-start="0" data-duration="6" data-track-index="1">
+        <div><span class="mk-pill" id="pill"><span class="mk-dot"></span>记录 · 离线语音</span></div>
+        <div class="headline" id="headline">
+          <div id="h1">开口说，</div>
+          <div class="accent" id="h2">自动成文</div>
+        </div>
+        <div class="sub" id="sub">边说边出字 · 停顿自动纠错 · 点哪哪哪</div>
+        <div class="chips" id="chips">
+          <span class="mk-chip">毫秒级上屏</span>
+          <span class="mk-chip">纯本地识别</span>
+          <span class="mk-chip">断网可用</span>
+        </div>
+      </div>
+
+      <div class="clip card" id="card" data-start="0" data-duration="6" data-track-index="2">
+        <div class="card-top">
+          <span class="live"><span class="rec" id="rec"></span>离线语音输入 <span style="opacity: .5">00:17</span></span>
+          <span class="badge">本地识别 · 断网可用</span>
+        </div>
+        <div class="wave" id="wave"></div>
+        <div class="transcript" id="transcript">
+          <div id="t1">下周三之前完成分镜，</div>
+          <div id="t2">周五和团队过一遍。<span class="hl" id="hl">停顿自动纠错</span></div>
+          <div id="t3">顺便备份素材到移动</div>
+        </div>
+        <div class="card-foot">
+          <div class="tabs"><span>纪要</span><span>时间轴</span><span class="on">逐字稿</span></div>
+          <span>悬浮麦克风 · 点哪哪哪</span>
+        </div>
+      </div>
+
+      <div class="clip" data-start="0" data-duration="6" data-track-index="3">
+        <div class="ripple" id="ripple1"></div>
+        <div class="ripple" id="ripple2"></div>
+        <div class="mic" id="mic">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round">
+            <rect x="9" y="3" width="6" height="11" rx="3" />
+            <path d="M5 11a7 7 0 0 0 14 0M12 18v3" />
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["waveform-card"] = tl;
+
+      // ===== 可调参数 =====
+      const CONFIG = {
+        barCount: 56, // 波形条数
+        waveSeed: 7, // 波形形状种子
+        text: ["下周三之前完成分镜，", "周五和团队过一遍。", "顺便备份素材到移动"],
+      };
+
+      // 确定性伪随机（禁止 Math.random，保证可重复渲染）
+      function prng(seed) {
+        let s = seed;
+        return () => {
+          s = (s * 16807) % 2147483647;
+          return (s - 1) / 2147483646;
+        };
+      }
+      const rnd = prng(CONFIG.waveSeed);
+      const wave = document.getElementById("wave");
+      const bars = [];
+      for (let i = 0; i < CONFIG.barCount; i++) {
+        const b = document.createElement("div");
+        b.className = "bar";
+        wave.appendChild(b);
+        bars.push(b);
+      }
+
+      // 1. 左侧文案逐项入场
+      tl.fromTo("#pill", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.1);
+      tl.fromTo("#h1", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 0.22);
+      tl.fromTo("#h2", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 0.34);
+      tl.fromTo("#sub", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.5);
+      tl.fromTo("#chips .mk-chip", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out", stagger: 0.08 }, 0.68);
+
+      // 2. 卡片入场
+      tl.fromTo("#card", { opacity: 0, y: 40, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.7, ease: "power3.out" }, 0.25);
+
+      // 3. 波形：整体起伏呼吸
+      bars.forEach((b, i) => {
+        const env = Math.sin((i / CONFIG.barCount) * Math.PI);
+        const peak = 18 + env * 58 * (0.45 + rnd() * 0.75);
+        tl.fromTo(b, { height: 8, opacity: 0.35 }, { height: peak, opacity: 1, duration: 0.5, ease: "power2.out" }, 0.7 + i * 0.012);
+        // 持续抖动（两个往复）
+        tl.to(b, { height: Math.max(8, peak * (0.5 + rnd() * 0.5)), duration: 0.55, ease: "sine.inOut" }, 1.5 + rnd() * 0.3);
+        tl.to(b, { height: peak * (0.75 + rnd() * 0.25), duration: 0.6, ease: "sine.inOut" }, 2.3 + rnd() * 0.3);
+        tl.to(b, { height: Math.max(8, peak * (0.4 + rnd() * 0.6)), duration: 0.7, ease: "sine.inOut" }, 3.2 + rnd() * 0.3);
+        tl.to(b, { height: peak * 0.9, duration: 0.8, ease: "sine.inOut" }, 4.3 + rnd() * 0.3);
+      });
+
+      // 4. 逐字稿：逐行上屏
+      tl.fromTo("#t1", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 1.2);
+      tl.fromTo("#t2", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 1.75);
+      tl.fromTo("#t3", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 2.3);
+      tl.fromTo("#hl", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, 2.05);
+
+      // 5. 录音红点闪烁
+      tl.fromTo("#rec", { opacity: 1 }, { opacity: 0.25, duration: 0.5, ease: "sine.inOut", repeat: 9, yoyo: true }, 0.6);
+
+      // 6. 麦克风入场 + 声波涟漪
+      tl.fromTo("#mic", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.8)" }, 0.85);
+      ["#ripple1", "#ripple2"].forEach((sel, i) => {
+        tl.fromTo(sel, { scale: 1, opacity: 0.7 }, { scale: 2.2, opacity: 0, duration: 1.3, ease: "power2.out", repeat: 2 }, 1.0 + i * 0.65);
+      });
+
+      tl.seek(0);
+    </script>
+  </body>
+</html>

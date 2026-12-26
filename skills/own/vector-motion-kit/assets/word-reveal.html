@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1280, height=720" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="_base.css" />
+    <style>
+      #root {
+        position: relative;
+        width: 1280px;
+        height: 720px;
+        overflow: hidden;
+        background: #f6f0ec;
+        font-family: var(--mk-font);
+        color: var(--mk-ink);
+      }
+      .clip {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+
+      /* 逐词浮现的大标题 */
+      .headline {
+        position: absolute;
+        left: 0;
+        top: 250px;
+        width: 1280px;
+        text-align: center;
+        font-size: 76px;
+        font-weight: 500;
+        letter-spacing: -0.02em;
+        line-height: 1.25;
+      }
+      .headline .w {
+        display: inline-block;
+        opacity: 0;
+      }
+      .headline .w.soft {
+        color: var(--mk-ink-3);
+      }
+
+      /* 底部三栏要点 */
+      .cols {
+        position: absolute;
+        left: 0;
+        top: 470px;
+        width: 1280px;
+        display: flex;
+        justify-content: center;
+        gap: 88px;
+      }
+      .col {
+        text-align: center;
+        opacity: 0;
+      }
+      .col .ic {
+        width: 64px;
+        height: 64px;
+        margin: 0 auto 18px;
+        border-radius: 18px;
+        background: #fff;
+        box-shadow: 0 10px 28px rgba(28, 27, 31, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .col h5 {
+        font-size: 22px;
+        font-weight: 500;
+        margin-bottom: 8px;
+      }
+      .col p {
+        font-size: 16px;
+        color: var(--mk-ink-2);
+        line-height: 1.6;
+      }
+
+      /* 顶部品牌标 */
+      .brand {
+        position: absolute;
+        left: 0;
+        top: 120px;
+        width: 1280px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+      }
+      .brand .mark {
+        width: 46px;
+        height: 46px;
+        flex: 0 0 46px;
+        border-radius: 14px;
+        background: linear-gradient(135deg, #6f6cf6 0%, #a95fd0 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .brand .name {
+        font-size: 30px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+
+      /* 渐变光带：收尾扫过 */
+      .band {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1280px;
+        height: 720px;
+        background: radial-gradient(90% 70% at 50% 100%, rgba(111, 108, 246, 0.2) 0%, transparent 62%);
+        opacity: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="word-reveal"
+      data-start="0"
+      data-duration="6"
+      data-width="1280"
+      data-height="720"
+    >
+      <div class="clip band" id="band" data-start="0" data-duration="6" data-track-index="0"></div>
+
+      <div class="clip" id="brandwrap" data-start="0" data-duration="6" data-track-index="1">
+        <div class="brand" id="brand">
+          <div class="mark" id="mark">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3 L14.5 9.5 L21 12 L14.5 14.5 L12 21 L9.5 14.5 L3 12 L9.5 9.5 Z" />
+            </svg>
+          </div>
+          <div class="name" id="name">Aiko</div>
+        </div>
+      </div>
+
+      <div class="clip headline" id="headline" data-start="0" data-duration="6" data-track-index="2">
+        <span class="w" id="w1">把</span><span class="w" id="w2">复杂</span><span class="w" id="w3">的事</span><span class="w soft" id="w4">，交给</span><span class="w" id="w5">时间</span>
+      </div>
+
+      <div class="clip cols" id="cols" data-start="0" data-duration="6" data-track-index="3">
+        <div class="col" id="c1">
+          <div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#6f6cf6" stroke-width="2" stroke-linecap="round"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4" /></svg></div>
+          <h5>更省心</h5>
+          <p>把重复的步骤<br />交给自动化</p>
+        </div>
+        <div class="col" id="c2">
+          <div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#6f6cf6" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 3" /></svg></div>
+          <h5>更从容</h5>
+          <p>留出整块的<br />专注时间</p>
+        </div>
+        <div class="col" id="c3">
+          <div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#6f6cf6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5" /></svg></div>
+          <h5>更确定</h5>
+          <p>每一步都<br />看得见结果</p>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["word-reveal"] = tl;
+
+      // ===== 可调参数 =====
+      const CONFIG = {
+        wordStagger: 0.13, // 逐词间隔
+        wordDelay: 0.6,
+        colsDelay: 2.0,
+      };
+
+      // 1. 品牌标：图标旋转弹入 + 名称淡入（不用 x 位移，避免与 flex 布局叠加）
+      tl.fromTo("#mark", { opacity: 0, scale: 0, rotation: -180 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.7, ease: "back.out(1.8)" }, 0.1);
+      tl.fromTo("#name", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 0.35);
+
+      // 2. 大标题逐词浮现（模糊 → 清晰）
+      const words = ["#w1", "#w2", "#w3", "#w4", "#w5"];
+      words.forEach((sel, i) => {
+        const t = CONFIG.wordDelay + i * CONFIG.wordStagger;
+        tl.fromTo(sel, { opacity: 0, y: 26, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, t);
+        // 灰字在后续统一变深
+        tl.to(sel, { color: "#1c1b1f", duration: 0.5, ease: "power2.out" }, 1.7 + i * 0.06);
+      });
+
+      // 3. 三栏要点：依次上浮
+      ["#c1", "#c2", "#c3"].forEach((sel, i) => {
+        tl.fromTo(sel, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, CONFIG.colsDelay + i * 0.14);
+        tl.fromTo(sel + " .ic", { scale: 0.6, rotation: -20 }, { scale: 1, rotation: 0, duration: 0.5, ease: "back.out(2)" }, CONFIG.colsDelay + i * 0.14 + 0.1);
+      });
+
+      // 4. 底部渐变光带
+      tl.fromTo("#band", { opacity: 0 }, { opacity: 1, duration: 1.2, ease: "power2.out" }, 2.6);
+
+      // 5. 收尾：整体缓慢上移
+      tl.to("#headline", { y: -6, duration: 1.6, ease: "sine.inOut" }, 3.4);
+      tl.to("#headline", { y: 0, duration: 1.6, ease: "sine.inOut" }, 5.0);
+
+      tl.seek(0);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,1 @@
+export const DATAWHALE_GENERIC_SITE_PROFILE={id:"datawhale",title:"Datawhale 在线考试",hosts:["datawhale.cn"],schemaMode:"model_scan",entry:{triggerSelectors:["button"],triggerTexts:["开始答题"],readySelectors:[".option-item",".round-button"],timeoutMs:15000}};

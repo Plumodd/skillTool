@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0",
+  "description": "720p -> 1080p 视频超分（ComfyUI + SeedVR2）。路径均为相对 comfy.root 或绝对路径。设置环境变量 VIDEO_UPSCALER_HOME 可整体迁移。",
+  "comfy": {
+    "root": "",
+    "python": "python_embeded/python.exe",
+    "main": "ComfyUI/main.py",
+    "server": "http://127.0.0.1:8188",
+    "launch_args": [
+      "--windows-standalone-build",
+      "--reserve-vram", "2",
+      "--disable-auto-launch",
+      "--port", "8188"
+    ],
+    "input_dir": "ComfyUI/input",
+    "output_dir": "ComfyUI/output",
+    "models_dir": "ComfyUI/models",
+    "auto_start": true,
+    "ready_timeout_sec": 150,
+    "log_file": "comfy_upscaler.log"
+  },
+  "models": {
+    "unet": "seedvr2_7b_int8_convrot.safetensors",
+    "unet_size_bytes": 8334897976,
+    "vae": "seedvr2_ema_vae_fp16.safetensors",
+    "vae_size_bytes": 501324814,
+    "fallback_unet": "seedvr2_3b_int8_convrot.safetensors",
+    "fallback_unet_size_bytes": 3458259704,
+    "_comment": "size_bytes 用于完整性校验，避免下载中的残缺文件被误判为可用；文件名变更时务必同步更新。",
+    "download_url": "https://www.modelscope.cn/models/Comfy-Org/SeedVR2/resolve/master/diffusion_models/"
+  },
+  "quality": {
+    "_comment": "7B + 非量化 VAE；tile 与 overlap 越大接缝越少但越慢；wavelet 比 lab 保留更多高频细节。",
+    "target_height": 1080,
+    "pre_upscale_method": "lanczos",
+    "tile_size": 768,
+    "tile_overlap": 192,
+    "temporal_size": 64,
+    "temporal_overlap": 8,
+    "chunk_overlap": 8,
+    "color_correction": "wavelet",
+    "steps": 1,
+    "cfg": 1.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "denoise": 1.0
+  },
+  "output": {
+    "_comment": "format 必须是字符串容器名；codec 为字典，crf 16 为高画质（数值越小画质越高）。已实测通过。",
+    "prefix": "upscale_1080p/VideoUpscaler",
+    "container": "mp4",
+    "codec": "h264",
+    "crf": 16
+  },
+  "runtime": {
+    "poll_interval_sec": 8,
+    "timeout_sec": 7200
+  }
+}

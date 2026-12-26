@@ -1,0 +1,132 @@
+/* ===========================================================================
+   latex.css —— 学术 / LaTeX（article 文类）风格
+   对应 build.py 输出的 class 契约。可通过 :root 变量覆盖。
+   想要真正的 Computer Modern，可引入 webfont 并把 --font-body 指向它，例如：
+     @import url("https://cdn.jsdelivr.net/npm/lm-webfont/style.css");
+     :root { --font-body: "Latin Modern Roman", Georgia, serif; }
+   中文字体栈已补入宋体系（思源宋体 / 系统宋体）以保证中文排版。
+   =========================================================================== */
+:root {
+  --font-body: "Latin Modern Roman", "Computer Modern", Georgia, "Times New Roman", "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", SimSun, serif;
+  --font-head: var(--font-body);
+  --font-mono: "Latin Modern Mono", "SFMono-Regular", Menlo, Consolas, "Noto Sans Mono CJK SC", monospace;
+  --color-text: #1a1a1a;
+  --color-muted: #555;
+  --color-accent: #1a1a1a;
+  --color-rule: #bbb;
+  --color-bg: #fff;
+  --measure: 56rem;
+  --base-size: 11.5pt;
+  --leading: 1.5;
+}
+
+html { background: #f3f3f0; }
+body {
+  margin: 0;
+  color: var(--color-text);
+  background: var(--color-bg);
+  font: var(--base-size)/var(--leading) var(--font-body);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+.report {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 4.5rem 1.5rem 6rem;
+  background: var(--color-bg);
+}
+
+/* --- 标题区（居中，经典 article 样式） --- */
+.doc-header { text-align: center; margin-bottom: 2.4rem; }
+.doc-title {
+  font-size: 1.85rem; font-weight: 700; line-height: 1.2;
+  margin: 0 0 .4rem;
+}
+.doc-subtitle { font-size: 1.1rem; font-style: italic; color: var(--color-muted); margin: 0 0 .8rem; }
+.doc-byline { font-size: 1rem; color: var(--color-text); margin: .6rem 0 0; }
+.doc-byline .doc-date { color: var(--color-muted); }
+
+/* --- 摘要 --- */
+.abstract {
+  max-width: 34rem; margin: 0 auto 2.6rem;
+  font-size: .96rem; line-height: 1.5;
+}
+.abstract-title {
+  text-align: center; font-variant: small-caps; letter-spacing: .04em;
+  font-weight: 700; margin: 0 0 .5rem;
+}
+.abstract p { margin: 0 0 .6rem; text-align: justify; }
+
+/* --- 带章节号的标题 --- */
+.doc-body h1, .doc-body h2, .doc-body h3, .doc-body h4 {
+  font-family: var(--font-head); font-weight: 700; line-height: 1.25;
+  margin: 1.8em 0 .6em;
+}
+.doc-body h1 { font-size: 1.4rem; }
+.doc-body h2 { font-size: 1.2rem; }
+.doc-body h3 { font-size: 1.05rem; }
+.doc-body h4 { font-size: 1rem; font-style: italic; font-weight: 600; }
+.secnum { font-weight: 700; margin-right: .6em; }
+
+/* --- 正文：两端对齐、首行缩进 --- */
+.doc-body p { margin: 0; text-align: justify; hyphens: auto; }
+.doc-body p + p { text-indent: 1.4em; }
+.doc-body > p:first-of-type { text-indent: 0; }
+
+ul, ol { margin: .6em 0 .6em 1.4em; padding: 0; }
+li { margin: .25em 0; }
+
+a { color: var(--color-text); text-decoration: none; border-bottom: 1px solid var(--color-rule); }
+a.xref { border: none; color: var(--color-text); }
+.xref-broken { color: #b00; }
+
+/* --- 定理族 --- */
+.theorem-block { margin: 1.2em 0; }
+.thm-title { margin: 0 0 .2em; }
+.thm-head { font-weight: 700; }
+.theorem-block.theorem, .theorem-block.lemma, .theorem-block.proposition,
+.theorem-block.corollary, .theorem-block.claim, .theorem-block.conjecture {
+  font-style: italic;
+}
+.theorem-block.definition, .theorem-block.example, .theorem-block.remark { font-style: normal; }
+.proof { margin: 1em 0; position: relative; }
+.proof-title { display: inline; font-style: italic; margin: 0 .4em 0 0; }
+.proof-title + * { display: inline; }
+.qed { float: right; }
+
+/* --- callout（学术语境下的低调方框注记） --- */
+.callout {
+  margin: 1.2em 0; padding: .8em 1em; border: 1px solid var(--color-rule);
+  background: #fafaf8; font-size: .95rem;
+}
+.callout-title { font-weight: 700; margin: 0 0 .3em; }
+.warning { border-color: #c2884a; background: #fdf6ec; }
+
+/* --- 图 --- */
+.figure { margin: 1.6em auto; text-align: center; }
+.figure img { max-width: 100%; height: auto; }
+figcaption { font-size: .9rem; color: var(--color-muted); margin-top: .6em; text-align: center; }
+.fignum { font-weight: 700; color: var(--color-text); }
+
+/* --- 表格 --- */
+table { border-collapse: collapse; margin: 1.4em auto; font-size: .95rem; }
+caption { caption-side: top; font-size: .9rem; color: var(--color-muted); margin-bottom: .5em; }
+.tabnum { font-weight: 700; color: var(--color-text); }
+th, td { padding: .35em .9em; }
+thead th { border-top: 1.3px solid var(--color-text); border-bottom: .8px solid var(--color-text); }
+tbody tr:last-child td { border-bottom: 1.3px solid var(--color-text); }
+
+/* --- 公式 --- */
+.math-block { margin: 1.1em 0; text-align: center; position: relative; }
+.eqnum { position: absolute; right: 0; top: 50%; transform: translateY(-50%); }
+
+/* --- 代码与引用 --- */
+pre.code {
+  font-family: var(--font-mono); font-size: .88rem; background: #f6f6f4;
+  border: 1px solid var(--color-rule); padding: .8em 1em; overflow-x: auto;
+}
+code { font-family: var(--font-mono); font-size: .9em; }
+blockquote { margin: 1.2em 1.5em; color: var(--color-muted); font-style: italic; }
+hr { border: none; border-top: 1px solid var(--color-rule); margin: 2em 0; }
+
+@media print { html, body { background: #fff; } .report { padding: 0; } }

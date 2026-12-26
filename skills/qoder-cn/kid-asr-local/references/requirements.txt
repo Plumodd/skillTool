@@ -1,0 +1,7 @@
+funasr-onnx==0.4.5
+onnxruntime
+sounddevice
+soundfile
+numpy==1.26.4
+scipy
+librosa

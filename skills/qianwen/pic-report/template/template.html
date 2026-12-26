@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{PAGE_TITLE}}</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://image.uc.cn/s/uae/g/3n/mos-production/0915/echarts.min.js"></script>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 0;
+  font-family: "Noto Serif SC", Georgia, "SimSun", serif;
+  font-size: 11pt; line-height: 1.8; color: #333;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+
+/* ===== 主题色（按报告主题改这几个值即可，组件样式都引用它们）===== */
+:root {
+  --primary: #1a3a5c;      /* 主色：主标题、章节标题、表头、摘要卡边框 */
+  --primary-2: #2c5282;    /* 辅色：三级标题 */
+  --primary-bg: #f0f5fa;   /* 浅底：摘要卡背景、图注背景 */
+  --ref-color: #1a73e8;    /* 溯源链接 */
+}
+
+/* ===== 页面布局 ===== */
+@page { size: A4; margin: 2.5cm 2cm; }
+
+/* ===== 分页控制 ===== */
+h1 { page-break-before: always; page-break-after: avoid; }
+h1:first-of-type { page-break-before: avoid; }
+h2, h3 { page-break-after: avoid; }
+table { page-break-inside: auto; }
+thead { display: table-header-group; }
+tr { page-break-inside: avoid; }
+figure, .chart-box, .figure-grid, .gallery-card { page-break-inside: avoid; }
+
+/* ===== 标题区 ===== */
+.title-block { text-align: left; padding: 48px 0 32px; border-bottom: 2px solid var(--primary); margin-bottom: 40px; }
+.title-block h1 { font-size: 24pt; color: var(--primary); margin: 0 0 12px; letter-spacing: 2px; page-break-before: avoid; }
+.title-block .subtitle { font-size: 12pt; color: #666; margin: 0 0 6px; }
+.title-block .date { font-size: 10pt; color: #999; margin: 0; }
+
+/* ===== 章节标题 ===== */
+h2 { font-size: 16pt; color: var(--primary); border-left: 4px solid var(--primary); padding-left: 12px; margin: 48px 0 20px; }
+h3 { font-size: 13pt; color: var(--primary-2); margin: 32px 0 14px; }
+
+/* ===== 三线表（裸 <table> 即生效，无需加 class）===== */
+table { width: 100%; border-collapse: collapse; margin: 18px 0 12px; font-size: 10pt; }
+thead { background: var(--primary); color: #fff; }
+th { padding: 10px 12px; text-align: left; font-weight: 600; border: none; }
+td { padding: 8px 12px; border: none; border-bottom: 1px solid #e2e8f0; }
+tbody tr:nth-child(even) { background: #f7fafc; }
+/* 表格内图片自适应 */
+td img, th img { max-width: 120px; height: auto; border-radius: 4px; vertical-align: middle; }
+
+/* ===== 图文组件（图文报告核心：脚本会把 ![alt](url) 渲染为 figure）===== */
+.report-figure { margin: 20px 0; text-align: center; }
+.report-figure img {
+  max-width: 100%; height: auto; border-radius: 6px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08); display: block; margin: 0 auto;
+}
+.report-figure figcaption {
+  margin-top: 8px; font-size: 9.5pt; color: #666;
+  line-height: 1.5; padding: 4px 12px; display: inline-block;
+}
+
+/* ===== 图片布局：连续多图等大网格 / 单图固定尺寸（脚本自动包裹）===== */
+/* 脚本把相邻多张图片合并进 <div class="figure-grid" data-count="N">，依 N 决定列数 */
+.figure-grid {
+  display: grid; gap: 12px; margin: 20px 0; align-items: start;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); /* ≥4 张时自适应 */
+}
+.figure-grid[data-count="1"] { grid-template-columns: minmax(0, 480px); justify-content: center; }
+.figure-grid[data-count="2"] { grid-template-columns: repeat(2, 1fr); }
+.figure-grid[data-count="3"] { grid-template-columns: repeat(3, 1fr); }
+.figure-grid .report-figure { margin: 0; }
+/* 网格内图片等大：固定高度 + object-fit 裁剪，避免一会大一会小 */
+.figure-grid .report-figure img { width: 100%; height: 200px; object-fit: cover; }
+.figure-grid[data-count="1"] .report-figure img { height: 320px; } /* 单图固定尺寸 */
+
+/* ===== 图片汇总 gallery（脚本从 addition_info 生成，模板内置 JS 渲染 + 搜索/标签筛选）===== */
+.image-summary { margin-top: 48px; }
+.image-summary-desc { text-align: center; color: #888; font-size: 9.5pt; margin: -8px 0 20px; }
+.gallery-controls { margin: 0 0 18px; }
+.gallery-search {
+  width: 100%; max-width: 420px; display: block; box-sizing: border-box;
+  padding: 9px 14px; font: inherit; font-size: 10pt; color: #333;
+  border: 1.5px solid var(--primary-bg); border-radius: 999px; background: #fff; outline: none;
+}
+.gallery-search:focus { border-color: var(--primary); }
+.gallery-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 12px 0 4px; }
+.gallery-tags-label { font-size: 8pt; color: #999; margin-right: 2px; }
+.gallery-tag {
+  font: inherit; font-size: 8pt; line-height: 1.4; color: #444; cursor: pointer;
+  padding: 3px 10px; border: none; border-radius: 999px;
+  background: var(--primary-bg); transition: background .15s, color .15s, filter .15s;
+}
+.gallery-tag:hover { filter: brightness(0.95); }
+.gallery-tag.active { background: var(--primary); color: #fff; }
+.gallery-tag-count { font-size: 7pt; opacity: 0.6; }
+.gallery-tag-more { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
+.gallery-stats { font-size: 8.5pt; color: #999; margin-top: 8px; }
+.gallery-grid {
+  display: grid; gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+}
+.gallery-card {
+  margin: 0; border-radius: 8px; overflow: hidden;
+  background: var(--primary-bg); box-shadow: 0 1px 6px rgba(0,0,0,0.08);
+  transition: transform .15s, box-shadow .15s;
+}
+.gallery-card:hover { transform: translateY(-2px); box-shadow: 0 4px 14px rgba(0,0,0,0.14); }
+.gallery-card a { display: block; }
+.gallery-card img { width: 100%; height: 130px; object-fit: cover; display: block; }
+.gallery-card figcaption {
+  padding: 6px 8px 2px; font-size: 8.5pt; color: #555; line-height: 1.4;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.gallery-card-tags { padding: 0 8px 8px; display: flex; flex-wrap: wrap; gap: 4px; }
+.gallery-card-tags span {
+  font-size: 7.5pt; color: var(--primary); background: #fff;
+  border: 1px solid var(--primary-bg); border-radius: 999px; padding: 1px 7px;
+  max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.gallery-empty { text-align: center; color: #999; font-size: 10pt; padding: 32px 0; }
+@media print {
+  .gallery-controls { display: none; } /* 打印时隐藏搜索/筛选控件 */
+}
+
+/* ===== 摘要卡 ===== */
+.summary-card { background: var(--primary-bg); border-left: 4px solid var(--primary); padding: 20px 24px; margin: 0 0 32px; border-radius: 0 6px 6px 0; }
+.summary-card strong { color: var(--primary); }
+
+/* ===== 图表容器 ===== */
+.chart-box { width: 100%; margin: 20px 0; }
+
+/* ===== 溯源链接：<a href="url" class="ref">[来源简称]</a> ===== */
+.ref { text-decoration: none; color: var(--ref-color); font-size: 0.85em; }
+
+/* ===== 打印模式 ===== */
+@media print {
+  html, body { margin: 0; padding: 0; }
+  .report-figure img { box-shadow: none; }
+}
+
+/* ===== 屏幕预览 ===== */
+@media screen {
+  body { padding: 40px 32px; max-width: 900px; margin: 0 auto; }
+  .table-scroll { overflow-x: auto; }
+  .table-scroll td, .table-scroll th { white-space: nowrap; }
+}
+</style>
+</head>
+<body>
+<div class="title-block">
+  <h1>{{REPORT_TITLE}}</h1>
+  <p class="subtitle">{{SUBTITLE}}</p>
+  <p class="date">报告日期：{{DATE}}</p>
+</div>
+
+<!-- ↓↓↓ 正文写在这里：标题、段落、图片(figure)、表格、图表等都插入此区域 ↓↓↓ -->
+
+<!-- ↑↑↑ 正文到此结束；下面的 <script> 固定保持在 </body> 前，不要移动 ↑↑↑ -->
+<script>
+document.querySelectorAll('table').forEach(function(t){
+  var d=document.createElement('div');
+  d.className='table-scroll';
+  t.parentNode.insertBefore(d,t);
+  d.appendChild(t);
+});
+</script>
+<!-- 图片汇总：搜索 + 标签筛选（数据来自 #gallery-data；无图片汇总时自动不执行，不要删除或移动） -->
+<script>
+(function(){
+  var dataEl=document.getElementById('gallery-data');
+  if(!dataEl) return;
+  var items;
+  try{ items=JSON.parse(dataEl.textContent||'[]'); }catch(e){ return; }
+  if(!Array.isArray(items)||!items.length) return;
+  var grid=document.getElementById('galleryGrid');
+  var tagsEl=document.getElementById('galleryTags');
+  var searchEl=document.getElementById('gallerySearch');
+  var countEl=document.getElementById('galleryCount');
+  var emptyEl=document.getElementById('galleryEmpty');
+  if(!grid) return;
+  var activeTag=null, q='', showAllTags=false;
+  var TAG_LIMIT=12;
+  var tagCounts={};
+  items.forEach(function(it){ (it.tags||[]).forEach(function(t){ if(t) tagCounts[t]=(tagCounts[t]||0)+1; }); });
+  var tagList=Object.keys(tagCounts).sort(function(a,b){ return tagCounts[b]-tagCounts[a]; });
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function renderTags(){
+    if(!tagsEl) return;
+    if(!tagList.length){ tagsEl.innerHTML=''; return; }
+    var h='<span class="gallery-tags-label">标签筛选：</span>';
+    h+='<button class="gallery-tag'+(activeTag===null?' active':'')+'" data-tag="">全部</button>';
+    var show=showAllTags?tagList:tagList.slice(0,TAG_LIMIT);
+    show.forEach(function(t){ h+='<button class="gallery-tag'+(activeTag===t?' active':'')+'" data-tag="'+esc(t)+'">'+esc(t)+' <span class="gallery-tag-count">('+tagCounts[t]+')</span></button>'; });
+    if(tagList.length>TAG_LIMIT){ h+=showAllTags?'<button class="gallery-tag gallery-tag-more" data-more="1">收起</button>':'<button class="gallery-tag gallery-tag-more" data-more="1">+'+(tagList.length-TAG_LIMIT)+' 更多</button>'; }
+    tagsEl.innerHTML=h;
+  }
+  function match(it){
+    if(activeTag&&(it.tags||[]).indexOf(activeTag)<0) return false;
+    if(q){ var hay=((it.title||'')+' '+(it.tags||[]).join(' ')).toLowerCase(); if(hay.indexOf(q)<0) return false; }
+    return true;
+  }
+  function render(){
+    var filtered=items.filter(match);
+    if(countEl) countEl.textContent=filtered.length;
+    if(!filtered.length){ grid.innerHTML=''; if(emptyEl) emptyEl.hidden=false; return; }
+    if(emptyEl) emptyEl.hidden=true;
+    grid.innerHTML=filtered.map(function(it){
+      var cap=it.title?'<figcaption>'+esc(it.title)+'</figcaption>':'';
+      var tg=(it.tags&&it.tags.length)?'<div class="gallery-card-tags">'+it.tags.slice(0,2).map(function(t){return '<span>'+esc(t)+'</span>';}).join('')+'</div>':'';
+      return '<figure class="gallery-card"><a href="'+esc(it.url)+'" target="_blank" rel="noopener"><img src="'+esc(it.url)+'" alt="'+esc(it.title)+'" loading="lazy"></a>'+cap+tg+'</figure>';
+    }).join('');
+  }
+  if(tagsEl) tagsEl.addEventListener('click',function(e){
+    var b=e.target.closest('.gallery-tag'); if(!b) return;
+    if(b.getAttribute('data-more')){ showAllTags=!showAllTags; renderTags(); return; }
+    var t=b.getAttribute('data-tag'); activeTag=t?t:null; renderTags(); render();
+  });
+  if(searchEl) searchEl.addEventListener('input',function(){ q=searchEl.value.trim().toLowerCase(); render(); });
+  renderTags(); render();
+})();
+</script>
+</body>
+</html>

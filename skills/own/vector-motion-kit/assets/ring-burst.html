@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1280, height=720" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="_base.css" />
+    <style>
+      #root {
+        position: relative;
+        width: 1280px;
+        height: 720px;
+        overflow: hidden;
+        background: var(--mk-paper);
+        font-family: var(--mk-font);
+        color: var(--mk-ink);
+      }
+      .clip {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      .ring {
+        position: absolute;
+        left: 640px;
+        top: 360px;
+        width: 0;
+        height: 0;
+      }
+      .dot {
+        position: absolute;
+        left: -21px;
+        top: -21px;
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        opacity: 0;
+      }
+      .dot.pink {
+        background: var(--mk-pink);
+      }
+      .dot.salmon {
+        background: var(--mk-salmon);
+      }
+      .dot.purple {
+        background: var(--mk-purple);
+      }
+      .dot.blue {
+        background: var(--mk-blue);
+      }
+      #wash {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(85% 85% at 82% 12%, #f4a9c9 0%, transparent 58%),
+          radial-gradient(80% 80% at 12% 88%, #9fbdf2 0%, transparent 58%),
+          radial-gradient(70% 70% at 70% 75%, #e3c9f2 0%, transparent 62%);
+        opacity: 0;
+      }
+      .line {
+        position: absolute;
+        font-size: 54px;
+        font-weight: 400;
+        letter-spacing: -0.02em;
+        white-space: nowrap;
+        opacity: 0;
+      }
+      .line .soft {
+        color: var(--mk-ink-3);
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="ring-burst"
+      data-start="0"
+      data-duration="4.5"
+      data-width="1280"
+      data-height="720"
+    >
+      <div id="wash" class="clip" data-start="0" data-duration="4.5" data-track-index="0"></div>
+      <div id="ring" class="clip ring" data-start="0" data-duration="4.5" data-track-index="1"></div>
+      <div class="clip mk-center" data-start="0" data-duration="4.5" data-track-index="2">
+        <div class="line" id="line1"><span id="w1">Aiko</span> <span class="soft" id="w2">Understands</span></div>
+        <div class="line" id="line2">So,</div>
+        <div class="line" id="line3">You can relax</div>
+        <div class="line" id="line4">Aiko</div>
+      </div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["ring-burst"] = tl;
+
+      // ===== 可调参数 =====
+      const CONFIG = {
+        ringRadius: 317, // 稳定圆环半径
+        startRadius: 463, // 收拢前半径
+        dotSize: 42, // 粒子直径
+        spin: 26, // 圆环自转角度
+        lines: ["Aiko Understands", "So,", "You can relax", "Aiko"],
+      };
+
+      // 13 个粒子的角度与配色（实测自参考片）
+      const DOTS = [
+        { a: 3.4, c: "pink" },
+        { a: 29.6, c: "salmon" },
+        { a: 51.4, c: "blue" },
+        { a: 73.2, c: "purple" },
+        { a: 94.6, c: "salmon" },
+        { a: 116.3, c: "pink" },
+        { a: 139.4, c: "blue" },
+        { a: 168.9, c: "pink" },
+        { a: 193.0, c: "salmon" },
+        { a: 216.6, c: "pink" },
+        { a: 241.7, c: "purple" },
+        { a: 263.8, c: "salmon" },
+        { a: 284.5, c: "pink" },
+        { a: 305.6, c: "purple" },
+        { a: 331.2, c: "blue" },
+      ];
+
+      const rad = (deg) => (deg * Math.PI) / 180;
+      const ring = document.getElementById("ring");
+      const els = DOTS.map((d, i) => {
+        const el = document.createElement("div");
+        el.className = "dot " + d.c;
+        ring.appendChild(el);
+        return el;
+      });
+
+      // 1. 粒子入场 + 收拢
+      DOTS.forEach((d, i) => {
+        tl.fromTo(els[i], { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out" }, 0.05 + i * 0.012);
+        tl.fromTo(
+          els[i],
+          { x: Math.cos(rad(d.a)) * CONFIG.startRadius, y: Math.sin(rad(d.a)) * CONFIG.startRadius },
+          {
+            x: Math.cos(rad(d.a)) * CONFIG.ringRadius,
+            y: Math.sin(rad(d.a)) * CONFIG.ringRadius,
+            duration: 0.75,
+            ease: "expo.out",
+          },
+          0.1
+        );
+      });
+
+      // 2. 缓慢自转
+      tl.fromTo("#ring", { rotation: 0 }, { rotation: CONFIG.spin, duration: 4.5, ease: "none" }, 0);
+
+      // 3. 景深失焦
+      tl.to(els, { filter: "blur(5px)", duration: 0.6, ease: "power2.inOut" }, 0.75);
+
+      // 4. 渐变底闪现
+      tl.fromTo("#wash", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 2.45);
+      tl.to("#wash", { opacity: 0, duration: 0.55, ease: "power2.inOut" }, 3.05);
+
+      // 5. 散开淡出
+      DOTS.forEach((d, i) => {
+        const far = CONFIG.ringRadius * 1.55;
+        tl.to(
+          els[i],
+          {
+            x: Math.cos(rad(d.a + 40)) * far,
+            y: Math.sin(rad(d.a + 40)) * far,
+            opacity: 0,
+            filter: "blur(14px)",
+            duration: 0.8,
+            ease: "power3.in",
+          },
+          2.75 + i * 0.015
+        );
+      });
+
+      // 6. 文字逐词着色
+      tl.fromTo("#line1", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power2.out" }, 0.1);
+      tl.fromTo("#line1", { y: 12 }, { y: 0, duration: 0.45, ease: "power3.out" }, 0.1);
+      tl.fromTo("#w1", { color: "#b9b1ab" }, { color: "#1c1b1f", duration: 0.35, ease: "power2.out" }, 0.2);
+      tl.fromTo("#w2", { color: "#b9b1ab" }, { color: "#1c1b1f", duration: 0.35, ease: "power2.out" }, 0.45);
+      tl.to("#line1", { opacity: 0, duration: 0.2, ease: "power2.in" }, 0.95);
+
+      tl.fromTo("#line2", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power2.out" }, 1.1);
+      tl.fromTo("#line2", { color: "#b9b1ab" }, { color: "#5c5650", duration: 0.4, ease: "power2.out" }, 1.1);
+      tl.to("#line2", { opacity: 0, duration: 0.2, ease: "power2.in" }, 1.8);
+
+      tl.fromTo("#line3", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 2.0);
+      tl.fromTo("#line3", { y: 10 }, { y: 0, duration: 0.5, ease: "power3.out" }, 2.0);
+      tl.fromTo("#line3", { color: "#b9b1ab" }, { color: "#1c1b1f", duration: 0.45, ease: "power2.out" }, 2.15);
+      tl.to("#line3", { opacity: 0, duration: 0.25, ease: "power2.in" }, 3.0);
+
+      tl.fromTo("#line4", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 3.3);
+      tl.fromTo("#line4", { color: "#b9b1ab" }, { color: "#1c1b1f", duration: 0.45, ease: "power2.out" }, 3.4);
+
+      tl.seek(0);
+    </script>
+  </body>
+</html>

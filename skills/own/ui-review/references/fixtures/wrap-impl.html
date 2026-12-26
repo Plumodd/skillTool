@@ -1,0 +1,23 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<style>
+  html,body{margin:0;padding:0;background:#fff;font-family:system-ui,-apple-system,"PingFang SC",sans-serif}
+  .wrap{padding:24px;display:flex;flex-direction:column;gap:20px}
+  .card{background:#f4f6f8;border-radius:8px;padding:16px;box-sizing:border-box}
+  /* A：容器被压到 220px → 文案被挤到多行（真折行） */
+  .card-a{width:220px}
+  /* B：容器被压到 372px → 尚未折行但余量不足（挤压） */
+  .card-b{width:372px}
+  .title{font-size:16px;line-height:22px;font-weight:600;color:#111;margin-bottom:8px}
+  .desc{font-size:14px;line-height:20px;color:#333}
+</style></head><body>
+<div class="wrap">
+  <div class="card card-a">
+    <div class="title">今日待办概览</div>
+    <div class="desc">上午整理本周的客户反馈记录并归档</div>
+  </div>
+  <div class="card card-b">
+    <div class="title">本周小结</div>
+    <div class="desc">周五下午三点与产品评审新方案</div>
+  </div>
+</div>
+</body></html>

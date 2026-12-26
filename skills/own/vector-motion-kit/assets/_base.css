@@ -1,0 +1,118 @@
+/* motion-kit 共享基础层：所有动画模块共用 */
+@font-face {
+  font-family: "MK Inter";
+  src: url("../assets/fonts/inter-v20-latin-regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: "MK YaHei";
+  src: url("../assets/fonts/mk-yahei-subset.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: "MK Inter";
+  src: url("../assets/fonts/inter-v20-latin-700.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+}
+
+:root {
+  /* 中性色 */
+  --mk-ink: #1c1b1f;
+  --mk-ink-2: #5c5650;
+  --mk-ink-3: #b9b1ab;
+  --mk-paper: #f6f0ec;
+  --mk-white: #ffffff;
+
+  /* 强调色：取自参考片实测 */
+  --mk-violet: #6f6cf6;
+  --mk-violet-soft: #e4e3fd;
+  --mk-pink: #ec6b9c;
+  --mk-salmon: #f7a08f;
+  --mk-purple: #a95fd0;
+  --mk-blue: #5fa5f6;
+  --mk-mint: #d9f2e4;
+  --mk-green: #3ddc84;
+  --mk-amber: #f6c21c;
+  --mk-red: #f0553d;
+
+  --mk-font: "MK Inter", "MK YaHei", "Helvetica Neue", Arial, sans-serif;
+  --mk-serif: "MK Inter", "MK YaHei", Georgia, serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  width: 1280px;
+  height: 720px;
+  overflow: hidden;
+  background: var(--mk-paper);
+}
+
+/* 通用：居中舞台 */.mk-center {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1280px;
+  height: 720px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 通用：毛玻璃胶囊标签 */
+.mk-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: var(--mk-violet-soft);
+  color: var(--mk-violet);
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.mk-pill .mk-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* 通用：白色描边胶囊（功能标签） */
+.mk-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: 12px;
+  background: var(--mk-white);
+  border: 0.5px solid rgba(28, 27, 31, 0.08);
+  box-shadow: 0 2px 8px rgba(28, 27, 31, 0.06);
+  color: var(--mk-ink-2);
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+/* 通用：点阵背景（v2 大量使用） */
+.mk-dots-bg {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(28, 27, 31, 0.07) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* 通用：柔光渐变底 */
+.mk-glow-bg {
+  position: absolute;
+  inset: 0;
+}

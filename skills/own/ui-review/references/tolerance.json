@@ -1,0 +1,37 @@
+{
+  "color": { "p1": 8, "p2": 3, "p3": 1, "largeAreaRatio": 0.03 },
+  "fontSize": { "p1": 2, "p2": 1, "p3": 0.5 },
+  "size": { "p1": 8, "p2": 4, "p3": 2 },
+  "radius": { "p1": 4, "p2": 2, "p3": 1 },
+  "border": { "p1": 1.5, "p2": 1, "p3": 0.5 },
+  "spacing": { "p1": 4, "p2": 2, "p3": 1 },
+  "offset": { "p0": 16, "p1": 8, "p2": 4, "p3": 2 },
+  "viewportOverflow": { "p0": 24, "p1": 8, "p2": 2 },
+  "wrap": {
+    "contentLenRatio": 1.08,
+    "linesP1": 2,
+    "linesP2": 1,
+    "squeezeWidth": 8,
+    "pushDownP1": 12,
+    "minLines": 1
+  },
+  "pixel": { "tolerance": 8 },
+  "_说明": {
+    "pixel": "图像层对照（两侧都无 DOM 时用）：单像素 RGB 任一通道差超过 tolerance 即计为差异。默认 8 —— 能抓到 #ffffff vs #f5f6f8 这类 Δ10 的「卡片缺失/底色不同」，又不会把文字抗锯齿边缘算进来",
+    "color": "ΔE（CIE76，Lab 空间）。>8 需完善；主色/大面积背景 >8 提级为 P0",
+    "color.largeAreaRatio": "「大面积」的判定比例：元素面积 > 当前视口面积 × 此值 视为大面积。阈值随视口自适应（移动端 390×844 与桌面 1440×900 基准不同，不可写死）",
+    "fontSize": "px 绝对差",
+    "size": "px 绝对差（宽或高取大者），同时要求相对偏差 >3% 才计入",
+    "radius": "px 绝对差",
+    "border": "px 绝对差",
+    "spacing": "padding / gap 的 px 绝对差",
+    "offset": "位置偏移 dx/dy 取大者；>16px 视为严重错位（P0）",
+    "viewportOverflow": "元素超出视口右边界的 px 数",
+    "wrap": "折行/挤压/乱版（第 2 块）。行数按「(元素高 − 上下 padding) ÷ line-height」四舍五入估算，line-height 为 normal 时取 fontSize × 1.45",
+    "wrap.contentLenRatio": "实现字数 ÷ 设计字数 > 此值 → 认定「实现内容本来就更长」，行数变多属**允许的数据差异**，降级为「内容差异（不计分）」",
+    "wrap.linesP1": "字数相当却多出 ≥ 此行数 → P1 需完善（乱版传播）；linesP2 多出行数 → P2 需优化",
+    "wrap.squeezeWidth": "容器比设计窄 ≥ 此 px 且字数未变短 → 挤压；多出宽度 ≥ 3 倍此值 提级 P2。仅对「宽度由布局决定」的元素生效（占父容器内宽 <70% 的元素跳过，避免把内容自适应宽的嵌套 span 误判成被挤压）",
+    "wrap.pushDownP1": "折行且把自身撑高 ≥ 此 px → 会推走下游元素，提级 P1",
+    "wrap.minLines": "行数少于此时不参与判定"
+  }
+}

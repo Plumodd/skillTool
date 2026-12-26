@@ -1,0 +1,18 @@
+# 许可证与来源声明
+
+本成品合并自库内既有技能，第三方内容按其原许可证保留；原始未改目录见 archive\ 下对应 `作废_<vendor>_<name>`。
+
+## 组件许可证
+
+- **byted-ark-seedream-skill（own / qoder-cn 镜像）**：MIT License，Copyright (c) 2026 VolcEngine / AgentPlan。
+- **imagegen（codex 镜像）**：Apache License 2.0。
+- **gc-minimal-zine-poster-v0-1**：MIT License，Copyright (c) 2026 LiamGvchi。
+- **img-to-vector（own 镜像）**：marketplace 技能，随附上游元信息；描摹功能依赖 vtracer / resvg-py / Pillow，其各自许可证以发行方为准。
+
+## 上游覆盖
+
+上述第三方与镜像组件随其应用升级整目录覆盖，不会自动合入本族；本地改动不会被上游保留。升级后需手工摘取新增脚本与章节，来源记录见 `assets/provenance.md`。
+
+## 免责
+
+软件按"现状"提供，不附任何明示或默示担保；使用者自行评估出图内容的肖像权、版权与合规风险。

@@ -1,0 +1,410 @@
+/* ===========================================================================
+   finance-mckinsey.css —— 投研 / 投资报告主题
+   深海军蓝 + 铂金色点缀，高数据密度，专业投行感。
+   与 build.py 的 class 契约完全兼容；在 _core.css 结构之上做视觉增强。
+   =========================================================================== */
+
+:root {
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --font-head: var(--font-body);
+  --font-mono: "SFMono-Regular", Menlo, Consolas, "Noto Sans Mono CJK SC", monospace;
+
+  --color-text: #0f1724;
+  --color-muted: #55657a;
+  --color-accent: #0b2447;
+  --color-accent-soft: #eef2f7;
+  --color-rule: #d5dce6;
+  --color-bg: #ffffff;
+  --color-platinum: #c9a227;
+  --color-platinum-soft: #f8f3e0;
+
+  --measure: 56rem;
+  --base-size: 16px;
+  --leading: 1.65;
+
+  --chart-1: #0b2447;
+  --chart-2: #1e5f8e;
+  --chart-3: #c9a227;
+  --chart-4: #4a7c59;
+  --chart-5: #8a5a6f;
+  --chart-6: #b5561d;
+  --chart-7: #5b8fb6;
+  --chart-8: #9aa7b4;
+
+  --sem-pos: #1a7d4e;
+  --sem-warn: #b8860b;
+  --sem-neg: #b42318;
+  --ref-color: #1e5f8e;
+}
+
+html { background: #f0f2f5; }
+body {
+  margin: 0;
+  color: var(--color-text);
+  background: var(--color-bg);
+  font: var(--base-size)/var(--leading) var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+.report {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 4rem 2.2rem 6rem;
+  background: var(--color-bg);
+  box-shadow: 0 0 40px rgba(11, 36, 71, 0.06);
+}
+
+/* --- 标题区：投行报告封面感 --- */
+.doc-header {
+  margin-bottom: 2.6rem;
+  padding: 0 0 1.6rem 0;
+  border-bottom: 4px solid var(--color-accent);
+  position: relative;
+}
+.doc-header::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 120px;
+  height: 4px;
+  background: var(--color-platinum);
+}
+.doc-title {
+  font-size: 2.25rem;
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.55rem;
+  color: var(--color-accent);
+}
+.doc-subtitle {
+  font-size: 1.18rem;
+  color: var(--color-muted);
+  font-weight: 400;
+  margin: 0 0 0.9rem;
+}
+.doc-byline {
+  font-size: 0.88rem;
+  color: var(--color-muted);
+  margin: 0.9rem 0 0;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.doc-author { font-weight: 700; color: var(--color-text); }
+.doc-byline .doc-date { color: var(--color-muted); }
+
+/* --- 摘要：管理层摘要 --- */
+.abstract {
+  background: linear-gradient(135deg, var(--color-accent-soft) 0%, #ffffff 100%);
+  border: 1px solid var(--color-rule);
+  border-left: 4px solid var(--color-platinum);
+  border-radius: 0 12px 12px 0;
+  padding: 1.5rem 1.7rem;
+  margin-bottom: 2.8rem;
+}
+.abstract-title {
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--color-accent);
+  margin: 0 0 0.7rem;
+}
+.abstract p { margin: 0 0 0.65rem; }
+.abstract p:last-child { margin-bottom: 0; }
+
+/* --- 标题 --- */
+.doc-body h1, .doc-body h2, .doc-body h3, .doc-body h4 {
+  font-weight: 700;
+  line-height: 1.22;
+  margin: 2.1em 0 0.65em;
+  color: var(--color-text);
+}
+.doc-body h1 {
+  font-size: 1.6rem;
+  padding-bottom: 0.35em;
+  border-bottom: 2px solid var(--color-rule);
+}
+.doc-body h2 { font-size: 1.3rem; }
+.doc-body h3 { font-size: 1.1rem; }
+.doc-body h4 { font-size: 1rem; color: var(--color-muted); }
+.secnum {
+  color: var(--color-platinum);
+  font-weight: 800;
+  margin-right: 0.5em;
+}
+
+/* --- 正文 --- */
+.doc-body p { margin: 0 0 1.05rem; }
+ul, ol { margin: 0.7em 0 1.15em 1.4em; padding: 0; }
+li { margin: 0.35em 0; }
+li::marker { color: var(--color-platinum); }
+
+a { color: var(--ref-color); text-decoration: none; border-bottom: 1px solid var(--color-rule); }
+a:hover { border-bottom-color: var(--ref-color); }
+a.xref { font-weight: 700; border: none; color: var(--color-accent); }
+a.ref { color: var(--ref-color); border-bottom-color: var(--color-rule); }
+.xref-broken { color: var(--sem-neg); font-weight: 700; }
+
+/* --- callout --- */
+.callout {
+  margin: 1.5em 0;
+  padding: 1.1em 1.3em;
+  background: #f8fafc;
+  border-left: 4px solid var(--color-accent);
+  border-radius: 0 10px 10px 0;
+}
+.callout-title { font-weight: 800; margin: 0 0 0.45em; color: var(--color-accent); }
+.note { border-left-color: var(--color-accent); background: #eef3f8; }
+.tip, .takeaway { border-left-color: var(--sem-pos); background: #eff8f2; }
+.tip .callout-title, .takeaway .callout-title { color: var(--sem-pos); }
+.warning { border-left-color: var(--sem-neg); background: #fdf2f1; }
+.warning .callout-title { color: var(--sem-neg); }
+.info { border-left-color: var(--chart-2); background: #eef5fa; }
+
+/* --- 定理族 --- */
+.theorem-block {
+  margin: 1.5em 0;
+  padding: 1.1em 1.3em;
+  background: var(--color-accent-soft);
+  border-radius: 10px;
+  border: 1px solid var(--color-rule);
+}
+.thm-title { margin: 0 0 0.4em; }
+.thm-head { font-weight: 800; color: var(--color-accent); }
+.proof { margin: 1.2em 0; color: var(--color-muted); }
+.proof-title { font-style: italic; font-weight: 700; margin: 0 0.4em 0 0; display: inline; }
+.proof-title + * { display: inline; }
+.qed { float: right; color: var(--color-muted); }
+
+/* --- 图 --- */
+.figure { margin: 2em 0; text-align: center; }
+.figure img { max-width: 100%; height: auto; border-radius: 8px; box-shadow: 0 4px 16px rgba(11, 36, 71, 0.08); }
+figcaption { font-size: 0.88rem; color: var(--color-muted); margin-top: 0.7em; }
+.fignum { font-weight: 800; color: var(--color-accent); }
+
+/* --- 表格：财务表 --- */
+table { border-collapse: collapse; width: 100%; margin: 1.8em 0; font-size: 0.92rem; }
+caption {
+  caption-side: top;
+  text-align: left;
+  font-size: 0.87rem;
+  color: var(--color-muted);
+  margin-bottom: 0.6em;
+}
+.tabnum { font-weight: 800; color: var(--color-accent); }
+th, td { padding: 0.65em 0.95em; text-align: left; border-bottom: 1px solid var(--color-rule); }
+thead th {
+  background: var(--color-accent);
+  color: #fff;
+  font-weight: 700;
+  border: none;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-size: 0.82rem;
+}
+tbody tr:nth-child(even) { background: #f8f9fb; }
+tbody tr:hover { background: #f2f5f8; }
+
+/* --- 公式 --- */
+.math-block { margin: 1.3em 0; text-align: center; position: relative; overflow-x: auto; }
+.eqnum { position: absolute; right: 0; top: 50%; transform: translateY(-50%); color: var(--color-muted); }
+
+/* --- 代码与引用 --- */
+pre.code {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  background: #111827;
+  color: #e6edf3;
+  padding: 1.1em 1.3em;
+  border-radius: 8px;
+  overflow-x: auto;
+  line-height: 1.55;
+}
+code { font-family: var(--font-mono); font-size: 0.88em; background: #eef1f5; padding: 0.12em 0.38em; border-radius: 4px; }
+pre.code code { background: none; padding: 0; }
+blockquote {
+  margin: 1.5em 0;
+  padding: 0.5em 0 0.5em 1.3em;
+  border-left: 3px solid var(--color-platinum);
+  color: var(--color-muted);
+  font-style: italic;
+  background: #faf8f1;
+  border-radius: 0 8px 8px 0;
+}
+hr { border: none; border-top: 1px solid var(--color-rule); margin: 2.4em 0; }
+
+/* --- 领域组件增强 --- */
+
+/* KPI 卡片 */
+.kpi-grid {
+  display: grid;
+  gap: 1rem;
+  margin: 1.6em 0;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+}
+.kpi-card {
+  padding: 1.2rem 1.3rem;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid var(--color-rule);
+  border-top: 4px solid var(--color-accent);
+  box-shadow: 0 2px 8px rgba(11, 36, 71, 0.05);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.kpi-card:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(11, 36, 71, 0.1); }
+.kpi-trend-up { border-top-color: var(--sem-pos); }
+.kpi-trend-down { border-top-color: var(--sem-neg); }
+.kpi-trend-flat { border-top-color: var(--color-muted); }
+.kpi-value {
+  font-size: 1.9rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--color-text);
+  letter-spacing: -0.02em;
+}
+.kpi-label { font-size: 0.8rem; color: var(--color-muted); margin-top: 0.3rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.kpi-delta {
+  display: inline-block;
+  margin-top: 0.55rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 0.12em 0.65em;
+  border-radius: 999px;
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+.kpi-delta.kpi-up { color: var(--sem-pos); }
+.kpi-delta.kpi-down { color: var(--sem-neg); }
+.kpi-delta.kpi-flat { color: var(--color-muted); }
+.kpi-note { font-size: 0.84rem; color: var(--color-muted); margin-top: 0.55rem; }
+
+/* 风险条款卡 */
+.clause-card {
+  margin: 1.3em 0;
+  padding: 1em 1.3em;
+  border-radius: 0 10px 10px 0;
+  background: #ffffff;
+  border: 1px solid var(--color-rule);
+  border-left: 5px solid var(--color-muted);
+  box-shadow: 0 2px 6px rgba(11, 36, 71, 0.04);
+}
+.clause-card.risk-high { border-left-color: var(--sem-neg); background: #fdf5f4; }
+.clause-card.risk-medium { border-left-color: var(--sem-warn); background: #fdfaf2; }
+.clause-card.risk-low { border-left-color: var(--sem-pos); background: #f3f9f5; }
+.clause-head { margin: 0 0 0.5em; font-weight: 800; }
+
+/* 内容盒 */
+.content-box {
+  margin: 1.5em 0;
+  padding: 1.15rem 1.35rem;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid var(--color-rule);
+  border-left: 4px solid var(--color-accent);
+  box-shadow: 0 2px 6px rgba(11, 36, 71, 0.04);
+}
+.content-box .box-title {
+  margin: 0 0 0.55em;
+  font-weight: 800;
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.box-keyfindings { border-left-color: var(--color-platinum); background: var(--color-platinum-soft); }
+.box-keyfindings .box-title { color: #8a6d1f; }
+.box-methodology { border-left-color: var(--color-muted); }
+.box-methodology .box-title { color: var(--color-muted); }
+.box-recommendations { border-left-color: var(--sem-pos); background: #f3f9f5; }
+.box-recommendations .box-title { color: var(--sem-pos); }
+.box-limitations { border-left-color: var(--sem-warn); background: #fdfaf2; }
+.box-limitations .box-title { color: var(--sem-warn); }
+
+/* 方案对比卡 */
+.method-grid {
+  display: grid;
+  gap: 1.1rem;
+  margin: 1.6em 0;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+.method-card {
+  padding: 1.15rem 1.3rem;
+  border: 1px solid var(--color-rule);
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(11, 36, 71, 0.04);
+}
+.method-title {
+  margin: 0 0 0.7em;
+  font-weight: 800;
+  color: var(--color-accent);
+  padding-bottom: 0.4em;
+  border-bottom: 2px solid var(--color-rule);
+}
+.method-pros, .method-cons { margin: 0.7em 0; }
+.proscons-title { margin: 0 0 0.25em; font-weight: 800; font-size: 0.84rem; text-transform: uppercase; letter-spacing: 0.03em; }
+.method-pros .proscons-title { color: var(--sem-pos); }
+.method-cons .proscons-title { color: var(--sem-neg); }
+
+/* 技术流程 */
+.tech-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0.5rem;
+  margin: 1.6em 0;
+}
+.tech-node {
+  flex: 1 1 150px;
+  min-width: 130px;
+  padding: 0.95em 1.1em;
+  border: 1px solid var(--color-rule);
+  border-radius: 10px;
+  background: linear-gradient(135deg, #ffffff 0%, var(--color-accent-soft) 100%);
+  box-shadow: 0 2px 6px rgba(11, 36, 71, 0.04);
+}
+.tech-node-title { margin: 0 0 0.35em; font-weight: 800; color: var(--color-accent); }
+.tech-node p { margin: 0.25em 0; font-size: 0.9rem; }
+.tech-arrow {
+  align-self: center;
+  flex: 0 0 auto;
+  width: 0;
+  height: 0;
+  border-top: 8px solid transparent;
+  border-bottom: 8px solid transparent;
+  border-left: 13px solid var(--color-platinum);
+}
+
+/* 图表 */
+.chart-figure { margin: 2em 0; }
+.chart-title { font-weight: 800; color: var(--color-text); font-size: 0.96rem; margin: 0 0 0.6em; text-align: center; }
+.chart-title .fignum { color: var(--color-platinum); }
+.chart { width: 100%; height: var(--chart-height, 400px); min-height: 240px; }
+
+/* 响应式 */
+@media (max-width: 640px) {
+  .report { padding: 2.2rem 1.2rem 3.5rem; }
+  .doc-title { font-size: 1.75rem; }
+  .kpi-grid { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+  .method-grid { grid-template-columns: 1fr; }
+  .tech-flow { flex-direction: column; }
+  .tech-arrow {
+    align-self: center;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-top: 12px solid var(--color-platinum);
+    border-bottom: 0;
+  }
+}
+
+/* 打印 */
+@media print {
+  html, body { background: #fff; }
+  .report { padding: 0; max-width: none; box-shadow: none; }
+  .doc-header { border-bottom-width: 2px; }
+  .doc-header::after { display: none; }
+  .kpi-card, .clause-card, .method-card, .content-box, .tech-node, .figure img { break-inside: avoid; }
+  .chart { break-inside: avoid; }
+  pre.code { background: #f4f4f4; color: #222; }
+  a { color: var(--color-text); border-bottom-color: var(--color-rule); }
+}
